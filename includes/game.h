@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/28 15:33:50 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/29 19:39:44 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,48 @@ enum e_game
 	MOVE_Y				= MOVE_NORTH | MOVE_SOUTH,
 	MOVE_X				= MOVE_WEST | MOVE_EAST,
 	MOVE_REVERSE		= MOVE_NORTH | MOVE_WEST,//decrements x/y
-	SQUARE_DELETE		= 4,//used to mark squares to delete from player
+	CORNER_SW			= 0,
+	CORNER_NW			= 1,
+	CORNER_NE			= 2,
+	CORNER_SE			= 3,
+	CORNER_NUM			= 4,
+	POS_NORTH			= 0,
+	POS_EAST			= 1,
+	POS_SOUTH			= 2,
+	POS_WEST			= 3,
+	POS_CENTER			= 4,
 	SQUARE_DENSITY		= 100,//square division to make fluid pixel transition
-	KART_MAX_SQUARE		= 4,
+	KART_MAX_SQUARE		= 4,//number of square id for each kart
 };
+
+#define CORNERS	\
+(const int[])\
+{\
+	[CORNER_SW]		=	MOVE_SOUTH | MOVE_WEST,\
+	[CORNER_NW]		=	MOVE_NORTH | MOVE_WEST,\
+	[CORNER_NE]		=	MOVE_NORTH | MOVE_EAST,\
+	[CORNER_SE]		=	MOVE_SOUTH | MOVE_EAST,\
+	[CORNER_NUM]	=	0\
+}
+
+/*
+#define MOVE_OPPOSITE \
+(const int[])\
+{\
+	[MOVE_NORTH]	= MOVE_SOUTH,\
+	[MOVE_EAST]		= MOVE_WEST,\
+	[MOVE_SOUTH]	= MOVE_NORTH,\
+	[MOVE_WEST]		= MOVE_EAST,\
+}
+
+#define POS_FROM_MOVE \
+(const int[])\
+{\
+	[MOVE_NORTH]	= POS_NORTH,\
+	[MOVE_EAST]		= POS_EAST\
+	[MOVE_SOUTH]	= POS_SOUTH,\
+	[MOVE_WEST]		= POS_WEST\
+}*/
 
 #define TEAMS_STR \
 (const char *[])\
