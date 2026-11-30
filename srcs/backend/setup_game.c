@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 12:46:42 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 21:32:00 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ void	B_setup_game(t_B *back)
 			B_error(back, "cannot reset mmap ptr");
 		_shm_get_heap_ptr(back);
 		B_id_player(back);
+		// if (back->proc->info.is_ai == false)
+		back->p_self->move_stop = true;
 		return ;
 	}
 	debug_log(back->proc, "Extending shared memory..");
@@ -117,6 +119,8 @@ static void	_players_init(t_B *back)
 		back->players[i].client_id = back->players[i].id;
 		back->players[i].id = i;
 	}
+	// if (back->proc->info.is_ai == false)
+	back->p_self->move_stop = true;
 	lst_clear(&back->players_start_info, free);
 }
 
@@ -213,7 +217,7 @@ static void	_map_add_players(t_B *back)
 			coord += spawn_offset[id_team];
 		back->map[coord].ids[0] = back->players[i].id;
 		back->map[coord].val = back->players[i].team;
-		for (int j = 1; j != KART_MAX_SQUARE; j++)
+		for (int j = 0; j != KART_MAX_SQUARE; j++)
 			back->players[i].map_id[j] = coord;
 		back->players[i].edge.x = INFO_SPRITE_SIZE * 0.25;
 		back->players[i].edge.y = INFO_SPRITE_SIZE * 0.75;

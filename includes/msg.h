@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:40:36 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 12:55:10 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 20:19:58 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ enum e_msg
 	MSGE_ID_RECEIVE,//	give client id	|	{1TYPE, 4_ID}
 	MSGE_KART_BUMP,//	kart collision	|	{1TYPE, 8_IDplayers/wall(0)}
 	MSGE_KART_CRASH,//	kart accident	|	{1TYPE, 8_IDplayers}
+	MSGE_KART_DIR,//	change dir		|	{1TYPE, 1_new_dir}
 	MSGE_NUM,							
 	MSGID_FRONT = 1,
 	MSGID_MASTER

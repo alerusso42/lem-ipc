@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/27 10:39:23 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 20:45:44 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,13 +81,12 @@ static void	B_timeHandler_bfs(t_B *back)
 
 static void	B_timeHandler_move(t_B *back)
 {
-	(void)back;
-	debug_log(back->proc, "MOVEMENT");
+	B_kart_move(back);
 }
 
 static void	B_timeHandler_move_push(t_B *back)
 {
-	debug_log(back->proc, "MOVE PUSH");
+	B_kart_move(back);
 }
 
 static void	B_timeHandler_move_stun(t_B *back)

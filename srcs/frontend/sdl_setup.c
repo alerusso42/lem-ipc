@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/27 12:14:07 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 21:14:52 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,7 @@ void	F_stop(t_F *front)
 	TTF_Quit();
 	SDL_Quit();
 	_clean((void **)&front->map_copy, free);
+	_clean((void **)&front->players_copy, free);
 }
 
 void	F_modeGame(t_F *front)
@@ -117,6 +118,9 @@ void	F_modeGame(t_F *front)
 	front->proc->players = front->players;
 	if (grid_copy(front->proc, &front->map_copy) == false)
 		F_error(front, "cannot copy shared map");
+	front->players_copy = ft_calloc(front->match->player_num, sizeof(t_player));
+	if (!front->players_copy)
+		F_error(front, "malloc failed for players copy");
 	front->info.is_playing = true;
 }
 

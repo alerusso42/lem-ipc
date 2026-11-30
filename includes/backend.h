@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/30 11:02:23 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 20:44:16 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,3 +85,4 @@ void	B_matchmaking(t_B *back);
 void	B_setup_game(t_B *back);
 void	B_game_loop(t_B *back);
 void	B_game_msg(t_B *back);
+void	B_kart_move(t_B *back);

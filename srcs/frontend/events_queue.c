@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 13:47:41 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 20:18:52 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ static void	_event_quit(t_F *front, t_msg *msg);
 static void	_event_start(t_F *front, t_msg *msg);
 static void	_event_error(t_F *front, t_msg *msg);
 static void	_event_game_bump(t_F *front, t_msg *msg);
+static void	_event_game_crash(t_F *front, t_msg *msg);
 static void	_event_none(t_F *front, t_msg *msg);
 static int	_get_id(t_msg *msg);
 
@@ -34,6 +35,7 @@ static int	_get_id(t_msg *msg);
 	[MSGE_ID_ASK] = _event_none,\
 	[MSGE_ID_RECEIVE] = _event_none,\
 	[MSGE_KART_BUMP] = _event_game_bump,\
+	[MSGE_KART_CRASH] = _event_game_crash,\
 	[MSGE_NUM] = _event_none\
 }
 
@@ -111,6 +113,17 @@ static void	_event_game_bump(t_F *front, t_msg *msg)
 		MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_WALL_CRASH].ptr);
 	else
 		MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_BUMP].ptr);
+}
+
+static void	_event_game_crash(t_F *front, t_msg *msg)
+{
+	// // int	id;
+	// int	id_other;
+
+	(void)msg;
+	// // id = _get_id(msg);
+	// id_other = *(int *)(msg->buff + 1 + sizeof(int));
+	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_BUMP].ptr);
 }
 
 static void	_event_none(t_F *front, t_msg *msg)

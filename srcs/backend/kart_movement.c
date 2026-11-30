@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 13:48:12 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 20:16:43 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ static bool		_get_data(t_B *back, t_fcoord *edge, int map_id[], float *chunk);
 static t_fcoord	_upd_coord(t_B *back, t_fcoord edge, int map_id[], int corner_id);
 static bool		_collision_wall(t_B *back, int map_id[]);
 static bool		_collision_player(t_B *back, t_fcoord edge, int map_id[]);
+static void		_upd_map(t_B *back, t_fcoord edge, int map_id[]);
 
 void	B_kart_move(t_B *back)
 {
@@ -31,6 +32,7 @@ void	B_kart_move(t_B *back)
 		return ;
 	if (_collision_player(back, new_edge, map_id) == true)
 		return ;
+	_upd_map(back, new_edge, map_id);
 	back->corner_update = 0;
 	back->p_self->move_run = true;
 }
@@ -263,4 +265,35 @@ static t_player	*_check_one(t_B *back, t_fcoord edges[], int coord)
 		}
 	}
 	return (NULL);
+}
+
+//update map and player data
+static void	_upd_map(t_B *back, t_fcoord edge, int map_id[])
+{
+	edge = _upd_coord(back, edge, map_id, CORNER_SW);
+	sem_wait(&back->proc->shared->s_map);
+	sem_wait(&back->proc->shared->s_player);
+	back->p_self->edge = edge;
+	for (int i = 0; i != CORNER_NUM; i++)
+	{
+		back->p_self->map_id[i] = map_id[i];
+		if ((back->corner_update & (1 << i)) == 0)
+			continue ;
+		for (int j = 0; j != KART_MAX_SQUARE; j++)//find first free id
+		{
+			if (back->map[map_id[i]].ids[j] != -1)
+				continue ;
+			back->map[map_id[i]].ids[j] = back->id_player;
+			break ;
+		}
+		for (int j = 0; j != KART_MAX_SQUARE; j++)//find occupied id in map
+		{
+			if (back->map[map_id[(i + 2) % 2]].ids[j] != back->id_player)
+				continue ;
+			back->map[map_id[(i + 2) % 2]].ids[j] = -1;
+			break ;
+		}
+	}
+	sem_post(&back->proc->shared->s_player);
+	sem_post(&back->proc->shared->s_map);
 }
