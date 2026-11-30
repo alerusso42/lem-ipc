@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/27 14:52:35 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 11:12:05 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,7 +114,8 @@ static void	_add_player(t_B *back, t_matchmaking *matchmaking, int id, t_info *i
 	((t_player *)node->content)->id = id;
 	if (info->is_team_lock == false)
 		info->team = _find_littlest_team(back, matchmaking);
-	((t_player *)node->content)->info = *info;
+	((t_player *)node->content)->team = info->team;
+	((t_player *)node->content)->is_team_lock = info->is_team_lock;
 	matchmaking->teams_size[info->team] += 1;
 	if (back->proc->info.is_ai == true)
 		matchmaking->start = _check_match_conditions(back, matchmaking);
@@ -156,11 +157,11 @@ static void	_sort_teams(t_B *back, t_matchmaking *matchmaking)
 	while (node)
 	{
 		player = node->content;
-		if (player && player->info.is_team_lock == false && player->info.team != team)
+		if (player && player->is_team_lock == false && player->team != team)
 		{
-			matchmaking->teams_size[player->info.team] -= 1;
+			matchmaking->teams_size[player->team] -= 1;
 			matchmaking->teams_size[team] += 1;
-			player->info.team = team;
+			player->team = team;
 			team = _find_littlest_team(back, matchmaking);
 		}
 		node = node->next;
@@ -218,7 +219,7 @@ static void	_event_client_del(t_B *back, t_matchmaking *matchmaking, t_msg *msg)
 	if (player)
 	{
 		matchmaking->size -= 1;
-		matchmaking->teams_size[player->info.team] -= 1;
+		matchmaking->teams_size[player->team] -= 1;
 		lst_delone(&node, free);
 	}
 	if (matchmaking->start)

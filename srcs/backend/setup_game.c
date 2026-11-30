@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/29 19:27:43 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 12:46:42 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,6 @@ void	B_setup_game(t_B *back)
 	int		n_cli;
 	int		map_len;
 
-	if (back->proc->info.is_ai == false)
-		back->proc->info.move_stop = true;
 	if (back->proc->info.is_master == false)
 	{
 		debug_log(back->proc, "Extending mmap ptr..");
@@ -103,13 +101,22 @@ static void	_players_init(t_B *back)
 			if (player == NULL)
 				continue ;
 			if (back->proc->id == player->id)
+			{
 				back->id_player = p_idx;
-			if (player->info.team == id_team)
+				back->p_self = &back->players[p_idx];
+			}
+			if (player->team == id_team)
 				back->players[p_idx++] = *player;
 		}
 		back->match->team_offset[id_team + 1] = p_idx; 
 	}
 	back->players[p_idx].id = -1;
+	//from now on, t_player::id refers to the position in the player array
+	for (int i = 0; i != back->match->player_num; i++)
+	{
+		back->players[i].client_id = back->players[i].id;
+		back->players[i].id = i;
+	}
 	lst_clear(&back->players_start_info, free);
 }
 
@@ -196,7 +203,7 @@ static void	_map_add_players(t_B *back)
 	coord = 0;
 	for (int i = 0; i != back->match->player_num; i++)
 	{
-		id_team = back->players[i].info.team;
+		id_team = back->players[i].team;
 		if (id_team != last_team)
 		{
 			last_team = id_team;
@@ -205,7 +212,7 @@ static void	_map_add_players(t_B *back)
 		else
 			coord += spawn_offset[id_team];
 		back->map[coord].ids[0] = back->players[i].id;
-		back->map[coord].val = back->players[i].info.team;
+		back->map[coord].val = back->players[i].team;
 		for (int j = 1; j != KART_MAX_SQUARE; j++)
 			back->players[i].map_id[j] = coord;
 		back->players[i].edge.x = INFO_SPRITE_SIZE * 0.25;

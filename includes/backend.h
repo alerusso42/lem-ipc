@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/28 12:56:45 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 11:02:23 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,12 @@ struct s_backend
 	t_match		*match;//ptr to shared memory
 	t_grid		*map;//⚠️NEEDS s_map sem. ptr to shared memory
 	t_player	*players;//⚠️NEEDS s_player sem. ptr to shared memory
-	t_list		*players_start_info;
+	t_player	*p_self;//⚠️NEEDS s_player sem. ptr to process player
+	t_list		*players_start_info;//list from matchmaking
 	t_proc		*proc;//process data
-	uint8_t		*arr_id;
+	uint8_t		*arr_id;//used by master to manage new client ids
 	int32_t		id_player;
+	int8_t		corner_update;//marks that a kart corner needs update
 	uint8_t		power_on:1;
 	uint8_t		timeout_matchmaking:1;
 };

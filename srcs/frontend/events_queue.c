@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   events_queue.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/26 15:55:30 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/11/30 13:47:41 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ static void	_event_client_del(t_F *front, t_msg *msg);
 static void	_event_quit(t_F *front, t_msg *msg);
 static void	_event_start(t_F *front, t_msg *msg);
 static void	_event_error(t_F *front, t_msg *msg);
+static void	_event_game_bump(t_F *front, t_msg *msg);
 static void	_event_none(t_F *front, t_msg *msg);
 static int	_get_id(t_msg *msg);
 
@@ -32,6 +33,7 @@ static int	_get_id(t_msg *msg);
 	[MSGE_ERROR] = _event_error,\
 	[MSGE_ID_ASK] = _event_none,\
 	[MSGE_ID_RECEIVE] = _event_none,\
+	[MSGE_KART_BUMP] = _event_game_bump,\
 	[MSGE_NUM] = _event_none\
 }
 
@@ -96,6 +98,19 @@ static void	_event_error(t_F *front, t_msg *msg)
 	(void)front;
 	debug_log_int_char(front->proc, "error from %d: \"%s\"", _get_id(msg), msg->buff + 1 + sizeof(int));
 	F_txt_create(front, 4, msg->buff + 1 + sizeof(int));
+}
+
+static void	_event_game_bump(t_F *front, t_msg *msg)
+{
+	// int	id;
+	int	id_other;
+
+	// id = _get_id(msg);
+	id_other = *(int *)(msg->buff + 1 + sizeof(int));
+	if (!id_other)
+		MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_WALL_CRASH].ptr);
+	else
+		MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_BUMP].ptr);
 }
 
 static void	_event_none(t_F *front, t_msg *msg)

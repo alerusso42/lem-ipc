@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:28:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/27 09:53:34 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 13:49:42 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,7 +129,7 @@ void	debug_drawTeams(t_proc *proc)
 				str_printf(str, "%s TEAM:\n", TEAMS_STR[id_team]);
 		}
 		str_printf(str, "ID[%d], TEAM:[%s]", \
-		proc->players[i].id, EMOJI_MAP[proc->players[i].info.team]);
+		proc->players[i].id, EMOJI_MAP[proc->players[i].team]);
 		if (i != player_num - 1)
 			str_addr(str, '\n');
 	}

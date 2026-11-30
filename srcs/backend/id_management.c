@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:12:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/28 13:10:04 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 11:03:50 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,6 +130,7 @@ void	B_id_player(t_B *back)
 		if (back->players[i].id != back->proc->id)
 			continue ;
 		back->id_player = back->players[i].id;
+		back->p_self = &back->players[i];
 		return ;
 	}
 	B_error(back, "My player id is missing");

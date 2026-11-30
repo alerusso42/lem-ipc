@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/29 19:39:44 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 13:00:57 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,6 @@ enum e_game
 	CORNER_NE			= 2,
 	CORNER_SE			= 3,
 	CORNER_NUM			= 4,
-	POS_NORTH			= 0,
-	POS_EAST			= 1,
-	POS_SOUTH			= 2,
-	POS_WEST			= 3,
-	POS_CENTER			= 4,
 	SQUARE_DENSITY		= 100,//square division to make fluid pixel transition
 	KART_MAX_SQUARE		= 4,//number of square id for each kart
 };
@@ -122,12 +117,6 @@ typedef struct s_info
 {
 	uint8_t	num_team:3;
 	uint8_t	team:2;
-	uint8_t	move_dir:4;//see MOVE_* in enum e_game
-	uint8_t	move_push:1;//true if player has been pushed
-	uint8_t	move_stun:1;//true if player is stunned
-	uint8_t	move_dead:1;//true if player is dead
-	uint8_t	move_stop:1;//true if player is not moving
-	uint8_t	move_run:1;//if false, accelerating to a wall will not cause stun
 	uint8_t	error:1;//on in case of error
 	uint8_t	is_team_lock:1;
 	uint8_t	is_ai:1;
@@ -143,6 +132,12 @@ typedef struct s_coord
 	int32_t	y;
 }		t_coord;
 
+typedef struct s_ids
+{
+	int32_t	active;
+	int32_t	passive;
+}		t_ids;
+
 typedef struct s_fcoord
 {
 	float	x;
@@ -153,8 +148,16 @@ typedef struct s_player
 {
 	int			map_id[KART_MAX_SQUARE];//kart can be in maximum 4 squares
 	int			id;
+	int			client_id;
 	t_fcoord	edge;//goes from 0 to TEXTURE_SIZE: represents pixels
-	t_info		info;
+	uint8_t		move_dir:4;//⚠️NEEDS s_player sem. see MOVE_* in enum e_game
+	uint8_t		team:2;
+	uint8_t		is_team_lock:1;
+	uint8_t		move_push:1;//⚠️NEEDS s_gen sem. true if player has been pushed
+	uint8_t		move_stun:1;//⚠️NEEDS s_gen sem. true if player is stunned
+	uint8_t		move_dead:1;//⚠️NEEDS s_gen sem. true if player is dead
+	uint8_t		move_stop:1;//⚠️NEEDS s_gen sem. true if player is not moving
+	uint8_t		move_run:1;//if false, accelerating to a wall will not cause stun
 }		t_player;
 
 //size = (sizeof(t_map) * (x_map * y_map))

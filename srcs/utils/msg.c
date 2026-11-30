@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/18 18:31:43 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/11/30 13:00:00 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 static void	_parse_info(t_proc *proc, void *data);
 static void	_parse_id(t_proc *proc, void *data);
+static void	_parse_id2(t_proc *proc, void *data);
 static void	_parse_newid(t_proc *proc, void *data);
 static void	_parse_string(t_proc *proc, void *data);
 static void	_parse_none(t_proc *proc, void *data);
@@ -29,6 +30,7 @@ static void	_parse_none(t_proc *proc, void *data);
 	[MSGE_ERROR] = _parse_string,\
 	[MSGE_ID_ASK] = _parse_id,\
 	[MSGE_ID_RECEIVE] = _parse_newid,\
+	[MSGE_KART_BUMP] = _parse_id2,\
 	[MSGE_NUM] = _parse_none\
 }
 
@@ -103,12 +105,14 @@ static void	_parse_id(t_proc *proc, void *data)
 	ft_memcpy(proc->msg.buff + 1, &proc->id, sizeof(int));
 }
 
+static void	_parse_id2(t_proc *proc, void *data)
+{
+	ft_memcpy(proc->msg.buff + 1, data, sizeof(t_ids));
+}
+
 static void	_parse_newid(t_proc *proc, void *data)
 {
-	int	n;
-
-	n = *(int *)data;
-	ft_memcpy(proc->msg.buff + 1, &n, sizeof(int));
+	ft_memcpy(proc->msg.buff + 1, data, sizeof(int));
 }
 
 static void	_parse_info(t_proc *proc, void *data)
