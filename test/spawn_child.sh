@@ -94,7 +94,6 @@ main()
 	script_setup "$@"
 	log_info "args=$ARGS"
 	log_info "selected $1 players. Use valgrind: $USE_VALGRIND"
-	echo $CHILD_NUM
 	if test "$USE_GDB" = "true"; then
 		((--CHILD_NUM)) || test "1" = "1"
 		shift 2

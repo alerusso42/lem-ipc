@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   setup_game.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/01 11:16:48 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:44:52 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -220,6 +220,6 @@ static void	_map_add_players(t_B *back)
 		for (int j = 0; j != KART_MAX_SQUARE; j++)
 			back->players[i].map_id[j] = coord;
 		back->players[i].edge.x = INFO_SPRITE_SIZE * 0.25;
-		back->players[i].edge.y = INFO_SPRITE_SIZE * 0.75;
+		back->players[i].edge.y = INFO_SPRITE_SIZE * 0.25;
 	}
 }

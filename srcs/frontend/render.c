@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/01 16:46:37 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/01 20:44:23 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,10 +65,10 @@ void	F_render_grid(t_F *front)
 		// rect.y = (float)front->sdl.win_y * (y / (float)front->match->map_y);
 		// rect.x += front->players_copy[i].edge.x;
 		// rect.y -= front->players_copy[i].edge.y;
-		// rect.x += rand() % 32;
-		// rect.y += rand() % 32;
-		rect.x -= 64;
-		rect.y += 48;
+		rect.x += -(front->scaler_x / 4);
+		rect.x += front->scaler_x * (front->players_copy[i].edge.x / INFO_SPRITE_SIZE);
+		rect.y += -(front->scaler_y / 4);
+		rect.y += front->scaler_y * (front->players_copy[i].edge.y / INFO_SPRITE_SIZE);
 		SDL_RenderTexture(front->sdl.renderer, front->sdl.txt[T_KART_RED + front->players[i].team].ptr, &sprite, &rect);
 	}
 }
