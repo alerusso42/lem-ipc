@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   events_sdl.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:34:57 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 20:32:44 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/01 16:58:13 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,11 +59,39 @@ void	F_events_sdl(t_F *front)
 		}
 		else if (event->type == SDL_EVENT_WINDOW_RESIZED)
 		{
-			debug_log(front->proc, "Resizing screen...");
-			SDL_GetWindowSize(front->sdl.window, &front->sdl.win_x, &front->sdl.win_y);
-			F_render_reset(front);
+			F_screen_resizer(front);
+			// debug_log(front->proc, "Resizing screen...");
+			// SDL_GetWindowSize(front->sdl.window, &front->sdl.win_x, &front->sdl.win_y);
+			// F_render_reset(front);
 		}
 	}
+}
+
+/**
+ * @brief recalcutes variables connected to screen/map size, then reload
+ * 		the screen.
+ * 
+ * FORMULA: scaler_x = (pixels_screen(x) / map_size(x)) / SPRITE_SIZE
+ * same for scaler_y
+ * 
+ * /SPRITE_SIZE is derived from =>	
+ * 1 : SPRITE_SIZE = scaler : pixel_per_block
+ * 
+ * pixel_per_block = pixels_screen(x) / map_size(x)
+ * 
+ * @param front 
+ * @param render {boolean} true if a screen reload is required
+ */
+void	F_screen_resizer(t_F *front)
+{
+	SDL_GetWindowSize(front->sdl.window, &front->sdl.win_x, &front->sdl.win_y);
+	if (front->info.is_playing && front->match)
+	{
+		front->scaler_x = (float)front->sdl.win_x / (float)front->match->map_x;
+		front->scaler_y = (float)front->sdl.win_y / (float)front->match->map_y;
+	}
+	debug_log(front->proc, "Resizing screen...");
+	F_render_reset(front);
 }
 
 static void	_keypressed(t_F *front, uint8_t dir)

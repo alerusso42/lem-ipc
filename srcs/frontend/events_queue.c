@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   events_queue.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 20:18:52 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/01 16:53:04 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,7 @@ static void	_event_start(t_F *front, t_msg *msg)
 	debug_drawTeams(front->proc);
 	for (int i = 0; i != MAX_SENTENCE; i++)
 		F_txt_create(front, i, "WORKING IN PROGRESS!");
+	F_screen_resizer(front);
 }
 
 static void	_event_error(t_F *front, t_msg *msg)

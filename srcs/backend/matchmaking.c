@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/01 09:12:06 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/01 17:21:17 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,6 +140,11 @@ static int	_check_match_conditions(t_B *back, t_matchmaking *matchmaking)
 	if (try_shuffle == false)
 		return (true);
 	_sort_teams(back, matchmaking);
+	debug_log_int(back->proc, "player num: %d", matchmaking->size);
+	debug_log_int(back->proc, "%d players", matchmaking->teams_size[0]);
+	debug_log_int(back->proc, "%d players", matchmaking->teams_size[1]);
+	debug_log_int(back->proc, "%d players", matchmaking->teams_size[2]);
+	debug_log_int(back->proc, "%d players", matchmaking->teams_size[3]);
 	for (int i = 1; i != back->proc->info.num_team; i++)
 		if (matchmaking->teams_size[0] != matchmaking->teams_size[i])
 			return (false);

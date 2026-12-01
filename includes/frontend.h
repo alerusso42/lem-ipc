@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   frontend.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:16:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/27 11:35:41 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/01 16:51:51 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,8 @@ struct s_frontend
 	t_proc		*proc;//process data
 	int			fps;
 	int			fps_count;//counter used to count frames; reset by TIM_SECOND
+	float		scaler_x;//used to resize sprites to screen/map size
+	float		scaler_y;
 	t_info_F	info;		
 	bool		power_on;
 };
@@ -130,6 +132,7 @@ void	F_loop(t_F *front);
 void	F_loop_matchmaking(t_F *front);
 void	F_events_queue(t_F *front);
 void	F_events_sdl(t_F *front);
+void	F_screen_resizer(t_F *front);
 void	F_render_reset(t_F *front);
 void	F_render_grid(t_F *front);
 void	F_txt_create(t_F *front, int id, const char *txt);
