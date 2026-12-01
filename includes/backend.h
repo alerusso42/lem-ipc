@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   backend.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/30 20:44:16 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/01 10:28:26 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ struct s_backend
 	uint8_t		*arr_id;//used by master to manage new client ids
 	int32_t		id_player;
 	int8_t		corner_update;//marks that a kart corner needs update
+	uint8_t		move_dir:4;//local copy of player_self::move_dir
 	uint8_t		power_on:1;
 	uint8_t		timeout_matchmaking:1;
 };

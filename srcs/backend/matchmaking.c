@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   matchmaking.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 11:12:05 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/01 09:12:06 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ void	B_matchmaking(t_B *back)
 		usleep(WAIT_MATCHMAKING);
 		timer_checkAll(back->timers, TIMB_NUM);
 	}
+	back->timers[TIMB_MATCHMAKING].freeze = true;
 	if (!matchmaking.start)
 		return (B_stop(back), exit(0));
 	if (back->proc->info.is_master)
