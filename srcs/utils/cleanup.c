@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:53:13 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/27 10:27:32 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/02 10:57:28 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 		close(data->msg_fd);
 	if (shared->n_client == 1)
 	{
+		usleep(1000);
 		if (data->msg_fd < 0);
 		else if (msgctl(data->msg_fd, IPC_RMID, NULL) != 0)
 			perror("msgctl, IPC_RMID");

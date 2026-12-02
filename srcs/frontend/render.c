@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/01 20:44:23 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/02 11:23:12 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,15 @@ void	F_render_grid(t_F *front)
 		rect.x += front->scaler_x * (front->players_copy[i].edge.x / INFO_SPRITE_SIZE);
 		rect.y += -(front->scaler_y / 4);
 		rect.y += front->scaler_y * (front->players_copy[i].edge.y / INFO_SPRITE_SIZE);
+		rect.y -= (front->scaler_y / 2);
+		if (front->players_copy[i].client_id == MSGID_MASTER)
+		{
+			// debug_log_int_int(front->proc, "Master float edges: x[%d]y[%d]", (int)front->players_copy[i].edge.x, (int)front->players_copy[i].edge.y);
+			// debug_log_int(front->proc, "Master coord: sw[%d]", front->players_copy[i].map_id[0]);
+			// debug_log_int(front->proc, "Master coord: nw[%d]", front->players_copy[i].map_id[1]);
+			// debug_log_int(front->proc, "Master coord: ne[%d]", front->players_copy[i].map_id[2]);
+			// debug_log_int(front->proc, "Master coord: se[%d]", front->players_copy[i].map_id[3]);
+		}
 		SDL_RenderTexture(front->sdl.renderer, front->sdl.txt[T_KART_RED + front->players[i].team].ptr, &sprite, &rect);
 	}
 }

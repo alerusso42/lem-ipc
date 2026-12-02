@@ -3,38 +3,42 @@
 /*                                                        :::      ::::::::   */
 /*   kart_movement.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/01 13:01:23 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/02 13:24:12 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/backend.h"
 
-static bool		_get_data(t_B *back, t_fcoord *edge, int map_id[], float *chunk);
-static t_fcoord	_upd_coord(t_B *back, t_fcoord edge, int map_id[], int corner_id);
-static bool		_collision_wall(t_B *back, int map_id[]);
-static bool		_collision_player(t_B *back, t_fcoord edge, int map_id[]);
-static void		_upd_map(t_B *back, t_fcoord edge, int map_id[]);
+static bool	_get_data(t_B *back, t_fcoord *edge, int map_id[], float *chunk);
+static void	_bias_edges(t_B *back, t_fcoord edges[], int map_id[]);
+static void	_upd_coord(t_B *back, t_fcoord *edge, int map_id[], int corner_id);
+static bool	_collision_wall(t_B *back, int map_id[]);
+static bool	_collision_player(t_B *back, t_fcoord edges[], int map_id[]);
+static void	_upd_map(t_B *back, t_fcoord edge, int map_id[]);
 
 void	B_kart_move(t_B *back)
 {
-	t_fcoord	new_edge;
+	t_fcoord	edges[CORNER_NUM];
 	float		chunk;
 	int			map_id[KART_MAX_SQUARE];
+	static int	DEBUG;
 
 	if (back->proc->info.is_master == false)
 		return ;//DEBUG ONLY
-	if (_get_data(back, &new_edge, map_id, &chunk) == false)
+	if (_get_data(back, &edges[CORNER_SW], map_id, &chunk) == false)
 		return ;
+	debug_log_int(back->proc, "DEBUG: %d", ++DEBUG);
+	_bias_edges(back, edges, map_id);
 	for (int i = 0; i < CORNER_NUM; i++)
-		_upd_coord(back, new_edge, map_id, i);
+		_upd_coord(back, &edges[i], map_id, i);
 	if (_collision_wall(back, map_id) == true)
 		return ;
-	if (_collision_player(back, new_edge, map_id) == true)
+	if (_collision_player(back, edges, map_id) == true)
 		return ;
-	_upd_map(back, new_edge, map_id);
+	_upd_map(back, edges[CORNER_SW], map_id);
 	back->corner_update = 0;
 	back->p_self->move_run = true;
 }
@@ -65,6 +69,39 @@ static bool	_get_data(t_B *back, t_fcoord *edge, int map_id[], float *chunk)
 	return (true);
 }
 
+//correct the NW/NE/SE corners edges, when they have different map_ids than SW
+static void	_bias_edges(t_B *back, t_fcoord edges[], int map_id[])
+{
+	(void)back;
+	for (int i = 1; i != CORNER_NUM; i++)
+	{
+		edges[i] = edges[CORNER_SW];
+		if (CORNERS[i] & MOVE_NORTH)
+			edges[i].y -= (INFO_SPRITE_SIZE / 2);
+		if (CORNERS[i] & MOVE_EAST)
+			edges[i].x += (INFO_SPRITE_SIZE / 2);
+		if (map_id[i] == map_id[CORNER_SW])
+			continue ;
+		if (map_id[i] == map_id[CORNER_SW] - 1)//corner[x] < sw[x]
+			edges[i].x += INFO_SPRITE_SIZE;
+		else if (map_id[i] == map_id[CORNER_SW] + 1)//corner[x] > sw[x]
+			edges[i].x -= INFO_SPRITE_SIZE;
+		if (map_id[i] < map_id[CORNER_SW] - 1)//corner[y] < sw[y]
+			edges[i].y += INFO_SPRITE_SIZE;
+		else if (map_id[i] > map_id[CORNER_SW] + 1)//corner[y] > sw[y]
+			edges[i].y -= INFO_SPRITE_SIZE;
+		// if (i == CORNER_NW && map_id[CORNER_NW] != map_id[CORNER_SW])
+		// 	edges[i].y += INFO_SPRITE_SIZE;
+		// else if (i == CORNER_SE && map_id[CORNER_SE] != map_id[CORNER_SW])
+		// 	edges[i].x -= INFO_SPRITE_SIZE;
+		// else if (i == CORNER_NE && map_id[CORNER_NE] != map_id[CORNER_SW])
+		// {
+		// 	edges[i].x -= INFO_SPRITE_SIZE;
+		// 	edges[i].y -= INFO_SPRITE_SIZE;
+		// }
+	}
+}
+
 /*
 	x = 12
 		[x]
@@ -77,73 +114,41 @@ static bool	_get_data(t_B *back, t_fcoord *edge, int map_id[], float *chunk)
 		[x]
 */
 
-static void	_bias_edge(t_B *back, t_fcoord *edge, int map_id[], int corner_id);
-
 /**
  * @brief updates edge and coordinates of a given player.
  * 
  * @param match ptr to match data
- * @param edge float position of the kart in the SPRITE_SIZE texture
+ * @param edge {float} corner position of the kart in the SPRITE_SIZE texture
  * @param map_id {int [4]} id of all the four kart corners
  * @param corner_id {int} uses the enum CORNER in game.h (CORNER_SW/NW/NE/SE)
  * @return t_fcoord 
  */
-static t_fcoord	_upd_coord(t_B *back, t_fcoord edge, int map_id[], int corner_id)
+static void	_upd_coord(t_B *back, t_fcoord *edge, int map_id[], int corner_id)
 {
-	int	update;
 	int	coord_inc;
 
-	_bias_edge(back, &edge, map_id, corner_id);
-	update = 0;
-	coord_inc = (back->move_dir & MOVE_X) ? 1 : back->match->map_x;
-	coord_inc *= (back->move_dir & MOVE_REVERSE) ? -1 : 1;
-	update = back->move_dir;
-	if (edge.x < 0)
+	if (edge->x < 0)
 	{
-		edge.x = INFO_SPRITE_SIZE - edge.x;
+		edge->x = INFO_SPRITE_SIZE - edge->x;
 	}
-	else if (edge.x >= INFO_SPRITE_SIZE)
+	else if (edge->x >= INFO_SPRITE_SIZE)
 	{
-		edge.x = 0 + (edge.x - INFO_SPRITE_SIZE);
+		edge->x = 0 + (edge->x - INFO_SPRITE_SIZE);
 	}
-	else if (edge.y < 0)
+	else if (edge->y < 0)
 	{
-		edge.y = INFO_SPRITE_SIZE - edge.y;
+		edge->y = INFO_SPRITE_SIZE - edge->y;
 	}
-	else if (edge.y >= INFO_SPRITE_SIZE)
+	else if (edge->y >= INFO_SPRITE_SIZE)
 	{
-		edge.y = 0 + (edge.y - INFO_SPRITE_SIZE);
+		edge->y = 0 + (edge->y - INFO_SPRITE_SIZE);
 	}
 	else
-		update = 0;
-	if (update != 0)
-		back->corner_update |= (1 << corner_id);
-	if (update & CORNERS[corner_id])
-		map_id[corner_id] += coord_inc;
-	else if (update != 0)
-		map_id[corner_id] -= coord_inc;
-	return (edge);
-}
-
-//correct the left high corner of the kart square to the current corner
-static void	_bias_edge(t_B *back, t_fcoord *edge, int map_id[], int corner_id)
-{
-	(void)back;
-	const int	size = (INFO_SPRITE_SIZE / 2);
-
-	if (CORNERS[corner_id] & MOVE_NORTH)
-		edge->y -= size;
-	if (CORNERS[corner_id] & MOVE_EAST)
-		edge->x += size;
-	if (corner_id == CORNER_NW && map_id[CORNER_NW] != map_id[CORNER_SW])
-		edge->y += size;
-	else if (corner_id == CORNER_SE && map_id[CORNER_SE] != map_id[CORNER_SW])
-		edge->x -= size;
-	else if (corner_id == CORNER_NE && map_id[CORNER_NE] != map_id[CORNER_SW])
-	{
-		edge->x -= size;
-		edge->y -= size;
-	}
+		return ;
+	back->corner_update |= (1 << corner_id);
+	coord_inc = (back->move_dir & MOVE_X) ? 1 : back->match->map_x;
+	coord_inc *= (back->move_dir & MOVE_REVERSE) ? -1 : 1;
+	map_id[corner_id] += coord_inc;
 }
 
 static bool	_collision_wall(t_B *back, int map_id[])
@@ -156,6 +161,9 @@ static bool	_collision_wall(t_B *back, int map_id[])
 			continue ;
 		if (grid_issquare_wall(back->proc, map_id[i]) == true)
 		{
+			debug_log_int_int(back->proc, "FROZEN WITH SW[%d], NW[%d]", map_id[0], map_id[1]);
+			debug_log_int_int(back->proc, "FROZEN WITH NE[%d], SE[%d]", map_id[2], map_id[3]);
+			debug_log(back->proc, "I hit a wall ($CLOL$Z)");
 			back->corner_update = 0;
 			ids.active = back->id_player;
 			ids.passive = 0;
@@ -173,7 +181,6 @@ static bool	_collision_wall(t_B *back, int map_id[])
 	return (false);
 }
 
-static void		_find_edges(t_fcoord edge_sw, t_fcoord edges[]);
 static t_player	*_check_one(t_B *back, t_fcoord edges[], int coord);
 
 /*
@@ -186,16 +193,14 @@ static t_player	*_check_one(t_B *back, t_fcoord edges[], int coord);
 	corner_id = ((move_id + 1) % 4), ((move_id + 2) % 4)
 	also, corner[1] == OPPOSITE[move_id]
 */
-static bool		_collision_player(t_B *back, t_fcoord edge, int map_id[])
+static bool		_collision_player(t_B *back, t_fcoord edges[], int map_id[])
 {
 	t_player	*other;
 	int			corner[2];
-	t_fcoord	edges[CORNER_NUM];
 	t_ids		ids;
 
 	corner[0] = (shift_reverse(back->p_self->move_dir) + 1) % CORNER_NUM;
 	corner[1] = (shift_reverse(back->p_self->move_dir) + 2) % CORNER_NUM;
-	_find_edges(edge, edges);
 	sem_wait(&back->proc->shared->s_map);
 	sem_wait(&back->proc->shared->s_player);
 	other = _check_one(back, edges, map_id[corner[0]]);
@@ -207,6 +212,12 @@ static bool		_collision_player(t_B *back, t_fcoord edge, int map_id[])
 		sem_post(&back->proc->shared->s_map);
 		return (false);
 	}
+	debug_log_int_int(back->proc, "ME: SW[%d], NW[%d]", map_id[0], map_id[1]);
+	debug_log_int_int(back->proc, "ME: NE[%d], SE[%d]", map_id[2], map_id[3]);
+	debug_log_int_int(back->proc, "OTHER: SW[%d], NW[%d]", map_id[0], map_id[1]);
+	debug_log_int_int(back->proc, "OTHER: NE[%d], SE[%d]", map_id[2], map_id[3]);
+	debug_log_int_int(back->proc, "MY_EDGES: x[%d], y[%d]", (int)edges[0].x, (int)edges[0].y);
+	debug_log_int_int(back->proc, "OT_EDGES: x[%d], y[%d]", (int)other->edge.x, (int)other->edge.y);
 	back->corner_update = 0;
 	ids.active = back->id_player;
 	ids.passive = other->id;
@@ -219,6 +230,7 @@ static bool		_collision_player(t_B *back, t_fcoord edge, int map_id[])
 		other->move_stun = true;
 		sem_post(&back->proc->shared->s_player);
 		sem_post(&back->proc->shared->s_map);
+		debug_log_int(back->proc, "Oh no, I crushed into %d kart ($CLMAO$Z)", other->client_id);
 		msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_CRASH, &ids);
 		msg_sendId(back->proc, other->client_id, MSGE_KART_CRASH, &ids);
 		back->timers[TIMB_MOVE].freeze = true;
@@ -230,24 +242,13 @@ static bool		_collision_player(t_B *back, t_fcoord edge, int map_id[])
 		other->move_dir = back->p_self->move_dir;
 		sem_post(&back->proc->shared->s_player);
 		sem_post(&back->proc->shared->s_map);
+		debug_log_int(back->proc, "I have pushed %d ($CXDXD$Z)", other->client_id);
 		msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_BUMP, &ids);
 		msg_sendId(back->proc, other->client_id, MSGE_KART_BUMP, &ids);
 	}
 	sem_post(&back->proc->shared->s_player);
 	sem_post(&back->proc->shared->s_map);
 	return (true);
-}
-
-static void	_find_edges(t_fcoord edge_sw, t_fcoord edges[])
-{
-	edges[CORNER_SW].x = edge_sw.x;
-	edges[CORNER_SW].y = edge_sw.y;
-	edges[CORNER_NW].x = edge_sw.x;
-	edges[CORNER_NW].y = edge_sw.y - (INFO_SPRITE_SIZE / 2);
-	edges[CORNER_NE].x = edge_sw.x + (INFO_SPRITE_SIZE / 2);
-	edges[CORNER_NE].y = edge_sw.y - (INFO_SPRITE_SIZE / 2);
-	edges[CORNER_SE].x = edge_sw.x + (INFO_SPRITE_SIZE / 2);
-	edges[CORNER_SE].y = edge_sw.y;
 }
 
 //check if two player have bumped themselves
@@ -291,7 +292,6 @@ static bool	_is_coord_unique(int map_id[], int corner_id, int val);
 //update map and player data
 static void	_upd_map(t_B *back, t_fcoord edge, int map_id[])
 {
-	edge = _upd_coord(back, edge, map_id, CORNER_SW);
 	sem_wait(&back->proc->shared->s_map);
 	sem_wait(&back->proc->shared->s_player);
 	back->p_self->edge = edge;
