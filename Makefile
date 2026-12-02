@@ -88,5 +88,6 @@ experiment: $(IS_LIB_READY)
 
 shm_reset:
 	rm -f /dev/shm/lem-ipc_shared_memory
+	kill -9 $(shell ps -ef | awk '/lem-ipc/ {print $$2}') || echo
 
 .PHONY: libs shm_reset run

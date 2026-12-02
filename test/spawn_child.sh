@@ -109,6 +109,7 @@ main()
 	while test "$i" -lt "$CHILD_NUM"; do
 		if test "$USE_VALGRIND" = "true"; then
 			valgrind --show-leak-kinds=all --leak-check=yes --suppressions="$PATH_SUPP" ./"$NAME" $ARGS &
+			sleep 0.1
 		else
 			./"$NAME" $ARGS &
 		fi

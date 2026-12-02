@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/02 11:25:23 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/02 16:02:47 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -219,7 +219,17 @@ static void	_map_add_players(t_B *back)
 		back->map[coord].val = back->players[i].team;
 		for (int j = 0; j != KART_MAX_SQUARE; j++)
 			back->players[i].map_id[j] = coord;
-		back->players[i].edge.x = INFO_SPRITE_SIZE * 0.25;
-		back->players[i].edge.y = INFO_SPRITE_SIZE * 0.75;
+		back->players[i].edge.x = INFO_SPRITE_SIZE * 0.0;
+		back->players[i].edge.y = INFO_SPRITE_SIZE * 0.0;
+		if (back->players[i].edge.x >= INFO_SPRITE_SIZE / 2)
+		{
+			back->players[i].map_id[CORNER_NE] += 1; 
+			back->players[i].map_id[CORNER_SE] += 1; 
+		}
+		if (back->players[i].edge.y < INFO_SPRITE_SIZE / 2)
+		{
+			back->players[i].map_id[CORNER_NE] -= back->match->map_x; 
+			back->players[i].map_id[CORNER_NW] -= back->match->map_x;
+		}
 	}
 }

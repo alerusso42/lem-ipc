@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 20:22:01 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/02 15:15:46 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ void	msg_sendAll(t_proc *proc, int msg_type, void *data)
 {
 	int	n_client;
 
-	if (!proc->shared)
+	if (!proc->shared || proc->msg_fd < 0)
 		return ;
 	sem_wait(&proc->shared->s_gen);
 	n_client = proc->shared->n_client;

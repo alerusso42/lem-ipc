@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/02 13:24:12 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/02 16:53:18 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,27 @@ void	B_kart_move(t_B *back)
 	if (_get_data(back, &edges[CORNER_SW], map_id, &chunk) == false)
 		return ;
 	debug_log_int(back->proc, "DEBUG: %d", ++DEBUG);
+	debug_log_int(back->proc, "1 value of NE: %d", map_id[CORNER_NE]);
+	debug_log_int_int(back->proc, "edge: x[%d]y[%d]", edges[CORNER_SW].x, edges[CORNER_SW].y);
+	if (map_id[2] == 12)
+		debug_log(back->proc, "");
 	_bias_edges(back, edges, map_id);
+	debug_log_int_int(back->proc, "bias edge: x[%d]y[%d]", edges[CORNER_NE].x, edges[CORNER_NE].y);
+	debug_log_int(back->proc, "2 value of NE: %d", map_id[CORNER_NE]);
+	debug_log_int(back->proc, "2 value of NE: %d", map_id[CORNER_NE]);
 	for (int i = 0; i < CORNER_NUM; i++)
+	{
 		_upd_coord(back, &edges[i], map_id, i);
+		if (i == 2)
+		{
+			debug_log_int(back->proc, "3 value of NE: %d", map_id[CORNER_NE]);
+			debug_log_int_int(back->proc, "upd edge: x[%d]y[%d]", edges[CORNER_NE].x, edges[CORNER_NE].y);
+		}
+		if (map_id[i] < 0 || map_id[i] >= back->match->map_area)
+			B_error(back, "map_id set to invalid values");
+		if (i == 2 && map_id[2] > 20)
+			B_error(back, "WROOOONG");
+	}
 	if (_collision_wall(back, map_id) == true)
 		return ;
 	if (_collision_player(back, edges, map_id) == true)
@@ -72,7 +90,10 @@ static bool	_get_data(t_B *back, t_fcoord *edge, int map_id[], float *chunk)
 //correct the NW/NE/SE corners edges, when they have different map_ids than SW
 static void	_bias_edges(t_B *back, t_fcoord edges[], int map_id[])
 {
+	int	map_x;
+
 	(void)back;
+	map_x = back->match->map_x;
 	for (int i = 1; i != CORNER_NUM; i++)
 	{
 		edges[i] = edges[CORNER_SW];
@@ -82,23 +103,16 @@ static void	_bias_edges(t_B *back, t_fcoord edges[], int map_id[])
 			edges[i].x += (INFO_SPRITE_SIZE / 2);
 		if (map_id[i] == map_id[CORNER_SW])
 			continue ;
-		if (map_id[i] == map_id[CORNER_SW] - 1)//corner[x] < sw[x]
+		if (map_id[i] == map_id[CORNER_SW] - 1 || \
+		map_id[i] == map_id[CORNER_SW] - 1 + map_x)//corner[i] left sw
 			edges[i].x += INFO_SPRITE_SIZE;
-		else if (map_id[i] == map_id[CORNER_SW] + 1)//corner[x] > sw[x]
+		else if (map_id[i] == map_id[CORNER_SW] + 1 || \
+		map_id[i] == map_id[CORNER_SW] + 1 - map_x)//corner[i] right sw
 			edges[i].x -= INFO_SPRITE_SIZE;
-		if (map_id[i] < map_id[CORNER_SW] - 1)//corner[y] < sw[y]
+		if (map_id[i] < map_id[CORNER_SW] - 1)//corner[i] down sw
 			edges[i].y += INFO_SPRITE_SIZE;
-		else if (map_id[i] > map_id[CORNER_SW] + 1)//corner[y] > sw[y]
+		else if (map_id[i] > map_id[CORNER_SW] + 1)//corner[i] up sw
 			edges[i].y -= INFO_SPRITE_SIZE;
-		// if (i == CORNER_NW && map_id[CORNER_NW] != map_id[CORNER_SW])
-		// 	edges[i].y += INFO_SPRITE_SIZE;
-		// else if (i == CORNER_SE && map_id[CORNER_SE] != map_id[CORNER_SW])
-		// 	edges[i].x -= INFO_SPRITE_SIZE;
-		// else if (i == CORNER_NE && map_id[CORNER_NE] != map_id[CORNER_SW])
-		// {
-		// 	edges[i].x -= INFO_SPRITE_SIZE;
-		// 	edges[i].y -= INFO_SPRITE_SIZE;
-		// }
 	}
 }
 
@@ -129,7 +143,7 @@ static void	_upd_coord(t_B *back, t_fcoord *edge, int map_id[], int corner_id)
 
 	if (edge->x < 0)
 	{
-		edge->x = INFO_SPRITE_SIZE - edge->x;
+		edge->x = INFO_SPRITE_SIZE + edge->x;
 	}
 	else if (edge->x >= INFO_SPRITE_SIZE)
 	{
@@ -137,7 +151,7 @@ static void	_upd_coord(t_B *back, t_fcoord *edge, int map_id[], int corner_id)
 	}
 	else if (edge->y < 0)
 	{
-		edge->y = INFO_SPRITE_SIZE - edge->y;
+		edge->y = INFO_SPRITE_SIZE + edge->y;
 	}
 	else if (edge->y >= INFO_SPRITE_SIZE)
 	{
@@ -155,28 +169,24 @@ static bool	_collision_wall(t_B *back, int map_id[])
 {
 	t_ids	ids;
 
-	for (int i = 0; i != CORNER_NUM; i++)
+	if (grid_issquare_wall(back->proc, map_id[CORNER_SW]) == true || \
+	grid_issquare_wall(back->proc, map_id[CORNER_SE]) == true)
 	{
-		if ((back->corner_update & (1 << i)) == 0)
-			continue ;
-		if (grid_issquare_wall(back->proc, map_id[i]) == true)
-		{
-			debug_log_int_int(back->proc, "FROZEN WITH SW[%d], NW[%d]", map_id[0], map_id[1]);
-			debug_log_int_int(back->proc, "FROZEN WITH NE[%d], SE[%d]", map_id[2], map_id[3]);
-			debug_log(back->proc, "I hit a wall ($CLOL$Z)");
-			back->corner_update = 0;
-			ids.active = back->id_player;
-			ids.passive = 0;
-			msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_BUMP, &ids);
-			back->timers[TIMB_MOVE].freeze = true;
-			back->timers[TIMB_MOVE_PUSH].freeze = true;
-			timer_reset(&back->timers[TIMB_MOVE_STUN]);
-			sem_wait(&back->proc->shared->s_player);
-			back->p_self->move_run = false;
-			back->p_self->move_stun = true;
-			sem_post(&back->proc->shared->s_player);
-			return (true);
-		}
+		debug_log_int_int(back->proc, "FROZEN WITH SW[%d], NW[%d]", map_id[0], map_id[1]);
+		debug_log_int_int(back->proc, "FROZEN WITH NE[%d], SE[%d]", map_id[2], map_id[3]);
+		debug_log(back->proc, "I hit a wall ($CLOL$Z)");
+		back->corner_update = 0;
+		ids.active = back->id_player;
+		ids.passive = 0;
+		msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_BUMP, &ids);
+		back->timers[TIMB_MOVE].freeze = true;
+		back->timers[TIMB_MOVE_PUSH].freeze = true;
+		timer_reset(&back->timers[TIMB_MOVE_STUN]);
+		sem_wait(&back->proc->shared->s_player);
+		back->p_self->move_run = false;
+		back->p_self->move_stun = true;
+		sem_post(&back->proc->shared->s_player);
+		return (true);
 	}
 	return (false);
 }

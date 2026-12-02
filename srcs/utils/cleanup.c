@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:53:13 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/02 10:57:28 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/02 15:28:46 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ static void	_end_sem(t_shared *shared);
 
 /**
  * @brief used when a kernel/library function fails
+ * called by B_error, F_error and during setup
  * 
  * @param data ptr to program data
  * @param err the message error
@@ -28,6 +29,7 @@ void	error(t_proc *data, const char *err)
 		perror(err);
 	else if (err)
 		debug_log(data, err);
+	msg_sendAll(data, MSGE_QUIT, NULL);
 	cleanup(data);
 	exit(1);
 }
@@ -60,9 +62,11 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 		msg_sendAll(data, MSGE_QUIT, NULL);
 	sem_wait(&shared->s_gen);
 	if (shared->n_client == 2)
-		msg_sendId(data, MSGID_FRONT, MSGE_QUIT, NULL);
-	if (data->msg_fd > 0)
-		close(data->msg_fd);
+	{
+		sem_post(&shared->s_gen);
+		msg_sendAll(data, MSGE_QUIT, NULL);
+		sem_wait(&shared->s_gen);
+	}
 	if (shared->n_client == 1)
 	{
 		usleep(1000);
@@ -73,7 +77,6 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 			debug_log(data, "$YQueue completely DEMOLISHED.$Z");
 		_end_sem(shared);
 		shm_unlink(SHM_FILE);
-		mq_unlink(MSQ_FILE);
 		data->shared = NULL;
 		debug_log(data, "$Yshared memory BRUTALLY DESTROYED.$Z");
 	}
