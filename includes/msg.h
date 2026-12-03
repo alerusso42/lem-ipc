@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   msg.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:40:36 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 20:19:58 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/03 12:39:43 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,8 @@ enum e_msg
 	MSGE_ERROR,//		general error	|	{1TYPE, n_string, \0}
 	MSGE_ID_ASK,//		client asks id	|	{1TYPE, 4_tmpID}
 	MSGE_ID_RECEIVE,//	give client id	|	{1TYPE, 4_ID}
-	MSGE_KART_BUMP,//	kart collision	|	{1TYPE, 8_IDplayers/wall(0)}
-	MSGE_KART_CRASH,//	kart accident	|	{1TYPE, 8_IDplayers}
 	MSGE_KART_DIR,//	change dir		|	{1TYPE, 1_new_dir}
+	MSGE_KART_DEAD,//	kart has lost	|	{1TYPE, 4_ID}
 	MSGE_NUM,							
 	MSGID_FRONT = 1,
 	MSGID_MASTER

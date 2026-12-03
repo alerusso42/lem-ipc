@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_timer.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/02 11:50:46 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/03 12:54:03 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,7 @@
 	[TIMB_ID_WAIT] = 3e6, \
 	[TIMB_MATCHMAKING] = 30e6, \
 	[TIMB_BFS] = 1e6, \
-	[TIMB_MOVE] = ((int)GAME_SPEED / SQUARE_DENSITY), \
-	[TIMB_MOVE_PUSH] = GAME_SPEED / 2, \
+	[TIMB_MOVE] = (GAME_SPEED), \
 	[TIMB_MOVE_STUN] = GAME_SPEED * 3, \
 	[TIMB_TEST] = 1000e3, \
 	[TIMB_NUM] = 0 \
@@ -31,7 +30,6 @@ static void	B_timeHandler_id_wait(t_B *back);
 static void	B_timeHandler_matchmaking(t_B *back);
 static void	B_timeHandler_bfs(t_B *back);
 static void	B_timeHandler_move(t_B *back);
-static void	B_timeHandler_move_push(t_B *back);
 static void	B_timeHandler_move_stun(t_B *back);
 static void	B_timeHandler_test(t_B *back);
 
@@ -41,7 +39,6 @@ static void	B_timeHandler_test(t_B *back);
 	[TIMB_ID_WAIT] = B_timeHandler_id_wait, \
 	[TIMB_MATCHMAKING] = B_timeHandler_matchmaking, \
 	[TIMB_MOVE] = B_timeHandler_move, \
-	[TIMB_MOVE_PUSH] = B_timeHandler_move_push, \
 	[TIMB_MOVE_STUN] = B_timeHandler_move_stun, \
 	[TIMB_BFS] = B_timeHandler_bfs, \
 	[TIMB_TEST] = B_timeHandler_test, \
@@ -58,6 +55,8 @@ void	B_timer_start(t_B *back)
 		(void *)TIMERS_B_HANDLER[i], back);
 		back->timers[i].freeze = true;
 	}
+	if (back->proc->info.is_ai == false)
+		back->timers[TIMB_BFS].handler = NULL;
 	back->timers[TIMB_TEST].freeze = false;
 	debug_log_int(back->proc, "time to timb_move: %d", back->timers[TIMB_MOVE].start);
 }
@@ -81,11 +80,6 @@ static void	B_timeHandler_bfs(t_B *back)
 }
 
 static void	B_timeHandler_move(t_B *back)
-{
-	B_kart_move(back);
-}
-
-static void	B_timeHandler_move_push(t_B *back)
 {
 	B_kart_move(back);
 }

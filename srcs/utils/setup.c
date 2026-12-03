@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   setup.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 15:13:11 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/02 11:32:10 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/03 13:04:54 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,7 +152,6 @@ static void	_shm_init(t_proc *data)
 	data->shared->id_count = 3;//1 is reserved for SDL3 frontend, 2 for master
 	data->shared->n_team = data->info.num_team;
 	data->info.is_id_ok = true;
-	data->shared->match.move_chunk = (float)INFO_SPRITE_SIZE / (float)SQUARE_DENSITY;
 	data->id = MSGID_MASTER;
 	debug_log(data, "$Yshared memory created..$Z");
 	data->shared->is_init = -1;

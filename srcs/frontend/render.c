@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/02 11:23:12 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/03 10:45:46 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,19 +57,17 @@ void	F_render_grid(t_F *front)
 	sprite.y = 0;
 	for (int i = 0; i != front->match->player_num; i++)
 	{
-		x = front->players_copy[i].map_id[CORNER_SW] % front->match->map_x;
-		y = front->players_copy[i].map_id[CORNER_SW] / front->match->map_x;
+		x = front->players_copy[i].coord % front->match->map_x;
+		y = front->players_copy[i].coord / front->match->map_x;
 		rect.x = x * front->scaler_x;
 		rect.y = y * front->scaler_y;
 		// rect.x = (float)front->sdl.win_x * (x / (float)front->match->map_x);
 		// rect.y = (float)front->sdl.win_y * (y / (float)front->match->map_y);
 		// rect.x += front->players_copy[i].edge.x;
 		// rect.y -= front->players_copy[i].edge.y;
-		rect.x += -(front->scaler_x / 4);
-		rect.x += front->scaler_x * (front->players_copy[i].edge.x / INFO_SPRITE_SIZE);
-		rect.y += -(front->scaler_y / 4);
-		rect.y += front->scaler_y * (front->players_copy[i].edge.y / INFO_SPRITE_SIZE);
-		rect.y -= (front->scaler_y / 2);
+		// rect.x += -(front->scaler_x / 4);
+		// rect.x += front->scaler_x * (front->players_copy[i].edge.x / INFO_SPRITE_SIZE);
+		// rect.y += -(front->scaler_y / 4);
 		if (front->players_copy[i].client_id == MSGID_MASTER)
 		{
 			// debug_log_int_int(front->proc, "Master float edges: x[%d]y[%d]", (int)front->players_copy[i].edge.x, (int)front->players_copy[i].edge.y);

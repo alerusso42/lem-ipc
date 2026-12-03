@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/01 10:28:26 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:51:10 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ enum e_b_timer
 	TIMB_MATCHMAKING,//use to test stuff
 	TIMB_BFS,//triggers bfs search
 	TIMB_MOVE,//triggers movement
-	TIMB_MOVE_PUSH,//timeout for movement push
 	TIMB_MOVE_STUN,//timeout for stun effect
 	TIMB_TEST,//use to test stuff
 	TIMB_NUM
@@ -69,7 +68,7 @@ enum e_backend
 	ID_TAKEN = 1,	
 	ID_LAST = 2,
 	WAIT_MATCHMAKING = 500000,
-	WAIT_GAME = (int)(GAME_SPEED / (SQUARE_DENSITY * 2))
+	WAIT_GAME = (int)GAME_SPEED
 };
 
 //SECTION - functions

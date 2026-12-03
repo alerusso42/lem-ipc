@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 13:00:57 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/03 13:21:49 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "lem-ipc.h"
 
 //SECTION - defines
-#define GAME_SPEED 1e6f//micro seconds needed by a kart to go to a new coord
+#define GAME_SPEED 1e6f / 3//micro seconds needed by a kart to go to a new coord
 
 enum e_game
 {
@@ -24,8 +24,8 @@ enum e_game
 	INFO_TEAM_GREEN		= 0b10,
 	INFO_TEAM_BLUE	 	= 0b11,
 	INFO_TEAM_NUM,
+	INFO_KART_TO_KILL	= 2,//number of adiacent karts to kill a player
 	INFO_PLAYER_END		= -1,//mark that player array is finished
-	INFO_PLAYER_NONE	= -1,//mark that player array is finished
 	INFO_MAP_X			= 1,//map x = MAP_X * n_player
 	INFO_MAP_Y			= 1,//map y = MAP_Y * n_player
 	INFO_WALLMID_X		= 2,//
@@ -38,13 +38,6 @@ enum e_game
 	MOVE_Y				= MOVE_NORTH | MOVE_SOUTH,
 	MOVE_X				= MOVE_WEST | MOVE_EAST,
 	MOVE_REVERSE		= MOVE_NORTH | MOVE_WEST,//decrements x/y
-	CORNER_SW			= 0,
-	CORNER_NW			= 1,
-	CORNER_NE			= 2,
-	CORNER_SE			= 3,
-	CORNER_NUM			= 4,
-	SQUARE_DENSITY		= 100,//square division to make fluid pixel transition
-	KART_MAX_SQUARE		= 4,//number of square id for each kart
 };
 
 #define CORNERS	\
@@ -146,25 +139,22 @@ typedef struct s_fcoord
 
 typedef struct s_player
 {
-	int			map_id[KART_MAX_SQUARE];//kart can be in maximum 4 squares
+	int			coord;//⚠️NEEDS s_player sem. map coord
 	int			id;
 	int			client_id;
-	t_fcoord	edge;//goes from 0 to TEXTURE_SIZE: represents pixels
-	uint8_t		move_dir:4;//⚠️NEEDS s_player sem. see MOVE_* in enum e_game
+	uint8_t		move_dir:5;//⚠️NEEDS s_player sem. see MOVE_* in enum e_game
 	uint8_t		team:2;
 	uint8_t		is_team_lock:1;
-	uint8_t		move_push:1;//⚠️NEEDS s_gen sem. true if player has been pushed
-	uint8_t		move_stun:1;//⚠️NEEDS s_gen sem. true if player is stunned
-	uint8_t		move_dead:1;//⚠️NEEDS s_gen sem. true if player is dead
-	uint8_t		move_stop:1;//⚠️NEEDS s_gen sem. true if player is not moving
-	uint8_t		move_run:1;//if false, accelerating to a wall will not cause stun
+	uint8_t		is_stun:1;//⚠️NEEDS s_gen sem. true if player is stunned
+	uint8_t		is_dead:1;//⚠️NEEDS s_gen sem. true if player is dead
+	uint8_t		is_stop:1;//⚠️NEEDS s_gen sem. true if player is not moving
 }		t_player;
 
 //size = (sizeof(t_map) * (x_map * y_map))
 
 typedef struct s_grid
 {
-	int			ids[KART_MAX_SQUARE];//squares can have maximum 4 karts
+	int			id;//id of the kart
 	uint32_t	val;
 }		t_grid;
 
@@ -173,7 +163,6 @@ typedef struct s_match
 	int		team_offset[INFO_TEAM_NUM + 1];//start of team array indexes
 	t_coord	wall_off_r;//right wall offset
 	t_coord	wall_off_l;//left wall offset (only with even grid)
-	float	move_chunk;
 	int		player_num;//⚠️NEEDS s_gen sem. number of playing clients
 	int		map_x;
 	int		map_y;

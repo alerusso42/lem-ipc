@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/01 16:53:04 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:47:46 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,7 @@ static void	_event_client_del(t_F *front, t_msg *msg);
 static void	_event_quit(t_F *front, t_msg *msg);
 static void	_event_start(t_F *front, t_msg *msg);
 static void	_event_error(t_F *front, t_msg *msg);
-static void	_event_game_bump(t_F *front, t_msg *msg);
-static void	_event_game_crash(t_F *front, t_msg *msg);
+static void	_event_kart_dead(t_F *front, t_msg *msg);
 static void	_event_none(t_F *front, t_msg *msg);
 static int	_get_id(t_msg *msg);
 
@@ -34,8 +33,8 @@ static int	_get_id(t_msg *msg);
 	[MSGE_ERROR] = _event_error,\
 	[MSGE_ID_ASK] = _event_none,\
 	[MSGE_ID_RECEIVE] = _event_none,\
-	[MSGE_KART_BUMP] = _event_game_bump,\
-	[MSGE_KART_CRASH] = _event_game_crash,\
+	[MSGE_KART_DIR] = _event_none,\
+	[MSGE_KART_DEAD] = _event_kart_dead,\
 	[MSGE_NUM] = _event_none\
 }
 
@@ -103,28 +102,9 @@ static void	_event_error(t_F *front, t_msg *msg)
 	F_txt_create(front, 4, msg->buff + 1 + sizeof(int));
 }
 
-static void	_event_game_bump(t_F *front, t_msg *msg)
+static void	_event_kart_dead(t_F *front, t_msg *msg)
 {
-	// int	id;
-	int	id_other;
-
-	// id = _get_id(msg);
-	id_other = *(int *)(msg->buff + 1 + sizeof(int));
-	if (!id_other)
-		MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_WALL_CRASH].ptr);
-	else
-		MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_BUMP].ptr);
-}
-
-static void	_event_game_crash(t_F *front, t_msg *msg)
-{
-	// // int	id;
-	// int	id_other;
-
-	(void)msg;
-	// // id = _get_id(msg);
-	// id_other = *(int *)(msg->buff + 1 + sizeof(int));
-	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_BUMP].ptr);
+	debug_log_int(front->proc, "I am really sorry, client %d. Your race ends HERE", _get_id(msg));
 }
 
 static void	_event_none(t_F *front, t_msg *msg)

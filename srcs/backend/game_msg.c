@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_msg.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:49:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 20:43:31 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/03 13:16:02 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,8 @@
 
 static void	_event_client_del(t_B *back, t_msg *msg);
 static void	_event_client_quit(t_B *back, t_msg *msg);
-static void	_event_kart_bump(t_B *back, t_msg *msg);
-static void	_event_kart_crash(t_B *back, t_msg *msg);
-static void	_event_kart_crash(t_B *back, t_msg *msg);
 static void	_event_kart_dir(t_B *back, t_msg *msg);
+static void	_event_kart_dead(t_B *back, t_msg *msg);
 
 #define EVENTS_HANDLER \
 (void (*[])(t_B*, t_msg*))\
@@ -29,9 +27,8 @@ static void	_event_kart_dir(t_B *back, t_msg *msg);
 	[MSGE_START] = NULL,\
 	[MSGE_ID_ASK] = NULL,\
 	[MSGE_ID_RECEIVE] = NULL,\
-	[MSGE_KART_BUMP] = _event_kart_bump,\
-	[MSGE_KART_CRASH] = _event_kart_crash,\
 	[MSGE_KART_DIR] = _event_kart_dir,\
+	[MSGE_KART_DEAD] = _event_kart_dead,\
 	[MSGE_NUM] = NULL\
 }
 
@@ -63,22 +60,18 @@ static void	_event_client_quit(t_B *back, t_msg *msg)
 	back->power_on = false;
 }
 
-static void	_event_kart_bump(t_B *back, t_msg *msg)
+static void	_event_kart_dead(t_B *back, t_msg *msg)
 {
-	(void)msg;
-	back->timers[TIMB_MOVE].freeze = true;
-	back->timers[TIMB_MOVE_PUSH].freeze = true;
-	timer_reset(&back->timers[TIMB_MOVE_STUN]);
-	debug_log(back->proc, "I have been hit");
-}
+	int	id;
 
-static void	_event_kart_crash(t_B *back, t_msg *msg)
-{
 	(void)msg;
-	back->timers[TIMB_MOVE].freeze = true;
-	back->timers[TIMB_MOVE_STUN].freeze = true;
-	timer_reset(&back->timers[TIMB_MOVE_PUSH]);
-	debug_log(back->proc, "I have been crashed");
+	id = *(int *)(msg->buff + 1);
+	debug_log_int(back->proc, "Kart %d is dead, $CLMAO$Z", id);
+	if (id == back->p_self->id)
+	{
+		debug_log(back->proc, "...Wait they are talking about me, oh no!");
+		B_stop(back);
+	}
 }
 
 static void	_event_kart_dir(t_B *back, t_msg *msg)
@@ -89,8 +82,8 @@ static void	_event_kart_dir(t_B *back, t_msg *msg)
 	{
 		debug_log(back->proc, "Requested dir change..");
 		sem_wait(&back->proc->shared->s_player);
-		back->p_self->move_dir = msg->buff[1];
+		back->p_self->move_dir = *(int *)(msg->buff + 1);
 		sem_post(&back->proc->shared->s_player);
-		back->p_self->move_stop = false;
+		back->p_self->is_stop = false;
 	}
 }
