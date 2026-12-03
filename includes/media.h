@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 10:15:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/26 15:24:41 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:17:48 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,11 @@ enum e_textures
 	[T_FLOOR] = DIR_TEXTURES "floor.png", \
 	[TXT_NUM] = NULL \
 }
+
+enum e_animations
+{
+	ANIM_KART = 4,	
+};
 
 //SECTION - fonts
 

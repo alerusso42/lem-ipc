@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 13:03:50 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:56:27 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,11 +102,6 @@ static void	_players_init(t_B *back)
 			player = (t_player *)p_node->content;
 			if (player == NULL)
 				continue ;
-			if (back->proc->id == player->id)
-			{
-				back->id_player = p_idx;
-				back->p_self = &back->players[p_idx];
-			}
 			if (player->team == id_team)
 				back->players[p_idx++] = *player;
 		}
@@ -116,10 +111,15 @@ static void	_players_init(t_B *back)
 	//from now on, t_player::id refers to the position in the player array
 	for (int i = 0; i != back->match->player_num; i++)
 	{
+		debug_log_int_int(back->proc, "assigned p_id %d to client %d", i, back->players[i].id);
 		back->players[i].client_id = back->players[i].id;
 		back->players[i].id = i;
+		if (back->players[i].client_id == back->proc->id)
+		{
+			back->id_player = i;
+			back->p_self = &back->players[i];
+		}
 	}
-	// if (back->proc->info.is_ai == false)
 	back->p_self->is_stop = true;
 	lst_clear(&back->players_start_info, free);
 }

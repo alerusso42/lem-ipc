@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 13:29:43 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:37:01 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@ void	B_kart_move(t_B *back)
 {
 	int	coord;
 
-	if (back->proc->info.is_master == false)
-		return ;//DEBUG ONLY
 	if (_get_data(back, &coord) == false)
 		return ;
 	if (grid_issquare_wall(back->proc, coord) == true)
@@ -108,7 +106,7 @@ static void	_get_corners(t_B *back, int corners[], int coord)
 	corners[3] = coord - 1;//left player
 	corners[4] = coord + 1;//right player
 	for (int i = 5; i != 8; i++)//below player
-		corners[i] = (coord + back->match->map_x - 1) + i;
+		corners[i] = (coord + back->match->map_x - 1) + (i - 5);
 }
 
 //⚠️NEEDS s_player/map locked
@@ -118,8 +116,14 @@ static bool	_is_dead(t_B *back, int coord)
 	int	corners[8];//number of position near squares  
 	int	team_counter[INFO_TEAM_NUM];
 	int	player_team;
+	int	id;
 
 	if (grid_issquare_wall(back->proc, coord) == true)
+		return (false);
+	id = back->map[coord].id;
+	if (id == -1)
+		return (false);
+	if (back->players[id].is_dead == true)
 		return (false);
 	player_team = back->map[coord].val;
 	_get_corners(back, corners, coord);

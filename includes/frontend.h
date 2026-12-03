@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:16:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/01 16:51:51 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/03 16:15:05 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,7 @@ enum e_timer
 	TIM_SECOND,//used to handle 1 second events
 	TIM_END,//test if no other clients are connected
 	TIM_RENDER,//delay the render
+	TIM_ANIMATION,//time of animation update
 	TIM_TEST,//use to test stuff
 	TIM_NUM
 };
@@ -112,6 +113,7 @@ struct s_frontend
 	t_proc		*proc;//process data
 	int			fps;
 	int			fps_count;//counter used to count frames; reset by TIM_SECOND
+	int			anim;//counter used to update animations
 	float		scaler_x;//used to resize sprites to screen/map size
 	float		scaler_y;
 	t_info_F	info;		

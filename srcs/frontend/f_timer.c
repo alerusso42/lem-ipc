@@ -21,6 +21,7 @@
 	[TIM_SECOND] = 1000e3, \
 	[TIM_END] = 2000e3, \
 	[TIM_RENDER] = 30e3, \
+	[TIM_ANIMATION] = GAME_SPEED,\
 	[TIM_TEST] = 5000e3, \
 	[TIM_NUM] = 0 \
 }
@@ -29,6 +30,7 @@ void	F_timeHandler_fps(t_F *front);
 void	F_timeHandler_second(t_F *front);
 void	F_timeHandler_endCheck(t_F *front);
 void	F_timeHandler_firstRender(t_F *front);
+void	F_timeHandler_animation(t_F *front);
 void	F_timeHandler_test(t_F *front);
 
 #define TIMERS_HANDLER	\
@@ -38,6 +40,7 @@ void	F_timeHandler_test(t_F *front);
 	[TIM_SECOND] = F_timeHandler_second, \
 	[TIM_END] = F_timeHandler_endCheck, \
 	[TIM_RENDER] = F_timeHandler_firstRender, \
+	[TIM_ANIMATION] = F_timeHandler_animation, \
 	[TIM_TEST] = F_timeHandler_test, \
 	[TIM_NUM] = NULL \
 }
@@ -89,6 +92,12 @@ void	F_timeHandler_firstRender(t_F *front)
 {
 	F_render_reset(front);
 	front->timers[TIM_RENDER].handler = NULL;
+}
+
+//update animations
+void	F_timeHandler_animation(t_F *front)
+{
+	front->anim++;
 }
 
 void	F_timeHandler_test(t_F *front)

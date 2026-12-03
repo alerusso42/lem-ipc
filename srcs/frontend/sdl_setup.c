@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/01 16:52:33 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:17:57 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ void	F_create(t_proc *data)
 		return ;
 	sem_wait(&data->shared->s_gen);
 	data->shared->n_client += 1;
+	debug_log_int(data, "number of active clients: %d", data->shared->n_client);
 	sem_post(&data->shared->s_gen);
 	F_start(&front, data);
 	debug_log(data, "start engine");

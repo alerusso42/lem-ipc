@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 10:45:46 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:15:00 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void	F_render_grid(t_F *front)
 	}
 	sprite.h = INFO_SPRITE_SIZE;
 	sprite.w = INFO_SPRITE_SIZE;
-	sprite.x = 0;
+	sprite.x = INFO_SPRITE_SIZE * (front->anim % ANIM_KART);
 	sprite.y = 0;
 	for (int i = 0; i != front->match->player_num; i++)
 	{
@@ -61,6 +61,7 @@ void	F_render_grid(t_F *front)
 		y = front->players_copy[i].coord / front->match->map_x;
 		rect.x = x * front->scaler_x;
 		rect.y = y * front->scaler_y;
+		sprite.y = INFO_SPRITE_SIZE * (shift_reverse(front->players_copy[i].move_dir >> 1));
 		// rect.x = (float)front->sdl.win_x * (x / (float)front->match->map_x);
 		// rect.y = (float)front->sdl.win_y * (y / (float)front->match->map_y);
 		// rect.x += front->players_copy[i].edge.x;
