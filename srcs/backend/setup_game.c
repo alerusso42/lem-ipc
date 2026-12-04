@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   setup_game.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 15:56:27 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:32:01 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,7 @@ static void	_players_init(t_B *back)
 		debug_log_int_int(back->proc, "assigned p_id %d to client %d", i, back->players[i].id);
 		back->players[i].client_id = back->players[i].id;
 		back->players[i].id = i;
+		back->players[i].move_dir = MOVE_EAST;
 		if (back->players[i].client_id == back->proc->id)
 		{
 			back->id_player = i;

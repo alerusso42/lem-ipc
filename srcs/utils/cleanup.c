@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:53:13 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/03 15:59:05 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/04 11:55:24 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 	{
 		shared->n_client -= 1;
 		sem_post(&shared->s_gen);
-		debug_log_int(data, "client left: %d", shared->n_client);
+		debug_log_int(data, "$Cprocess left$Z: %d", shared->n_client);
 	}
 	debug_log(data, "$Cexit after cleanup$Z");
 	munmap(shared, sizeof(t_shared));

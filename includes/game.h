@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 15:55:24 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:21:02 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,8 @@ enum e_game
 	INFO_TEAM_GREEN		= 0b10,
 	INFO_TEAM_BLUE	 	= 0b11,
 	INFO_TEAM_NUM,
+	INFO_KART_PUSH		= 1,
+	INFO_KART_STUN		= 2,
 	INFO_KART_TO_KILL	= 2,//number of adiacent karts to kill a player
 	INFO_PLAYER_END		= -1,//mark that player array is finished
 	INFO_MAP_X			= 1,//map x = MAP_X * n_player
@@ -39,35 +41,6 @@ enum e_game
 	MOVE_X				= MOVE_WEST | MOVE_EAST,
 	MOVE_REVERSE		= MOVE_NORTH | MOVE_WEST,//decrements x/y
 };
-
-#define CORNERS	\
-(const int[])\
-{\
-	[CORNER_SW]		=	MOVE_SOUTH | MOVE_WEST,\
-	[CORNER_NW]		=	MOVE_NORTH | MOVE_WEST,\
-	[CORNER_NE]		=	MOVE_NORTH | MOVE_EAST,\
-	[CORNER_SE]		=	MOVE_SOUTH | MOVE_EAST,\
-	[CORNER_NUM]	=	0\
-}
-
-/*
-#define MOVE_OPPOSITE \
-(const int[])\
-{\
-	[MOVE_NORTH]	= MOVE_SOUTH,\
-	[MOVE_EAST]		= MOVE_WEST,\
-	[MOVE_SOUTH]	= MOVE_NORTH,\
-	[MOVE_WEST]		= MOVE_EAST,\
-}
-
-#define POS_FROM_MOVE \
-(const int[])\
-{\
-	[MOVE_NORTH]	= POS_NORTH,\
-	[MOVE_EAST]		= POS_EAST\
-	[MOVE_SOUTH]	= POS_SOUTH,\
-	[MOVE_WEST]		= POS_WEST\
-}*/
 
 #define TEAMS_STR \
 (const char *[])\
@@ -85,24 +58,30 @@ enum e_default_settings
 
 enum e_squares
 {
-	SQ_RED = INFO_TEAM_RED,	
+	SQ_RED = INFO_TEAM_RED,
 	SQ_YELLOW = INFO_TEAM_YELLOW,
 	SQ_GREEN = INFO_TEAM_GREEN,
 	SQ_BLUE = INFO_TEAM_BLUE,
 	SQ_FREE,
 	SQ_WALL,
+	SQ_WALL_DMG1,
+	SQ_WALL_DMG2,
+	SQ_WALL_DMG3,
 	SQ_NUM
 };
 
 #define EMOJI_MAP \
 (const char *[])\
 {\
-	[SQ_RED] 	= "🔴",\
-	[SQ_YELLOW]	= "🟡",\
-	[SQ_GREEN]	= "🟢",\
-	[SQ_BLUE]	= "🔵",\
-	[SQ_FREE]	= "  ",\
-	[SQ_WALL]	= "🧱",\
+	[SQ_RED] 		= "🔴",\
+	[SQ_YELLOW]		= "🟡",\
+	[SQ_GREEN]		= "🟢",\
+	[SQ_BLUE]		= "🔵",\
+	[SQ_FREE]		= "  ",\
+	[SQ_WALL]		= "🧱",\
+	[SQ_WALL_DMG1]	= "🧱",\
+	[SQ_WALL_DMG2]	= "🧱",\
+	[SQ_WALL_DMG3]	= "🧱",\
 	[SQ_NUM]	= NULL,\
 }
 
@@ -142,10 +121,12 @@ typedef struct s_player
 	int			coord;//⚠️NEEDS s_player sem. map coord
 	int			id;
 	int			client_id;
+	int			anim_boom;//used by frontend for explosion animation
 	uint8_t		move_dir:5;//⚠️NEEDS s_player sem. see MOVE_* in enum e_game
 	uint8_t		team:2;
 	uint8_t		is_team_lock:1;
 	uint8_t		is_stun:1;//⚠️NEEDS s_gen sem. true if player is stunned
+	uint8_t		is_push:1;//⚠️NEEDS s_gen sem. true if player has been pushed
 	uint8_t		is_dead:1;//⚠️NEEDS s_gen sem. true if player is dead
 	uint8_t		is_stop:1;//⚠️NEEDS s_gen sem. true if player is not moving
 }		t_player;

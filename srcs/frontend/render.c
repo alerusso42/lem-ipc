@@ -3,14 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 17:15:00 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:23:10 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/frontend.h"
+
+static void	_choose_coords(t_F *front, SDL_FRect *rect, int coord);
+static void	_choose_texture_map(t_F *front, int coord, SDL_FRect *sprite, SDL_Texture **texture);
+static void	_choose_texture_player(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture);
 
 void	F_render_reset(t_F *front)
 {
@@ -30,53 +34,80 @@ void	F_render_reset(t_F *front)
 
 void	F_render_grid(t_F *front)
 {
-	float		x;
-	float		y;
 	SDL_FRect	rect;
 	SDL_FRect	sprite;
+	SDL_Texture	*texture;
 
 	rect.w = (float)front->sdl.win_x / front->match->map_x;
 	rect.h = (float)front->sdl.win_y / front->match->map_y;
 	grid_get_data(front->proc, front->map_copy, front->players_copy);
-	for (int i = 0; i != front->match->map_area; i++)
-	{
-		x = i % front->match->map_x;
-		y = i / front->match->map_x;
-		// rect.x = (float)front->sdl.win_x * (x / (float)front->match->map_x);
-		// rect.y = (float)front->sdl.win_y * (y / (float)front->match->map_y);
-		rect.x = x * front->scaler_x;
-		rect.y = y * front->scaler_y;
-		if (grid_issquare_wall(front->proc, i) == true)
-			SDL_RenderTexture(front->sdl.renderer, front->sdl.txt[T_WALL].ptr, NULL, &rect);
-		else
-			SDL_RenderTexture(front->sdl.renderer, front->sdl.txt[T_FLOOR].ptr, NULL, &rect);
-	}
 	sprite.h = INFO_SPRITE_SIZE;
 	sprite.w = INFO_SPRITE_SIZE;
-	sprite.x = INFO_SPRITE_SIZE * (front->anim % ANIM_KART);
-	sprite.y = 0;
+	for (int i = 0; i != front->match->map_area; i++)
+	{
+		_choose_coords(front, &rect, i);
+		_choose_texture_map(front, i, &sprite, &texture);
+		SDL_RenderTexture(front->sdl.renderer, texture, &sprite, &rect);
+	}
 	for (int i = 0; i != front->match->player_num; i++)
 	{
-		x = front->players_copy[i].coord % front->match->map_x;
-		y = front->players_copy[i].coord / front->match->map_x;
-		rect.x = x * front->scaler_x;
-		rect.y = y * front->scaler_y;
-		sprite.y = INFO_SPRITE_SIZE * (shift_reverse(front->players_copy[i].move_dir >> 1));
-		// rect.x = (float)front->sdl.win_x * (x / (float)front->match->map_x);
-		// rect.y = (float)front->sdl.win_y * (y / (float)front->match->map_y);
-		// rect.x += front->players_copy[i].edge.x;
-		// rect.y -= front->players_copy[i].edge.y;
-		// rect.x += -(front->scaler_x / 4);
-		// rect.x += front->scaler_x * (front->players_copy[i].edge.x / INFO_SPRITE_SIZE);
-		// rect.y += -(front->scaler_y / 4);
-		if (front->players_copy[i].client_id == MSGID_MASTER)
-		{
-			// debug_log_int_int(front->proc, "Master float edges: x[%d]y[%d]", (int)front->players_copy[i].edge.x, (int)front->players_copy[i].edge.y);
-			// debug_log_int(front->proc, "Master coord: sw[%d]", front->players_copy[i].map_id[0]);
-			// debug_log_int(front->proc, "Master coord: nw[%d]", front->players_copy[i].map_id[1]);
-			// debug_log_int(front->proc, "Master coord: ne[%d]", front->players_copy[i].map_id[2]);
-			// debug_log_int(front->proc, "Master coord: se[%d]", front->players_copy[i].map_id[3]);
-		}
-		SDL_RenderTexture(front->sdl.renderer, front->sdl.txt[T_KART_RED + front->players[i].team].ptr, &sprite, &rect);
+		_choose_coords(front, &rect, front->players_copy[i].coord);
+		_choose_texture_player(front, i, &sprite, &texture);
+		SDL_RenderTexture(front->sdl.renderer, texture, &sprite, &rect);
 	}
+}
+
+static void	_choose_coords(t_F *front, SDL_FRect *rect, int coord)
+{
+	float	x;
+	float	y;
+
+	x = coord % front->match->map_x;
+	y = coord / front->match->map_x;
+	rect->x = x * front->scaler_x;
+	rect->y = y * front->scaler_y;
+}
+
+static void	_choose_texture_map(t_F *front, int coord, SDL_FRect *sprite, SDL_Texture **texture)
+{
+	int	coord_x;
+
+	sprite->x = 0;
+	sprite->y = 0;
+	if (grid_issquare_wall(front->proc, coord) == true)
+	{
+		*texture = front->sdl.txt[T_WALL].ptr;
+		sprite->x = INFO_SPRITE_SIZE * (front->map_copy[coord].val - SQ_WALL);//damage level
+		coord_x = coord % front->match->map_x;
+		if (coord <= front->match->map_topr)
+			sprite->y = INFO_SPRITE_SIZE * INFO_TEAM_RED;//top side
+		else if (coord_x == (front->match->map_x - 1))
+			sprite->y = INFO_SPRITE_SIZE * INFO_TEAM_YELLOW;//right side
+		else if (coord >= front->match->map_botl)
+			sprite->y = INFO_SPRITE_SIZE * INFO_TEAM_GREEN;//bot side
+		else if (coord_x == 0)
+			sprite->y = INFO_SPRITE_SIZE * INFO_TEAM_BLUE;//left side
+		else
+			sprite->y = INFO_SPRITE_SIZE * (INFO_TEAM_BLUE + 1);//center
+	}
+	else
+		*texture = front->sdl.txt[T_FLOOR].ptr;
+}
+
+static void	_choose_texture_player(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture)
+{
+	if (front->players[id].is_dead)
+	{
+		if (front->players[id].anim_boom >= front->anim + ANIM_BOOM)
+			front->players[id].anim_boom = 0;
+		if (front->players[id].anim_boom == 0)
+			return ;
+		*texture = front->sdl.txt[T_BOOM].ptr;
+		sprite->x = INFO_SPRITE_SIZE * (front->anim - front->players[id].anim_boom);
+		sprite->y = 0;
+		return ;
+	}
+	*texture = front->sdl.txt[T_KART_RED + front->players[id].team].ptr;
+	sprite->x = INFO_SPRITE_SIZE * (front->anim % ANIM_KART);
+	sprite->y = INFO_SPRITE_SIZE * shift_reverse(front->players_copy[id].move_dir);
 }

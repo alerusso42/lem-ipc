@@ -88,6 +88,8 @@ experiment: $(IS_LIB_READY)
 
 shm_reset:
 	rm -f /dev/shm/lem-ipc_shared_memory
+# https://stackoverflow.com/questions/28086492/how-to-remove-all-the-ipc-message-queue
+	ipcrm --all=msg
 	kill -9 $(shell ps -ef | awk '/lem-ipc/ {print $$2}') || echo
 
 .PHONY: libs shm_reset run

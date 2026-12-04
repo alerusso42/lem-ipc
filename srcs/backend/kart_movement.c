@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   kart_movement.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 15:37:01 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:21:28 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/backend.h"
 
 static bool	_get_data(t_B *back, int *new_coord);
+static void	_set_game_data(t_B *back, int p1, int p2, int coord);
 static void	_upd_map(t_B *back, int coord);
 static void	_check_deaths(t_B *back, int coord);
 static void	_get_corners(t_B *back, int corners[], int coord);
@@ -26,7 +27,12 @@ void	B_kart_move(t_B *back)
 	if (_get_data(back, &coord) == false)
 		return ;
 	if (grid_issquare_wall(back->proc, coord) == true)
+	{
+		sem_wait(&back->proc->shared->s_map);
+		sem_wait(&back->proc->shared->s_player);
+		_set_game_data(back, back->p_self->id, -1, coord);
 		return ;
+	}
 	_upd_map(back, coord);
 }
 
@@ -54,19 +60,58 @@ static bool	_get_data(t_B *back, int *new_coord)
 	return (true);
 }
 
+//⚠️NEEDS s_player/map locked. function release sems
+//update players/map data
+static void	_set_game_data(t_B *back, int p1, int p2, int coord)
+{
+	// int		dir1;
+	// int		dir2;
+	// t_ids	ids;
+
+	if (p2 == -1)
+	{
+		if (back->map[coord].val < SQ_WALL_DMG3)
+			back->map[coord].val += 1;
+		timer_reset(&back->timers[TIMB_MOVE_STUN]);
+		back->players[p1].is_stun = true;
+		back->players[p1].is_push = false;
+	}
+	// else
+	// {
+	// 	dir1 = shift_reverse(back->players[p1].move_dir);
+	// 	dir2 = shift_reverse(back->players[p2].move_dir);
+	// 	if (dir1 == (dir2 + 2) % 4)//kart going to opposite directions
+	// 	{
+	// 		back->players[p1].is_stun = true;
+	// 		back->players[p2].is_stun = true;
+	// 		ids.active = p1;
+	// 		ids.passive = p2;
+	// 		msg_sendId(back->proc, back->players[p2].client_id, MSGE_KART_CRASH, &ids);
+	// 		msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_CRASH, &ids);
+	// 	}
+	// 	else
+	// 	{
+	// 		back->players[p2].is_push = true;
+	// 	}
+	// }
+	sem_post(&back->proc->shared->s_player);
+	sem_post(&back->proc->shared->s_map);
+}
+
 //update map and player data
 static void	_upd_map(t_B *back, int coord)
 {
 	bool	failure;
+	int		id;
 
 	failure = false;
 	sem_wait(&back->proc->shared->s_map);
 	sem_wait(&back->proc->shared->s_player);
 	failure = back->map[coord].val != SQ_FREE;
+	id = back->map[coord].id;
 	if (failure == true)
 	{
-		sem_post(&back->proc->shared->s_player);
-		sem_post(&back->proc->shared->s_map);
+		_set_game_data(back, back->p_self->id, id, coord);
 		return ;
 	}
 	debug_log_int_int(back->proc, "Player moved from %d to %d", back->p_self->coord, coord);
@@ -78,8 +123,6 @@ static void	_upd_map(t_B *back, int coord)
 	_check_deaths(back, coord);
 	sem_post(&back->proc->shared->s_player);
 	sem_post(&back->proc->shared->s_map);
-	if (failure)
-		return ;
 }
 
 //⚠️NEEDS s_player/map locked
@@ -148,7 +191,10 @@ static bool	_is_dead(t_B *back, int coord)
 //kills a player
 static void	_kill_player(t_B *back, int coord)
 {
+	int	cli_id;
+
 	if (coord == back->p_self->coord)
 		back->p_self->is_dead = true;
-	msg_sendAll(back->proc, MSGE_KART_DEAD, &back->map[coord].id);
+	cli_id = back->players[back->map[coord].id].client_id;
+	msg_sendAll(back->proc, MSGE_KART_DEAD, &cli_id);
 }

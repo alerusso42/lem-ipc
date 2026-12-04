@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   media.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 10:15:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/03 16:17:48 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:43:07 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ enum e_sounds
 	[S_END] = 			DIR_SOUNDS	"test.mp3", \
 	[S_BUMP] = 			DIR_SOUNDS	"test.mp3", \
 	[S_WALL_CRASH] = 	DIR_SOUNDS	"test.mp3", \
-	[S_DEATH] = 		DIR_SOUNDS	"test.mp3", \
+	[S_DEATH] = 		DIR_SOUNDS	"EXPLOSION.mp3", \
 	[S_ELIMINATION] = 	DIR_SOUNDS	"test.mp3", \
 	[S_NEW_PLAYER] = 	DIR_SOUNDS	"test.mp3", \
 	[S_DEL_PLAYER] = 	DIR_SOUNDS	"test.mp3", \
@@ -86,6 +86,7 @@ enum e_textures
 	T_KART_BLUE,
 	T_WALL,
 	T_FLOOR,
+	T_BOOM,
 	TXT_NUM	
 };
 
@@ -99,12 +100,14 @@ enum e_textures
 	[T_KART_BLUE] = DIR_TEXTURES "kart-blue.png", \
 	[T_WALL] = DIR_TEXTURES "wall.png", \
 	[T_FLOOR] = DIR_TEXTURES "floor.png", \
+	[T_BOOM] = DIR_TEXTURES "EXPLOSION.png", \
 	[TXT_NUM] = NULL \
 }
 
 enum e_animations
 {
-	ANIM_KART = 4,	
+	ANIM_KART = 4,
+	ANIM_BOOM = 6,
 };
 
 //SECTION - fonts

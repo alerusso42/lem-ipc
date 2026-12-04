@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   events_queue.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 12:47:46 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/04 14:39:54 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,19 @@ static void	_event_error(t_F *front, t_msg *msg)
 
 static void	_event_kart_dead(t_F *front, t_msg *msg)
 {
-	debug_log_int(front->proc, "I am really sorry, client %d. Your race ends HERE", _get_id(msg));
+	int	cli_id;
+
+	cli_id = _get_id(msg);
+	debug_log_int(front->proc, "I am really sorry, client %d. Your race ends HERE", cli_id);
+	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_DEATH].ptr);
+	for (int i = 0; front->players[i].id != -1; i++)
+	{
+		if (cli_id == front->players[i].client_id)
+		{
+			front->players[i].anim_boom = front->anim;
+			return ;
+		}
+	}
 }
 
 static void	_event_none(t_F *front, t_msg *msg)

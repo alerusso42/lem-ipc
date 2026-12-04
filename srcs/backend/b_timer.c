@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_timer.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 12:54:03 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:20:34 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,16 +81,26 @@ static void	B_timeHandler_bfs(t_B *back)
 
 static void	B_timeHandler_move(t_B *back)
 {
+	// bool	pushed;
+
 	B_kart_move(back);
+	// sem_wait(&back->proc->shared->s_player);
+	// pushed = back->p_self->is_stun == false && back->p_self->is_push == false;
+	// sem_post(&back->proc->shared->s_player);
+	// if (pushed)
+	// {
+	// 	B_kart_move(back);
+	// 	sem_wait(&back->proc->shared->s_player);
+	// 	back->p_self->is_push = false;
+	// 	sem_post(&back->proc->shared->s_player);
+	// }
 }
 
 static void	B_timeHandler_move_stun(t_B *back)
 {
-	debug_log(back->proc, "STUN ENDED");
 	back->timers[TIMB_MOVE_STUN].freeze = true;
-	timer_reset(&back->timers[TIMB_MOVE]);
 	sem_wait(&back->proc->shared->s_player);
-	// back->p_self->move_stun = false;
+	back->p_self->is_stun = false;
 	sem_post(&back->proc->shared->s_player);
 	
 }
