@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/05 13:52:08 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/05 15:06:11 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,8 +64,8 @@ static bool	_get_data(t_B *back, int *new_coord)
 //update players/map data
 static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 {
-	// int		dir1;
-	// int		dir2;
+	int		dir1;
+	int		dir2;
 	t_ids	ids;
 
 	if (p2 == -1)
@@ -81,24 +81,30 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 		ids.passive = coord;
 		msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_WALL, &ids);
 	}
-	// else
-	// {
-	// 	dir1 = shift_reverse(back->players[p1].move_dir);
-	// 	dir2 = shift_reverse(back->players[p2].move_dir);
-	// 	if (dir1 == (dir2 + 2) % 4)//kart going to opposite directions
-	// 	{
-	// 		back->players[p1].is_stun = true;
-	// 		back->players[p2].is_stun = true;
-	// 		ids.active = p1;
-	// 		ids.passive = p2;
-	// 		msg_sendId(back->proc, back->players[p2].client_id, MSGE_KART_CRASH, &ids);
-	// 		msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_CRASH, &ids);
-	// 	}
-	// 	else
-	// 	{
-	// 		back->players[p2].is_push = true;
-	// 	}
-	// }
+	else
+	{
+		dir1 = shift_reverse(back->players[p1].move_dir);
+		dir2 = shift_reverse(back->players[p2].move_dir);
+		if (dir1 == (dir2 + 2) % 4)//kart going to opposite directions
+		{
+			back->players[p1].is_stun = true;
+			back->players[p2].is_stun = true;
+			sem_post(&back->proc->shared->s_player);
+			sem_post(&back->proc->shared->s_map);
+			ids.active = p1;
+			ids.passive = p2;
+			msg_sendId(back->proc, back->players[p2].client_id, MSGE_KART_CRASH, &ids);
+			msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_CRASH, &ids);
+		}
+		else
+		{
+			back->players[p2].is_push = true;
+			back->players[p2].is_stop = false;
+			back->players[p2].move_dir = back->p_self->move_dir;
+			sem_post(&back->proc->shared->s_player);
+			sem_post(&back->proc->shared->s_map);
+		}
+	}
 }
 
 //update map and player data
@@ -194,10 +200,11 @@ static bool	_is_dead(t_B *back, int coord)
 //kills a player
 static void	_kill_player(t_B *back, int coord)
 {
-	int	cli_id;
+	t_player	*player;
 
-	if (coord == back->p_self->coord)
-		back->p_self->is_dead = true;
-	cli_id = back->players[back->map[coord].id].client_id;
-	msg_sendAll(back->proc, MSGE_KART_DEAD, &cli_id);
+	player = &back->players[back->map[coord].id];
+	player->is_dead = true;
+	back->map[coord].id = -1;
+	back->map[coord].val = SQ_FREE;
+	msg_sendAll(back->proc, MSGE_KART_DEAD, &player->client_id);
 }

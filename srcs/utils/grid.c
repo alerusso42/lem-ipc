@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:52:17 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/28 14:43:20 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/05 14:51:27 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	grid_get_data(t_proc *proc, t_grid *map_copy, t_player *players_copy)
 	if (map_copy)
 	{
 		sem_wait(&proc->shared->s_map);
-		for (int i = match->map_x + 1; i != match->map_area - match->map_x; i++)
+		for (int i = 0; i != match->map_area; i++)
 			map_copy[i] = proc->map[i];
 		sem_post(&proc->shared->s_map);
 	}

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/05 13:54:22 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/05 14:58:30 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,7 +125,7 @@ static void	_event_kart_dead(t_F *front, t_msg *msg)
 
 static void	_event_kart_crash(t_F *front, t_msg *msg)
 {
-	(void)front, (void)msg;	
+	(void)front, (void)msg;
 }
 
 static void	_event_kart_wall(t_F *front, t_msg *msg)

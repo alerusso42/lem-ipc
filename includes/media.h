@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 10:15:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/04 14:43:07 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/05 14:28:32 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ enum e_sounds
 	[S_START] = 		DIR_SOUNDS	"test.mp3", \
 	[S_END] = 			DIR_SOUNDS	"test.mp3", \
 	[S_BUMP] = 			DIR_SOUNDS	"test.mp3", \
-	[S_WALL_CRASH] = 	DIR_SOUNDS	"test.mp3", \
+	[S_WALL_CRASH] = 	DIR_SOUNDS	"wall_crash.mp3", \
 	[S_DEATH] = 		DIR_SOUNDS	"EXPLOSION.mp3", \
 	[S_ELIMINATION] = 	DIR_SOUNDS	"test.mp3", \
 	[S_NEW_PLAYER] = 	DIR_SOUNDS	"test.mp3", \

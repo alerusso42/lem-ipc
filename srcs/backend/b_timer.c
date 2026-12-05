@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/04 16:20:34 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/05 14:56:42 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@
 	[TIMB_MATCHMAKING] = 30e6, \
 	[TIMB_BFS] = 1e6, \
 	[TIMB_MOVE] = (GAME_SPEED), \
-	[TIMB_MOVE_STUN] = GAME_SPEED * 3, \
+	[TIMB_MOVE_STUN] = GAME_SPEED * 6, \
 	[TIMB_TEST] = 1000e3, \
 	[TIMB_NUM] = 0 \
 }
