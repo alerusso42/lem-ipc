@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 15:30:58 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/01 09:38:41 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:51:43 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,6 +146,7 @@ int			cut_string(char *string, size_t start, size_t end);
 int		int_size(int64_t n);
 int		uint_size(uint64_t n);
 int8_t	shift_reverse(uint64_t x);
+int		ft_array_cmp(int array[], int64_t size, int(*cmp)(int, int));
 
 //	FILE
 

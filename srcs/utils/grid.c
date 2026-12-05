@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:52:17 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/05 14:51:27 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/05 17:02:08 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,23 @@ bool	grid_issquare_wall(t_proc *proc, int coord)
 	if (coord_x == match->wall_off_l.x)//left middle wall
 		return (true);
 	return (false);
+}
+
+/**
+ * @brief returns a coordinate after a movement in NORTH, EAST, SOUTH or WEST.
+ * 
+ * @param proc 
+ * @param coord {int} coordinate
+ * @param mv_mask {int} MOVE_NORTH, MOVE_EAST, MOVE_SOUTH or MOVE_WEST.
+ * @return int new coordinate
+ */
+int	grid_mv_coord(t_proc *proc, int coord, int mv_mask)
+{
+	int	inc;
+
+	inc = mv_mask & MOVE_X ? 1 : proc->shared->match.map_x;
+	inc *= mv_mask & MOVE_REVERSE ? -1 : 1;
+	coord += inc;
 }
 
 /**
