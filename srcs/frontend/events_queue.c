@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/04 14:39:54 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/05 13:54:22 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ static void	_event_quit(t_F *front, t_msg *msg);
 static void	_event_start(t_F *front, t_msg *msg);
 static void	_event_error(t_F *front, t_msg *msg);
 static void	_event_kart_dead(t_F *front, t_msg *msg);
+static void	_event_kart_crash(t_F *front, t_msg *msg);
+static void	_event_kart_wall(t_F *front, t_msg *msg);
 static void	_event_none(t_F *front, t_msg *msg);
 static int	_get_id(t_msg *msg);
 
@@ -34,6 +36,8 @@ static int	_get_id(t_msg *msg);
 	[MSGE_ID_ASK] = _event_none,\
 	[MSGE_ID_RECEIVE] = _event_none,\
 	[MSGE_KART_DIR] = _event_none,\
+	[MSGE_KART_CRASH] = _event_kart_crash,\
+	[MSGE_KART_WALL] = _event_kart_wall,\
 	[MSGE_KART_DEAD] = _event_kart_dead,\
 	[MSGE_NUM] = _event_none\
 }
@@ -117,6 +121,19 @@ static void	_event_kart_dead(t_F *front, t_msg *msg)
 			return ;
 		}
 	}
+}
+
+static void	_event_kart_crash(t_F *front, t_msg *msg)
+{
+	(void)front, (void)msg;	
+}
+
+static void	_event_kart_wall(t_F *front, t_msg *msg)
+{
+	(void)front, (void)msg;
+
+	debug_log(front->proc, "KART CRASH!");
+	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_WALL_CRASH].ptr);
 }
 
 static void	_event_none(t_F *front, t_msg *msg)

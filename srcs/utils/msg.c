@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   msg.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/03 13:04:44 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/05 13:51:26 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	_parse_info(t_proc *proc, void *data);
 static void	_parse_id(t_proc *proc, void *data);
-// static void	_parse_id2(t_proc *proc, void *data);
+static void	_parse_id2(t_proc *proc, void *data);
 static void	_parse_byte(t_proc *proc, void *data);
 static void	_parse_newid(t_proc *proc, void *data);
 static void	_parse_string(t_proc *proc, void *data);
@@ -32,6 +32,8 @@ static void	_parse_none(t_proc *proc, void *data);
 	[MSGE_ID_ASK] = _parse_id,\
 	[MSGE_ID_RECEIVE] = _parse_newid,\
 	[MSGE_KART_DEAD] = _parse_id,\
+	[MSGE_KART_WALL] = _parse_id2,\
+	[MSGE_KART_CRASH] = _parse_id2,\
 	[MSGE_KART_DIR] = _parse_byte,\
 	[MSGE_NUM] = _parse_none\
 }
@@ -107,10 +109,10 @@ static void	_parse_id(t_proc *proc, void *data)
 	ft_memcpy(proc->msg.buff + 1, &proc->id, sizeof(int));
 }
 
-// static void	_parse_id2(t_proc *proc, void *data)
-// {
-// 	ft_memcpy(proc->msg.buff + 1, data, sizeof(t_ids));
-// }
+static void	_parse_id2(t_proc *proc, void *data)
+{
+	ft_memcpy(proc->msg.buff + 1, data, sizeof(t_ids));
+}
 
 static void	_parse_newid(t_proc *proc, void *data)
 {

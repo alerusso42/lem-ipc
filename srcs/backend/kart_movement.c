@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/04 16:21:28 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/05 13:52:08 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 {
 	// int		dir1;
 	// int		dir2;
-	// t_ids	ids;
+	t_ids	ids;
 
 	if (p2 == -1)
 	{
@@ -75,6 +75,11 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 		timer_reset(&back->timers[TIMB_MOVE_STUN]);
 		back->players[p1].is_stun = true;
 		back->players[p1].is_push = false;
+		sem_post(&back->proc->shared->s_player);
+		sem_post(&back->proc->shared->s_map);
+		ids.active = p1;
+		ids.passive = coord;
+		msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_WALL, &ids);
 	}
 	// else
 	// {
@@ -94,8 +99,6 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 	// 		back->players[p2].is_push = true;
 	// 	}
 	// }
-	sem_post(&back->proc->shared->s_player);
-	sem_post(&back->proc->shared->s_map);
 }
 
 //update map and player data
