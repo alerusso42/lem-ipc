@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/05 15:06:11 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 12:16:47 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ static void	_check_deaths(t_B *back, int coord);
 static void	_get_corners(t_B *back, int corners[], int coord);
 static bool	_is_dead(t_B *back, int coord);
 static void	_kill_player(t_B *back, int coord);
+static void	_upd_dir(t_B *back, int coord);
 
 void	B_kart_move(t_B *back)
 {
@@ -34,6 +35,8 @@ void	B_kart_move(t_B *back)
 		return ;
 	}
 	_upd_map(back, coord);
+	if (back->proc->info.is_ai == true)
+		_upd_dir(back, coord);
 }
 
 static bool	_get_data(t_B *back, int *new_coord)
@@ -206,5 +209,37 @@ static void	_kill_player(t_B *back, int coord)
 	player->is_dead = true;
 	back->map[coord].id = -1;
 	back->map[coord].val = SQ_FREE;
-	msg_sendAll(back->proc, MSGE_KART_DEAD, &player->client_id);
+	msg_sendAll(back->proc, MSGE_KART_DEAD, &player->id);
+}
+
+static void	_upd_dir(t_B *back, int coord)
+{
+	int		upd_coord;
+	bool	dir_lock;
+
+	if (!back->map_bfs || back->map_bfs[coord].id < BFS_RELOAD)
+	{
+		if (B_pathfinding(back) == false)
+			return ;
+	}
+	sem_wait(&back->proc->shared->s_player);
+	dir_lock = back->p_self->is_dead || back->p_self->is_push;
+	sem_post(&back->proc->shared->s_player);
+	if (dir_lock)
+		return ;
+	back->map_bfs[coord].val = BFS_VISIT;
+	for (int i = 0; i != POS_NUM; i++)
+	{
+		upd_coord = grid_mv_coord(back->proc, coord, 1 << i);
+		if (upd_coord == -1)
+			return ;
+		if (back->map_bfs[upd_coord].val == BFS_PATH)
+		{
+			sem_wait(&back->proc->shared->s_player);
+			dir_lock = back->p_self->is_dead || back->p_self->is_push;
+			if (dir_lock == false)
+				back->p_self->move_dir = 1 << i;
+			sem_post(&back->proc->shared->s_player);
+		}
+	}
 }

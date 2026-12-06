@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:28:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/30 13:49:42 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 12:26:30 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,16 +112,12 @@ void	debug_drawTeams(t_proc *proc)
 {
 	t_str	*str;
 	t_match	*match;
-	int		player_num;
 
 	if (str_new(&str, "") != 0)
 		return ;
 	match = &proc->shared->match;
-	sem_wait(&proc->shared->s_gen);
-	player_num = proc->shared->match.player_num;
-	sem_post(&proc->shared->s_gen);
 	sem_wait(&proc->shared->s_player);
-	for (int i = 0; i != player_num; i++)
+	for (int i = 0; i != proc->shared->match.player_start_num; i++)
 	{
 		for (int id_team = 0; id_team != INFO_TEAM_NUM; id_team++)
 		{
@@ -130,7 +126,7 @@ void	debug_drawTeams(t_proc *proc)
 		}
 		str_printf(str, "ID[%d], TEAM:[%s]", \
 		proc->players[i].id, EMOJI_MAP[proc->players[i].team]);
-		if (i != player_num - 1)
+		if (i != proc->shared->match.player_start_num - 1)
 			str_addr(str, '\n');
 	}
 	sem_post(&proc->shared->s_player);

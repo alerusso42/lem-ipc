@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/05 15:27:06 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 11:10:40 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,13 +33,19 @@ enum e_game
 	INFO_WALLMID_X		= 2,//
 	INFO_WALLMID_Y		= 6,//
 	INFO_SPRITE_SIZE	= 32,
-	MOVE_NORTH			= 1 << 0,
-	MOVE_EAST			= 1 << 1,
-	MOVE_SOUTH			= 1 << 2,
-	MOVE_WEST			= 1 << 3,
+	POS_NORTH			= 0,
+	POS_EAST			= 1,
+	POS_SOUTH			= 2,
+	POS_WEST			= 3,
+	POS_NUM				= 4,
+	MOVE_NORTH			= 1 << POS_NORTH,
+	MOVE_EAST			= 1 << POS_EAST,
+	MOVE_SOUTH			= 1 << POS_SOUTH,
+	MOVE_WEST			= 1 << POS_WEST,
 	MOVE_Y				= MOVE_NORTH | MOVE_SOUTH,
 	MOVE_X				= MOVE_WEST | MOVE_EAST,
 	MOVE_REVERSE		= MOVE_NORTH | MOVE_WEST,//decrements x/y
+	MOVE_INVALID		= -1,//coord would go outside of map
 };
 
 #define TEAMS_STR \
@@ -145,6 +151,7 @@ typedef struct s_match
 	t_coord	wall_off_r;//right wall offset
 	t_coord	wall_off_l;//left wall offset (only with even grid)
 	int		player_num;//⚠️NEEDS s_gen sem. number of playing clients
+	int		player_start_num;//number of playing clients during match start
 	int		map_x;
 	int		map_y;
 	int		map_area;

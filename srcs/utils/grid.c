@@ -6,33 +6,11 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:52:17 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/05 17:02:08 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 12:36:23 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/lem-ipc.h"
-
-/**
- * @brief hard copy of the shared memory map (used to avoid locking 
- * 		semaphores every frame, slowing down the engine).
- * 
- * @param proc 
- * @param grid 
- * @return true if the copy succeed, 
- * @return false otherwise.
- */
-bool	grid_copy(t_proc *proc, t_grid **grid)
-{
-	if (*grid)
-		free(*grid);
-	*grid = ft_calloc(1, proc->shared->offset_player);//heap[0] => heap[offset]
-	if (!*grid)
-		return (false);
-	sem_wait(&proc->shared->s_map);
-	ft_memcpy(*grid, proc->map, proc->shared->offset_player);
-	sem_post(&proc->shared->s_map);
-	return (true);
-}
 
 /**
  * @brief checks if the square in the coord is invalid or is a wall.
@@ -86,6 +64,9 @@ int	grid_mv_coord(t_proc *proc, int coord, int mv_mask)
 	inc = mv_mask & MOVE_X ? 1 : proc->shared->match.map_x;
 	inc *= mv_mask & MOVE_REVERSE ? -1 : 1;
 	coord += inc;
+	if (coord < 0 || coord >= proc->shared->match.map_area)
+		return (MOVE_INVALID);
+	return (coord);
 }
 
 /**
@@ -103,15 +84,17 @@ void	grid_get_data(t_proc *proc, t_grid *map_copy, t_player *players_copy)
 	if (map_copy)
 	{
 		sem_wait(&proc->shared->s_map);
-		for (int i = 0; i != match->map_area; i++)
-			map_copy[i] = proc->map[i];
+		ft_memcpy(map_copy, proc->map, match->map_area * sizeof(t_grid));
+		// for (int i = 0; i != match->map_area; i++)
+		// 	map_copy[i] = proc->map[i];
 		sem_post(&proc->shared->s_map);
 	}
 	if (players_copy)
 	{
 		sem_wait(&proc->shared->s_player);
-		for (int i = 0; i != match->player_num; i++)
-			players_copy[i] = proc->players[i];
+		ft_memcpy(players_copy, proc->players, match->player_start_num * sizeof(t_player));
+		// for (int i = 0; i != match->player_start_num; i++)
+		// 	players_copy[i] = proc->players[i];
 		sem_post(&proc->shared->s_player);
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:33:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/27 10:33:26 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 08:51:55 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ void	B_stop(t_B *backend)
 {
 	free(backend->arr_id);
 	backend->arr_id = NULL;
-	free(backend->map_copy);
-	backend->map_copy = NULL;
+	free(backend->map_bfs);
+	backend->map_bfs = NULL;
 	lst_clear(&backend->players_start_info, free);
 	cleanup(backend->proc);
 }

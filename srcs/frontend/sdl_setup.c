@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sdl_setup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/03 17:17:57 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/06 11:13:14 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,9 +117,10 @@ void	F_modeGame(t_F *front)
 	front->match = &front->proc->shared->match;
 	front->proc->map = front->map;
 	front->proc->players = front->players;
-	if (grid_copy(front->proc, &front->map_copy) == false)
+	front->map_copy = ft_calloc(1, front->proc->shared->offset_player);
+	if (!front->map_copy)
 		F_error(front, "cannot copy shared map");
-	front->players_copy = ft_calloc(front->match->player_num, sizeof(t_player));
+	front->players_copy = ft_calloc(front->match->player_start_num, sizeof(t_player));
 	if (!front->players_copy)
 		F_error(front, "malloc failed for players copy");
 	front->info.is_playing = true;

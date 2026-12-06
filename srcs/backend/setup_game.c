@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/04 14:32:01 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 12:52:02 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,9 @@ void	B_setup_game(t_B *back)
 			B_error(back, "cannot reset mmap ptr");
 		_shm_get_heap_ptr(back);
 		B_id_player(back);
-		if (back->proc->info.is_ai == false)
-			back->p_self->is_stop = true;
+		back->p_self->is_stop = false;
+		if (back->proc->info.is_ai == true)
+			B_ai_target(back);
 		return ;
 	}
 	debug_log(back->proc, "Extending shared memory..");
@@ -70,6 +71,7 @@ void	B_setup_game(t_B *back)
 	debug_log(back->proc, "Creating and populating the game grid..");
 	_players_init(back);
 	_map_init(back);
+	B_ai_target(back);
 	msg_sendAll(back->proc, MSGE_START, NULL);
 }
 
@@ -93,6 +95,7 @@ static void	_players_init(t_B *back)
 	for (int i = 0; i != INFO_TEAM_NUM; i++)
 		back->match->team_offset[i] = INFO_PLAYER_END;
 	back->match->player_num = lst_size(back->players_start_info);
+	back->match->player_start_num = back->match->player_num;
 	p_idx = 0;
 	back->match->team_offset[0] = 0;
 	for (int id_team = 0; id_team != back->proc->info.num_team; id_team++)
@@ -109,7 +112,7 @@ static void	_players_init(t_B *back)
 	}
 	back->players[p_idx].id = -1;
 	//from now on, t_player::id refers to the position in the player array
-	for (int i = 0; i != back->match->player_num; i++)
+	for (int i = 0; i != back->match->player_start_num; i++)
 	{
 		debug_log_int_int(back->proc, "assigned p_id %d to client %d", i, back->players[i].id);
 		back->players[i].client_id = back->players[i].id;
@@ -121,7 +124,8 @@ static void	_players_init(t_B *back)
 			back->p_self = &back->players[i];
 		}
 	}
-	back->p_self->is_stop = true;
+	if (back->proc->info.is_ai == false)
+		back->p_self->is_stop = true;
 	lst_clear(&back->players_start_info, free);
 }
 
@@ -151,8 +155,6 @@ static void	_map_init(t_B *back)
 		map[i].val = SQ_WALL;
 	_create_midwalls(map, match);
 	_map_add_players(back);
-	if (grid_copy(back->proc, &back->map_copy) == false)
-		B_error(back, "Cannot copy the grid");
 }
 
 static void	_create_midwalls(t_grid *map, t_match *match)
@@ -205,7 +207,7 @@ static void	_map_add_players(t_B *back)
 	spawn_offset[INFO_TEAM_BLUE] = back->match->map_x * -INFO_MAP_X;
 	last_team = -1;
 	coord = 0;
-	for (int i = 0; i != back->match->player_num; i++)
+	for (int i = 0; i != back->match->player_start_num; i++)
 	{
 		id_team = back->players[i].team;
 		if (id_team != last_team)

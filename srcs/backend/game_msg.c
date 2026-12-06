@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:49:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/04 12:11:47 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 11:44:35 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,14 +63,26 @@ static void	_event_client_quit(t_B *back, t_msg *msg)
 static void	_event_kart_dead(t_B *back, t_msg *msg)
 {
 	int	id;
+	int	cli_id;
 
 	(void)msg;
 	id = *(int *)(msg->buff + 1);
-	debug_log_int(back->proc, "Client %d is dead, $CLMAO$Z", id);
+	cli_id = back->players[id].client_id;
 	if (id == back->proc->id)
 	{
-		debug_log(back->proc, "...Wait they are talking about me, oh no!");
+		debug_log(back->proc, "goodbye, bros..");
 		B_stop(back);
+	}
+	else if (back->players[id].team == back->p_self->team)
+		debug_log(back->proc, "BROOOOOO!😭");
+	else
+	{
+		debug_log_int(back->proc, "Client %d is dead, $CLMAO$Z", cli_id);
+		if (B_ai_target(back) == false)
+		{
+			debug_log(back->proc, "WE WOOOOOON!");
+			B_stop(back);
+		}
 	}
 }
 

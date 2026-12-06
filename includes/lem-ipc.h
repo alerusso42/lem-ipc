@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:19:24 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/05 17:02:26 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 12:44:21 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,6 @@ struct s_proc
 	t_info		info;
 };
 
-void	error(t_proc *data, const char *err);
-
 typedef struct s_shared
 {
 	t_match		match;//⚠️NEEDS s_gen sem
@@ -88,7 +86,6 @@ void	msg_sendAll(t_proc *data, int msg_type, void *ptr);
 int		msg_get_id(t_msg *msg);
 bool	grid_issquare_wall(t_proc *proc, int coord);
 int		grid_mv_coord(t_proc *proc, int coord, int mv_mask);
-bool	grid_copy(t_proc *proc, t_grid **grid);
 void	grid_get_data(t_proc *proc, t_grid *map_copy, t_player *players_copy);
 void	debug_log(t_proc *proc, const char *msg);
 void	debug_drawMap(t_proc *proc);

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/04 15:23:10 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 11:13:06 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	F_render_grid(t_F *front)
 		_choose_texture_map(front, i, &sprite, &texture);
 		SDL_RenderTexture(front->sdl.renderer, texture, &sprite, &rect);
 	}
-	for (int i = 0; i != front->match->player_num; i++)
+	for (int i = 0; i != front->match->player_start_num; i++)
 	{
 		_choose_coords(front, &rect, front->players_copy[i].coord);
 		_choose_texture_player(front, i, &sprite, &texture);

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/05 16:09:47 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 12:15:30 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,11 +47,12 @@ struct s_matchmaking
 struct s_backend
 {
 	t_timer		timers[TIMB_NUM];//used to manage time events
-	t_grid		*map_copy;//frontend game map
+	t_grid		*map_bfs;//backend map copy used for bfs
 	t_match		*match;//ptr to shared memory
 	t_grid		*map;//⚠️NEEDS s_map sem. ptr to shared memory
 	t_player	*players;//⚠️NEEDS s_player sem. ptr to shared memory
 	t_player	*p_self;//⚠️NEEDS s_player sem. ptr to process player
+	t_player	*p_target;//⚠️NEEDS s_player sem. ptr to target player (ai only)
 	t_list		*players_start_info;//list from matchmaking
 	t_proc		*proc;//process data
 	uint8_t		*arr_id;//used by master to manage new client ids
@@ -76,6 +77,7 @@ enum e_backend
 	BFS_TARGET = 4,
 	BFS_PATH = INT_MAX,
 	BFS_INVALID = INT_MAX - 1,
+	BFS_RELOAD = 7//distance from which bfs is triggered with every step
 };
 
 //SECTION - functions
@@ -93,3 +95,6 @@ void	B_setup_game(t_B *back);
 void	B_game_loop(t_B *back);
 void	B_game_msg(t_B *back);
 void	B_kart_move(t_B *back);
+bool	B_ai_target(t_B *back);
+bool	B_pathfinding(t_B *back);
+void	debug_drawBfs(t_proc *proc, t_grid *grid);

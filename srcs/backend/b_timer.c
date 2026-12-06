@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/05 14:56:42 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/06 12:23:59 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 {\
 	[TIMB_ID_WAIT] = 3e6, \
 	[TIMB_MATCHMAKING] = 30e6, \
-	[TIMB_BFS] = 1e6, \
+	[TIMB_BFS] = (GAME_SPEED) * 15, \
 	[TIMB_MOVE] = (GAME_SPEED), \
 	[TIMB_MOVE_STUN] = GAME_SPEED * 6, \
 	[TIMB_TEST] = 1000e3, \
@@ -76,7 +76,15 @@ static void	B_timeHandler_matchmaking(t_B *back)
 
 static void	B_timeHandler_bfs(t_B *back)
 {
+	if (!back->p_target)
+	{
+		if (B_ai_target(back) == false)
+			B_stop(back);
+		else
+			return ;
+	}
 	debug_log(back->proc, "bfs update");
+	B_pathfinding(back);
 }
 
 static void	B_timeHandler_move(t_B *back)
