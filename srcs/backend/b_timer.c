@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 12:23:59 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/07 11:57:22 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 	[TIMB_BFS] = (GAME_SPEED) * 15, \
 	[TIMB_MOVE] = (GAME_SPEED), \
 	[TIMB_MOVE_STUN] = GAME_SPEED * 6, \
+	[TIMB_CLIENT_CHECK] = GAME_SPEED * 10,\
 	[TIMB_TEST] = 1000e3, \
 	[TIMB_NUM] = 0 \
 }
@@ -31,6 +32,7 @@ static void	B_timeHandler_matchmaking(t_B *back);
 static void	B_timeHandler_bfs(t_B *back);
 static void	B_timeHandler_move(t_B *back);
 static void	B_timeHandler_move_stun(t_B *back);
+static void	B_timeHandler_client_check(t_B *back);
 static void	B_timeHandler_test(t_B *back);
 
 #define TIMERS_B_HANDLER	\
@@ -42,6 +44,7 @@ static void	B_timeHandler_test(t_B *back);
 	[TIMB_MOVE_STUN] = B_timeHandler_move_stun, \
 	[TIMB_BFS] = B_timeHandler_bfs, \
 	[TIMB_TEST] = B_timeHandler_test, \
+	[TIMB_CLIENT_CHECK] = B_timeHandler_client_check,\
 	[TIMB_NUM] = NULL \
 }
 
@@ -111,6 +114,20 @@ static void	B_timeHandler_move_stun(t_B *back)
 	back->p_self->is_stun = false;
 	sem_post(&back->proc->shared->s_player);
 	
+}
+
+static void	B_timeHandler_client_check(t_B *back)
+{
+	bool	is_last;
+
+	sem_wait(&back->proc->shared->s_gen);
+	is_last = back->proc->shared->n_client <= 2;
+	sem_post(&back->proc->shared->s_gen);
+	if (is_last)
+	{
+		debug_log(back->proc, "It seems I am alone.. well, goodnight");
+		B_stop(back);
+	}
 }
 
 static void	B_timeHandler_test(t_B *back)

@@ -12,6 +12,7 @@ CHILD_NUM="0"
 USE_VALGRIND="false"
 USE_GDB="false"
 ARGS=""
+ARGS_CLIENTS="--ai=on"
 
 #SECTION script setup
 
@@ -90,6 +91,7 @@ main()
 {
 	local	i
 	local	pid
+	local	args_client
 
 	script_setup "$@"
 	log_info "args=$ARGS"
@@ -104,17 +106,26 @@ main()
 		kill -9 "$pid" || test "1" = "1"
 		exit 0
 	fi
+	set +u
+	if test "$2" = "--wait"; then
+		args_client="$ARGS_CLIENTS"
+	else
+		args_client=""
+	fi
+	set -u
+	log_info "args_client value: $args_client"
 	log_success "Running program"
 	i=0
 	while test "$i" -lt "$CHILD_NUM"; do
 		if test "$USE_VALGRIND" = "true"; then
-			valgrind --show-leak-kinds=all --leak-check=yes --suppressions="$PATH_SUPP" ./"$NAME" $ARGS &
+			valgrind --show-leak-kinds=all --leak-check=yes --suppressions="$PATH_SUPP" ./"$NAME" $args_client $ARGS &
 			sleep 0.1
 		else
-			./"$NAME" $ARGS &
+			./"$NAME" $args_client $ARGS &
 		fi
 		((++i))
 		sleep 0.01
+		args_client="$ARGS_CLIENTS"
 	done
 }
 

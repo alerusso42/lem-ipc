@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:47:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 12:54:07 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/07 12:01:55 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,7 @@ bool	B_pathfinding(t_B *back)
 		back->map_bfs[i].id = 0;
 	}
 	back->map_bfs[start].val = BFS_START;
+	back->map_bfs[start].id = 0;
 	back->map_bfs[target].val = BFS_TARGET;
 	if (_bfs_search(back, start) == false)
 		return (false);
@@ -208,5 +209,25 @@ void	debug_drawBfs(t_proc *proc, t_grid *grid)
 			str_printf(str, "%s", "🧱");
 	}
 	debug_log_char(proc, "Bfs result:\n%s\n", str->buff);
+	str_delete(str);
+}
+
+void	debug_lstPrint(t_B *back, t_list *list)
+{
+	t_str	*str;
+	t_list	*node;
+
+	if (!list)
+		return ;
+	if (str_new(&str, "\n") != 0)
+		return ;
+	node = list;
+	str_printf(str, "Coords:\n");
+	while (node)
+	{
+		str_printf(str, "[%d]\n", *(int *)node->content);
+		node = node->next;
+	}
+	debug_log_char(back->proc, "%s", str->buff);
 	str_delete(str);
 }

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/06 12:15:30 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/07 11:54:04 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ enum e_b_timer
 	TIMB_BFS,//triggers bfs search
 	TIMB_MOVE,//triggers movement
 	TIMB_MOVE_STUN,//timeout for stun effect
+	TIMB_CLIENT_CHECK,//used to check the client is alone
 	TIMB_TEST,//use to test stuff
 	TIMB_NUM
 };
