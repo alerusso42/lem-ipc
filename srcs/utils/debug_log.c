@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:28:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 12:26:30 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 12:04:49 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ void	debug_drawMap(t_proc *proc)
 	for (int i = match->map_topl; i != match->map_area; i++)
 	{
 		if (i != 0 && i % match->map_x == 0)
-			str_addr(str, '\n');
+			str_printf(str, "%d\n", i);
 		if (i != 0 && i % match->map_x == 0)
 			str_addr(str2, '\n');
 		str_printf(str, "%s", EMOJI_MAP[proc->map[i].val]);

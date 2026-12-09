@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 15:40:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/28 13:10:57 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 14:19:40 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,6 @@ int	main(int argc, char **argv)
 		B_id_wait(&back);
 	B_matchmaking(&back);
 	B_setup_game(&back);
-	debug_drawMap(back.proc);
-	debug_drawTeams(back.proc);
 	B_game_loop(&back);
 	B_stop(&back);
 	return (0);

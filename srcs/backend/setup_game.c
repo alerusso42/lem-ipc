@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 12:52:02 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 14:21:18 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,8 @@ void	B_setup_game(t_B *back)
 	debug_log(back->proc, "Creating and populating the game grid..");
 	_players_init(back);
 	_map_init(back);
+	debug_drawMap(back->proc);
+	debug_drawTeams(back->proc);
 	B_ai_target(back);
 	msg_sendAll(back->proc, MSGE_START, NULL);
 }

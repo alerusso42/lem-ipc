@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:56:40 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/05 16:50:35 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 12:49:02 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,8 +63,8 @@ int	ft_array_cmp(int array[], int64_t size, int(*cmp)(int, int))
 	while (i != size)
 	{
 		if (best_idx == i)
-			continue ;
-		if (!cmp && array[i] < array[best_idx])
+			;
+		else if (!cmp && array[i] < array[best_idx])
 			best_idx = i;
 		else if (cmp && cmp(array[i], array[best_idx] < 0))
 			best_idx = i;

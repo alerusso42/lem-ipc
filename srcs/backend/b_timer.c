@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/07 11:57:22 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 13:04:11 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 #define TIMERS_B_TIME	\
 (const int [])\
 {\
-	[TIMB_ID_WAIT] = 3e6, \
+	[TIMB_ID_WAIT] = 20e6, \
 	[TIMB_MATCHMAKING] = 30e6, \
 	[TIMB_BFS] = (GAME_SPEED) * 15, \
 	[TIMB_MOVE] = (GAME_SPEED), \

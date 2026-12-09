@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:47:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/07 12:01:55 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 13:51:00 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,8 @@ bool	B_pathfinding(t_B *back)
 	int	start;
 	int	target;
 
-	if (back->proc->info.is_master == false)
-		return (debug_log(back->proc, "pathfinding call"), false);
+	// if (back->proc->info.is_master == false)
+	// 	return (debug_log(back->proc, "pathfinding call"), false);
 	if (back->proc->info.is_ai == false)
 		B_error(back, "a human player called pathfinding");
 	if (!back->p_target)
@@ -78,6 +78,8 @@ bool	B_pathfinding(t_B *back)
 		back->map_bfs = ft_calloc(1, back->proc->shared->offset_player);
 	if (!back->map_bfs)
 		B_error(back, "cannot init bfs map");
+	target = -1;
+	start = -1;
 	grid_get_data(back->proc, back->map_bfs, NULL);
 	for (int i = 0; i < back->match->map_area; i++)
 	{
@@ -94,6 +96,18 @@ bool	B_pathfinding(t_B *back)
 			back->map_bfs[i].val = BFS_FLOOR;
 		back->map_bfs[i].id = 0;
 	}
+	if (start == -1)
+	{
+		debug_log_char(back->proc, "$CI've lost myself..$Z %s", back->p_self->is_dead ? "Since I am dead" : "Since this program has bugs");
+		B_stop(back);
+	}
+	else if (target == -1)
+	{
+		debug_log(back->proc, "$CBFS: Lost my target..$Z");
+		if (B_ai_target(back) == false)
+			return (debug_log(back->proc, "BFS: No targets left"), B_stop(back), false);	
+		return (false);
+	}
 	back->map_bfs[start].val = BFS_START;
 	back->map_bfs[start].id = 0;
 	back->map_bfs[target].val = BFS_TARGET;
@@ -102,18 +116,21 @@ bool	B_pathfinding(t_B *back)
 	return (_bfs_normalize(back, target));
 }
 
+int	DEBUG=0;
+
 static bool	_bfs_search(t_B *back, int start)
 {
 	t_list	*list_search;
 	int		curr;
 
+	(void)DEBUG;
 	list_search = NULL;
 	_add_coords(back, &list_search, start, 1);
 	if (list_search)
 		curr = *(int *)list_search->content;
 	while (list_search && back->map_bfs[curr].val != BFS_TARGET)
 	{
-		_add_coords(back, &list_search, start, back->map_bfs[curr].id + 1);
+		_add_coords(back, &list_search, curr, back->map_bfs[curr].id + 1);
 		back->map_bfs[curr].val = BFS_VISIT;
 		lst_delone(&list_search, free);
 		if (list_search)
@@ -169,6 +186,7 @@ static bool	_bfs_normalize(t_B *back, int target)
 		best_dir_idx = ft_array_cmp(direction, POS_NUM, NULL);
 		curr = grid_mv_coord(back->proc, curr, 1 << best_dir_idx);
 	}
+	// debug_drawBfs(back);
 	return (true);
 }
 
@@ -187,28 +205,26 @@ static int	_get_distance(t_B *back, int coord, int move_mask)
 
 //SECTION - debug
 
-void	debug_drawBfs(t_proc *proc, t_grid *grid)
+void	debug_drawBfs(t_B *back)
 {
-	t_match	*match;
 	t_str	*str;
 
-	if (!grid)
+	if (!back->map_bfs)
 		return ;
 	if (str_new(&str, "\n") != 0)
 		return ;
-	match = &proc->shared->match;
-	for (int i = match->map_topl; i != match->map_area; i++)
+	for (int i = back->match->map_topl; i != back->match->map_area; i++)
 	{
-		if (i != 0 && i % match->map_x == 0)
+		if (i != 0 && i % back->match->map_x == 0)
 			str_addr(str, '\n');
-		if (proc->map[i].val == BFS_PATH)
+		if (back->map_bfs[i].val == BFS_PATH)
 			str_printf(str, "%s", "🟢");
-		else if (proc->map[i].val == BFS_VISIT)
+		else if (back->map_bfs[i].val == BFS_VISIT)
 			str_printf(str, "%s", "🔴");
 		else
 			str_printf(str, "%s", "🧱");
 	}
-	debug_log_char(proc, "Bfs result:\n%s\n", str->buff);
+	debug_log_char(back->proc, "Bfs result:\n%s\n", str->buff);
 	str_delete(str);
 }
 
@@ -216,6 +232,7 @@ void	debug_lstPrint(t_B *back, t_list *list)
 {
 	t_str	*str;
 	t_list	*node;
+	int		i;
 
 	if (!list)
 		return ;
@@ -225,7 +242,8 @@ void	debug_lstPrint(t_B *back, t_list *list)
 	str_printf(str, "Coords:\n");
 	while (node)
 	{
-		str_printf(str, "[%d]\n", *(int *)node->content);
+		i = *(int *)node->content;
+		str_printf(str, "[%d]: {$Cid$Z = %d, $Cval$Z = %d}\n", i, back->map_bfs[i].id, back->map_bfs[i].val);
 		node = node->next;
 	}
 	debug_log_char(back->proc, "%s", str->buff);
