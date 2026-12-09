@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 12:35:33 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 17:13:02 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,10 +79,7 @@ void	B_matchmaking(t_B *back)
 	if (!matchmaking.start)
 		B_stop(back);
 	if (back->proc->info.is_master)
-	{
-		back->proc->shared->match.is_start = true;
 		debug_log(back->proc, "matchmaking done.");
-	}
 	return ;
 }
 

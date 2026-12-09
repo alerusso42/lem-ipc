@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 12:16:47 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 17:46:15 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -209,6 +209,7 @@ static void	_kill_player(t_B *back, int coord)
 	player->is_dead = true;
 	back->map[coord].id = -1;
 	back->map[coord].val = SQ_FREE;
+	debug_log_int(back->proc, "player %d is dead", player->id);
 	msg_sendAll(back->proc, MSGE_KART_DEAD, &player->id);
 }
 

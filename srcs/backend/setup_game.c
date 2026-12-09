@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 14:21:18 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 17:15:07 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ void	B_setup_game(t_B *back)
 			B_error(back, "cannot reset mmap ptr");
 		_shm_get_heap_ptr(back);
 		B_id_player(back);
-		back->p_self->is_stop = false;
 		if (back->proc->info.is_ai == true)
 			B_ai_target(back);
 		return ;
@@ -75,6 +74,9 @@ void	B_setup_game(t_B *back)
 	debug_drawTeams(back->proc);
 	B_ai_target(back);
 	msg_sendAll(back->proc, MSGE_START, NULL);
+	sem_wait(&back->proc->shared->s_gen);
+	back->proc->shared->match.is_start = true;
+	sem_post(&back->proc->shared->s_gen);
 }
 
 static void	_shm_get_heap_ptr(t_B *back)
@@ -120,6 +122,7 @@ static void	_players_init(t_B *back)
 		back->players[i].client_id = back->players[i].id;
 		back->players[i].id = i;
 		back->players[i].move_dir = MOVE_EAST;
+		back->players[i].is_stop = true;
 		if (back->players[i].client_id == back->proc->id)
 		{
 			back->id_player = i;

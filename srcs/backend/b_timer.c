@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 13:04:11 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 17:26:43 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 	[TIMB_MOVE] = (GAME_SPEED), \
 	[TIMB_MOVE_STUN] = GAME_SPEED * 6, \
 	[TIMB_CLIENT_CHECK] = GAME_SPEED * 10,\
-	[TIMB_TEST] = 1000e3, \
+	[TIMB_TEST] = 4e6, \
 	[TIMB_NUM] = 0 \
 }
 
@@ -87,7 +87,12 @@ static void	B_timeHandler_bfs(t_B *back)
 			return ;
 	}
 	debug_log(back->proc, "bfs update");
-	B_pathfinding(back);
+	if (B_pathfinding(back) == true)
+	{
+		sem_wait(&back->proc->shared->s_player);
+		back->p_self->is_stop = false;
+		sem_post(&back->proc->shared->s_player);
+	}
 }
 
 static void	B_timeHandler_move(t_B *back)
@@ -133,5 +138,5 @@ static void	B_timeHandler_client_check(t_B *back)
 static void	B_timeHandler_test(t_B *back)
 {
 	(void)back;
-	// debug_log_int(back->proc, "time left after a second: %d milliseconds", back->timers[TIMB_MATCHMAKING]._curr / 1000);
+	debug_drawMap(back->proc);
 }

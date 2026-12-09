@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 13:43:58 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/09 17:45:01 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 static void	_choose_coords(t_F *front, SDL_FRect *rect, int coord);
 static void	_choose_texture_map(t_F *front, int coord, SDL_FRect *sprite, SDL_Texture **texture);
 static bool	_choose_texture_player(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture);
+static bool	_choose_texture_explosion(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture);
 
 void	F_render_reset(t_F *front)
 {
@@ -51,9 +52,16 @@ void	F_render_grid(t_F *front)
 	}
 	for (int i = 0; i != front->match->player_start_num; i++)
 	{
-		_choose_coords(front, &rect, front->players_copy[i].coord);
 		if (_choose_texture_player(front, i, &sprite, &texture) == false)
 			continue ;
+		_choose_coords(front, &rect, front->players_copy[i].coord);
+		SDL_RenderTexture(front->sdl.renderer, texture, &sprite, &rect);
+	}
+	for (int i = 0; i != front->match->player_start_num; i++)
+	{
+		if (_choose_texture_explosion(front, i, &sprite, &texture) == false)
+			continue ;
+		_choose_coords(front, &rect, front->players_copy[i].coord);
 		SDL_RenderTexture(front->sdl.renderer, texture, &sprite, &rect);
 	}
 }
@@ -97,19 +105,24 @@ static void	_choose_texture_map(t_F *front, int coord, SDL_FRect *sprite, SDL_Te
 
 static bool	_choose_texture_player(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture)
 {
-	if (front->players[id].is_dead)
-	{
-		if (front->players[id].anim_boom >= front->anim + ANIM_BOOM)
-			front->players[id].anim_boom = 0;
-		if (front->players[id].anim_boom == 0)
-			return (false);
-		*texture = front->sdl.txt[T_BOOM].ptr;
-		sprite->x = INFO_SPRITE_SIZE * (front->anim - front->players[id].anim_boom);
-		sprite->y = 0;
-		return (true);
-	}
+	if (front->players_copy[id].is_dead == true)
+		return (false);
 	*texture = front->sdl.txt[T_KART_RED + front->players[id].team].ptr;
 	sprite->x = INFO_SPRITE_SIZE * (front->anim % ANIM_KART);
 	sprite->y = INFO_SPRITE_SIZE * shift_reverse(front->players_copy[id].move_dir);
+	return (true);
+}
+
+static bool	_choose_texture_explosion(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture)
+{
+	if (front->players_copy[id].is_dead == false)
+		return (false);
+	if (front->players[id].anim_boom == 0)
+		return (false);
+	if (front->players[id].anim_boom >= front->anim + ANIM_BOOM)
+		front->players[id].anim_boom = 0;
+	*texture = front->sdl.txt[T_BOOM].ptr;
+	sprite->x = INFO_SPRITE_SIZE * (front->anim - front->players[id].anim_boom);
+	sprite->y = 0;
 	return (true);
 }
