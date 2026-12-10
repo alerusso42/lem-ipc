@@ -6,12 +6,13 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:47:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 13:51:00 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 12:17:22 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/backend.h"
 
+static void	_bfs_get_map(t_B *back, int *start, int *target);
 static bool	_bfs_search(t_B *back, int start);
 static void	_add_coords(t_B *back, t_list **list, int coord, int distance);
 static bool	_bfs_normalize(t_B *back, int target);
@@ -54,7 +55,6 @@ static int	_get_distance(t_B *back, int coord, int move_mask);
 			-	direction[DIR_WEST] = coord_west->distance
 			-	set curr_coord to grid_mv_coord(curr_coord, (1 << ft_array_cmp(direction, DIRS, NULL)))
 */
-//ciao
 
 /**
  * @brief populates the t_backend::map_bfs with the best path to reach target.
@@ -78,24 +78,7 @@ bool	B_pathfinding(t_B *back)
 		back->map_bfs = ft_calloc(1, back->proc->shared->offset_player);
 	if (!back->map_bfs)
 		B_error(back, "cannot init bfs map");
-	target = -1;
-	start = -1;
-	grid_get_data(back->proc, back->map_bfs, NULL);
-	for (int i = 0; i < back->match->map_area; i++)
-	{
-		if (back->map_bfs[i].id == back->p_self->id)
-			start = i;
-		else if (back->map_bfs[i].id == back->p_target->id)
-			target = i;
-		else if (back->map_bfs[i].val >= SQ_WALL && back->map_bfs[i].val <= SQ_WALL_DMG3)
-		{
-			back->map_bfs[i].val = BFS_INVALID;
-			back->map_bfs[i].id = BFS_INVALID;
-		}
-		else
-			back->map_bfs[i].val = BFS_FLOOR;
-		back->map_bfs[i].id = 0;
-	}
+	_bfs_get_map(back, &start, &target);
 	if (start == -1)
 	{
 		debug_log_char(back->proc, "$CI've lost myself..$Z %s", back->p_self->is_dead ? "Since I am dead" : "Since this program has bugs");
@@ -116,14 +99,38 @@ bool	B_pathfinding(t_B *back)
 	return (_bfs_normalize(back, target));
 }
 
-int	DEBUG=0;
+static void	_bfs_get_map(t_B *back, int *start, int *target)
+{
+	*target = -1;
+	*start = -1;
+	grid_get_data(back->proc, back->map_bfs, NULL);
+	for (int i = 0; i < back->match->map_area; i++)
+	{
+		if (back->map_bfs[i].id == back->p_self->id)
+			*start = i;
+		else if (back->map_bfs[i].id == back->p_target->id)
+			*target = i;
+		else if (back->map_bfs[i].val >= SQ_WALL && back->map_bfs[i].val <= SQ_WALL_DMG3)
+		{
+			back->map_bfs[i].val = BFS_INVALID;
+			back->map_bfs[i].id = BFS_INVALID;
+		}
+		else if (back->bfs_distance < BFS_NEAR && back->map_bfs[i].id != -1)
+		{
+			back->map_bfs[i].val = BFS_INVALID;
+			back->map_bfs[i].id = BFS_INVALID;
+		}
+		else
+			back->map_bfs[i].val = BFS_FLOOR;
+		back->map_bfs[i].id = 0;
+	}
+}
 
 static bool	_bfs_search(t_B *back, int start)
 {
 	t_list	*list_search;
 	int		curr;
 
-	(void)DEBUG;
 	list_search = NULL;
 	_add_coords(back, &list_search, start, 1);
 	if (list_search)
@@ -175,6 +182,7 @@ static bool	_bfs_normalize(t_B *back, int target)
 	int	direction[POS_NUM];
 	int	best_dir_idx;
 
+	back->bfs_distance = back->map_bfs[target].id;
 	curr = target;
 	while (back->map_bfs[curr].val != BFS_START)
 	{
@@ -186,6 +194,7 @@ static bool	_bfs_normalize(t_B *back, int target)
 		best_dir_idx = ft_array_cmp(direction, POS_NUM, NULL);
 		curr = grid_mv_coord(back->proc, curr, 1 << best_dir_idx);
 	}
+	back->map_bfs[curr].val = BFS_START;
 	// debug_drawBfs(back);
 	return (true);
 }
@@ -221,6 +230,8 @@ void	debug_drawBfs(t_B *back)
 			str_printf(str, "%s", "🟢");
 		else if (back->map_bfs[i].val == BFS_VISIT)
 			str_printf(str, "%s", "🔴");
+		else if (back->map_bfs[i].val == BFS_START)
+			str_printf(str, "%s", "🔵");
 		else
 			str_printf(str, "%s", "🧱");
 	}

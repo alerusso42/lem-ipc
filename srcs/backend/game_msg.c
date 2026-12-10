@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:49:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 10:58:42 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 13:29:50 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ static void	_event_client_del(t_B *back, t_msg *msg);
 static void	_event_client_quit(t_B *back, t_msg *msg);
 static void	_event_kart_dir(t_B *back, t_msg *msg);
 static void	_event_kart_dead(t_B *back, t_msg *msg);
+static void	_event_kart_crash(t_B *back, t_msg *msg);
 
 #define EVENTS_HANDLER \
 (void (*[])(t_B*, t_msg*))\
@@ -29,6 +30,7 @@ static void	_event_kart_dead(t_B *back, t_msg *msg);
 	[MSGE_ID_RECEIVE] = NULL,\
 	[MSGE_KART_DIR] = _event_kart_dir,\
 	[MSGE_KART_DEAD] = _event_kart_dead,\
+	[MSGE_KART_CRASH] = _event_kart_crash,\
 	[MSGE_NUM] = NULL\
 }
 
@@ -99,4 +101,10 @@ static void	_event_kart_dir(t_B *back, t_msg *msg)
 		sem_post(&back->proc->shared->s_player);
 		back->p_self->is_stop = false;
 	}
+}
+
+static void	_event_kart_crash(t_B *back, t_msg *msg)
+{
+	(void)msg;
+	timer_reset(&back->timers[TIMB_MOVE_STUN]);
 }

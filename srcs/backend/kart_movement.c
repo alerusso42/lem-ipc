@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 10:56:04 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 12:59:54 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,14 @@ static void	_check_deaths(t_B *back, int coord);
 static void	_get_corners(t_B *back, int corners[], int coord);
 static bool	_is_dead(t_B *back, int coord);
 static void	_kill_player(t_B *back, int coord);
-static void	_upd_dir(t_B *back, int coord);
+static void	_get_dir(t_B *back);
 
 void	B_kart_move(t_B *back)
 {
 	int	coord;
 
+	if (back->proc->info.is_ai == true)
+		_get_dir(back);
 	if (_get_data(back, &coord) == false)
 		return ;
 	if (grid_issquare_wall(back->proc, coord) == true)
@@ -35,8 +37,9 @@ void	B_kart_move(t_B *back)
 		return ;
 	}
 	_upd_map(back, coord);
-	if (back->proc->info.is_ai == true)
-		_upd_dir(back, coord);
+	if (back->proc->info.is_ai == true && back->p_target == NULL)
+		if (B_ai_target(back) == false)
+			B_stop(back);
 }
 
 static bool	_get_data(t_B *back, int *new_coord)
@@ -47,6 +50,10 @@ static bool	_get_data(t_B *back, int *new_coord)
 	if (back->p_self->is_dead || back->p_self->is_stop || back->p_self->is_stun)
 	{
 		sem_post(&back->proc->shared->s_player);
+		if (back->p_self->is_stop)
+			debug_log(back->proc, "cannot move: stop");
+		else if (back->p_self->is_stun)
+			debug_log(back->proc, "cannot move: stun");
 		return (false);
 	}
 	*new_coord = back->p_self->coord;
@@ -77,7 +84,6 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 			back->map[coord].val += 1;
 		timer_reset(&back->timers[TIMB_MOVE_STUN]);
 		back->players[p1].is_stun = true;
-		back->players[p1].is_push = false;
 		sem_post(&back->proc->shared->s_player);
 		sem_post(&back->proc->shared->s_map);
 		ids.active = p1;
@@ -101,7 +107,6 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 		}
 		else
 		{
-			back->players[p2].is_push = true;
 			back->players[p2].is_stop = false;
 			back->players[p2].move_dir = back->p_self->move_dir;
 			sem_post(&back->proc->shared->s_player);
@@ -217,34 +222,43 @@ static void	_kill_player(t_B *back, int coord)
 		debug_log(back->proc, "I am dead");
 	else
 		debug_log_int(back->proc, "client %d is dead", player->client_id);
+	if (back->p_target && back->p_target->id == player->id)
+		back->p_target = NULL;
 	msg_sendAll(back->proc, MSGE_KART_DEAD, &player->id);
 }
 
-static void	_upd_dir(t_B *back, int coord)
+static void	_get_dir(t_B *back)
 {
 	int		upd_coord;
+	int		p_pos;
 	bool	dir_lock;
 
-	if (!back->map_bfs || back->map_bfs[coord].id < BFS_RELOAD)
+	sem_wait(&back->proc->shared->s_map);
+	p_pos = back->p_self->coord;
+	sem_post(&back->proc->shared->s_map);
+	if (!back->map_bfs || back->map_bfs[p_pos].id < BFS_NEAR)
 	{
 		if (B_pathfinding(back) == false)
 			return ;
 	}
 	sem_wait(&back->proc->shared->s_player);
-	dir_lock = back->p_self->is_dead || back->p_self->is_push;
+	dir_lock = back->p_self->is_dead;
 	sem_post(&back->proc->shared->s_player);
 	if (dir_lock)
 		return ;
-	back->map_bfs[coord].val = BFS_VISIT;
+	sem_wait(&back->proc->shared->s_map);
+	p_pos = back->p_self->coord;
+	sem_post(&back->proc->shared->s_map);
+	back->map_bfs[p_pos].val = BFS_VISIT;
 	for (int i = 0; i != POS_NUM; i++)
 	{
-		upd_coord = grid_mv_coord(back->proc, coord, 1 << i);
+		upd_coord = grid_mv_coord(back->proc, p_pos, 1 << i);
 		if (upd_coord == -1)
 			return ;
 		if (back->map_bfs[upd_coord].val == BFS_PATH)
 		{
 			sem_wait(&back->proc->shared->s_player);
-			dir_lock = back->p_self->is_dead || back->p_self->is_push;
+			dir_lock = back->p_self->is_dead;
 			if (dir_lock == false)
 				back->p_self->move_dir = 1 << i;
 			sem_post(&back->proc->shared->s_player);

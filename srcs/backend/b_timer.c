@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 10:47:04 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 11:41:20 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,8 @@ static void	B_timeHandler_matchmaking(t_B *back)
 
 static void	B_timeHandler_bfs(t_B *back)
 {
+	(void)back;
+	return ;
 	if (!back->p_target)
 	{
 		if (B_ai_target(back) == false)
@@ -138,5 +140,6 @@ static void	B_timeHandler_client_check(t_B *back)
 static void	B_timeHandler_test(t_B *back)
 {
 	(void)back;
-	//debug_drawMap(back->proc);
+	if (back->p_self->team == INFO_TEAM_GREEN)
+		debug_drawBfs(back);
 }

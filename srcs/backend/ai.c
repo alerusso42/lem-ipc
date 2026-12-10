@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:01:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 12:18:57 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 12:10:43 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ bool	B_ai_target(t_B *back)
 	bool	is_dead;
 	int		target;
 
+	back->bfs_distance = INT_MAX;
 	target = back->p_target ? back->p_target->id : -1;
 	for (int i = back->p_self->id + 1; i != back->p_self->id; i++)
 	{

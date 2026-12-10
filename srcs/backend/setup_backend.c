@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:33:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 12:35:04 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 12:55:33 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,5 +33,13 @@ void	B_error(t_B *backend, const char *err)
 void	B_sigint(int sig)
 {
 	(void)sig;
+	global_sigint = true;	
+}
+
+void	B_sigsegv(int sig)
+{
+	(void)sig;
+	write(1, "SEGFAULT DETECTED\n", 18);
+	raise(SIGSEGV);
 	global_sigint = true;	
 }

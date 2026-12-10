@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 11:10:40 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 11:54:45 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,7 +132,6 @@ typedef struct s_player
 	uint8_t		team:2;
 	uint8_t		is_team_lock:1;
 	uint8_t		is_stun:1;//⚠️NEEDS s_gen sem. true if player is stunned
-	uint8_t		is_push:1;//⚠️NEEDS s_gen sem. true if player has been pushed
 	uint8_t		is_dead:1;//⚠️NEEDS s_gen sem. true if player is dead
 	uint8_t		is_stop:1;//⚠️NEEDS s_gen sem. true if player is not moving
 }		t_player;

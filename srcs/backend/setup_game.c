@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 17:15:07 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 12:32:18 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ void	B_setup_game(t_B *back)
 	int		n_cli;
 	int		map_len;
 
+	back->bfs_distance = INT_MAX;
 	if (back->proc->info.is_master == false)
 	{
 		debug_log(back->proc, "Extending mmap ptr..");
@@ -122,7 +123,6 @@ static void	_players_init(t_B *back)
 		back->players[i].client_id = back->players[i].id;
 		back->players[i].id = i;
 		back->players[i].move_dir = MOVE_EAST;
-		back->players[i].is_stop = true;
 		if (back->players[i].client_id == back->proc->id)
 		{
 			back->id_player = i;

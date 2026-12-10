@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/09 12:55:42 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 12:07:31 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ struct s_backend
 	t_proc		*proc;//process data
 	uint8_t		*arr_id;//used by master to manage new client ids
 	int32_t		id_player;
+	int			bfs_distance;
 	int8_t		corner_update;//marks that a kart corner needs update
 	uint8_t		move_dir:4;//local copy of player_self::move_dir
 	uint8_t		power_on:1;
@@ -78,12 +79,13 @@ enum e_backend
 	BFS_TARGET = 4,
 	BFS_PATH = INT_MAX,
 	BFS_INVALID = INT_MAX - 1,
-	BFS_RELOAD = 7//distance from which bfs is triggered with every step
+	BFS_NEAR = 7//distance from which bfs is triggered with every step
 };
 
 //SECTION - functions
 
 void	B_sigint(int sig);
+void	B_sigsegv(int sig);
 void	B_stop(t_B *backend);
 void	B_error(t_B *backend, const char *err);
 void	B_timer_start(t_B *back);
