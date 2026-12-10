@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 13:54:34 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 11:02:28 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static void	_parse_none(t_proc *proc, void *data);
 	[MSGE_ERROR] = _parse_string,\
 	[MSGE_ID_ASK] = _parse_id,\
 	[MSGE_ID_RECEIVE] = _parse_newid,\
-	[MSGE_KART_DEAD] = _parse_id,\
+	[MSGE_KART_DEAD] = _parse_newid,\
 	[MSGE_KART_WALL] = _parse_id2,\
 	[MSGE_KART_CRASH] = _parse_id2,\
 	[MSGE_KART_DIR] = _parse_byte,\
@@ -98,7 +98,7 @@ void	msg_sendAll(t_proc *proc, int msg_type, void *data)
 		return ;
 	sem_wait(&proc->shared->s_gen);
 	if (proc->shared->match.is_start == true)
-		n_client = proc->shared->match.player_start_num;
+		n_client = proc->shared->match.player_start_num + 1;
 	else
 		n_client = proc->shared->n_client;
 	sem_post(&proc->shared->s_gen);

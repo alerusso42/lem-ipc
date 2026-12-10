@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 17:47:21 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 10:55:38 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ static void	_event_kart_dead(t_F *front, t_msg *msg)
 
 	id = _get_id(msg);
 	cli_id = front->players[id].client_id;
-	debug_log_int(front->proc, "I am really sorry, player %d. Your race ends HERE", cli_id);
+	debug_log_int(front->proc, "I am really sorry, client %d. Your race ends HERE", cli_id);
 	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_DEATH].ptr);
 	front->players[id].anim_boom = front->anim;
 }
@@ -127,7 +127,7 @@ static void	_event_kart_wall(t_F *front, t_msg *msg)
 {
 	(void)front, (void)msg;
 
-	debug_log(front->proc, "KART CRASH!");
+	//debug_log(front->proc, "KART CRASH!");
 	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_WALL_CRASH].ptr);
 }
 

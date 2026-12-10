@@ -18,9 +18,9 @@
 (const int [])\
 {\
 	[TIM_FPS] = FRAME_TIME, \
-	[TIM_SECOND] = 1000e3, \
-	[TIM_END] = 2000e3, \
-	[TIM_RENDER] = 30e3, \
+	[TIM_SECOND] = 1e6, \
+	[TIM_END] = 2e6, \
+	[TIM_RENDER] = 100e3, \
 	[TIM_ANIMATION] = GAME_SPEED,\
 	[TIM_TEST] = 5000e3, \
 	[TIM_NUM] = 0 \

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 17:26:43 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 10:47:04 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ static void	B_timeHandler_bfs(t_B *back)
 		else
 			return ;
 	}
-	debug_log(back->proc, "bfs update");
+	//debug_log(back->proc, "bfs update");
 	if (B_pathfinding(back) == true)
 	{
 		sem_wait(&back->proc->shared->s_player);
@@ -138,5 +138,5 @@ static void	B_timeHandler_client_check(t_B *back)
 static void	B_timeHandler_test(t_B *back)
 {
 	(void)back;
-	debug_drawMap(back->proc);
+	//debug_drawMap(back->proc);
 }

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 17:46:15 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 10:56:04 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,7 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 static void	_upd_map(t_B *back, int coord)
 {
 	bool	failure;
+	bool	is_dead;
 	int		id;
 
 	failure = false;
@@ -126,15 +127,18 @@ static void	_upd_map(t_B *back, int coord)
 		_set_game_data(back, back->p_self->id, id, coord);
 		return ;
 	}
-	debug_log_int_int(back->proc, "Player moved from %d to %d", back->p_self->coord, coord);
+	//debug_log_int_int(back->proc, "Player moved from %d to %d", back->p_self->coord, coord);
 	back->map[back->p_self->coord].id = -1;
 	back->map[back->p_self->coord].val = SQ_FREE;
 	back->map[coord].id = back->p_self->id;
 	back->map[coord].val = back->p_self->team;
 	back->p_self->coord = coord;
 	_check_deaths(back, coord);
+	is_dead = back->p_self->is_dead;
 	sem_post(&back->proc->shared->s_player);
 	sem_post(&back->proc->shared->s_map);
+	if (is_dead == true)
+		B_stop(back);
 }
 
 //⚠️NEEDS s_player/map locked
@@ -209,7 +213,10 @@ static void	_kill_player(t_B *back, int coord)
 	player->is_dead = true;
 	back->map[coord].id = -1;
 	back->map[coord].val = SQ_FREE;
-	debug_log_int(back->proc, "player %d is dead", player->id);
+	if (player->client_id == back->proc->id)
+		debug_log(back->proc, "I am dead");
+	else
+		debug_log_int(back->proc, "client %d is dead", player->client_id);
 	msg_sendAll(back->proc, MSGE_KART_DEAD, &player->id);
 }
 
