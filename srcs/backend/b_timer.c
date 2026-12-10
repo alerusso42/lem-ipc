@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 11:41:20 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 16:23:37 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,11 +116,10 @@ static void	B_timeHandler_move(t_B *back)
 
 static void	B_timeHandler_move_stun(t_B *back)
 {
-	back->timers[TIMB_MOVE_STUN].freeze = true;
+	//back->timers[TIMB_MOVE_STUN].freeze = true;
 	sem_wait(&back->proc->shared->s_player);
 	back->p_self->is_stun = false;
 	sem_post(&back->proc->shared->s_player);
-	
 }
 
 static void	B_timeHandler_client_check(t_B *back)
@@ -140,6 +139,8 @@ static void	B_timeHandler_client_check(t_B *back)
 static void	B_timeHandler_test(t_B *back)
 {
 	(void)back;
+	if (!back->p_self)
+		return ;
 	if (back->p_self->team == INFO_TEAM_GREEN)
 		debug_drawBfs(back);
 }

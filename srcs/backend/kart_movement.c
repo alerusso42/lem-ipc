@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 12:59:54 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 15:27:37 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,9 @@ static bool	_get_data(t_B *back, int *new_coord)
 	{
 		sem_post(&back->proc->shared->s_player);
 		if (back->p_self->is_stop)
-			debug_log(back->proc, "cannot move: stop");
+			debug_log_char(back->proc, "%s cannot move: stop", EMOJI_MAP[back->p_self->team]);
 		else if (back->p_self->is_stun)
-			debug_log(back->proc, "cannot move: stun");
+			debug_log_char(back->proc, "%s cannot move: stun", EMOJI_MAP[back->p_self->team]);
 		return (false);
 	}
 	*new_coord = back->p_self->coord;
@@ -221,10 +221,12 @@ static void	_kill_player(t_B *back, int coord)
 	if (player->client_id == back->proc->id)
 		debug_log(back->proc, "I am dead");
 	else
+	{
+		msg_sendAll(back->proc, MSGE_KART_DEAD, &player->id);	
 		debug_log_int(back->proc, "client %d is dead", player->client_id);
+	}
 	if (back->p_target && back->p_target->id == player->id)
 		back->p_target = NULL;
-	msg_sendAll(back->proc, MSGE_KART_DEAD, &player->id);
 }
 
 static void	_get_dir(t_B *back)

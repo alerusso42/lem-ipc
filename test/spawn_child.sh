@@ -6,7 +6,8 @@ readonly PATH_SUPP="test/valgrind.supp"
 readonly PATH_SCRIPT="test/spawn_child.sh"
 readonly PATH_SHM="/dev/shm/lem-ipc_shared_memory"
 readonly NAME="lem-ipc"
-readonly CHILD_MAX="30"
+readonly CHILD_MAX_VALGRIND="30"
+readonly CHILD_MAX="100"
 
 CHILD_NUM="0"
 USE_VALGRIND="false"
@@ -47,6 +48,9 @@ script_setup()
 	local check
 
 	log_info "script setup..."
+	if test "$2" = "--valgrind"; then
+		CHILD_MAX="$CHILD_MAX_VALGRIND"
+	fi
 	check=$(is_num "$1")
 	if test "$check" = "false" || test "$1" -lt "0" || test "$1" -gt "$CHILD_MAX"; then
 		log_error "Usage: $0 [number between 0 and $CHILD_MAX] [OPTIONAL: --valgrind || --gdb || --wait] [OPTIONAL: lem-ipc flags]"
@@ -118,7 +122,7 @@ main()
 	i=0
 	while test "$i" -lt "$CHILD_NUM"; do
 		if test "$USE_VALGRIND" = "true"; then
-			valgrind --show-leak-kinds=all --leak-check=yes --suppressions="$PATH_SUPP" ./"$NAME" $args_client $ARGS &
+			valgrind --show-leak-kinds=all --leak-check=yes --suppressions="$PATH_SUPP" ./"$NAME" $args_client --players="$CHILD_NUM" $ARGS &
 			sleep 0.1
 		else
 			./"$NAME" $args_client $ARGS &

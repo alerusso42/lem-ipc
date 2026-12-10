@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:01:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 12:10:43 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/10 15:48:28 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ bool	B_ai_target(t_B *back)
 	target = back->p_target ? back->p_target->id : -1;
 	for (int i = back->p_self->id + 1; i != back->p_self->id; i++)
 	{
-		if (i == back->match->player_start_num)
+		if (i >= back->match->player_start_num)
 			i = 0;
 		if (back->players[i].team == back->p_self->team)
 			continue ;
