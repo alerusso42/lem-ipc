@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 11:54:45 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/11 21:52:32 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -163,4 +163,5 @@ typedef struct s_match
 	int		wall_bot_l;//mid wall left bottom coordinate (only with even grid)
 	int		wall_top_l;//mid wall left top coordinate (only with even grid)
 	uint8_t	is_start:1;
+	uint8_t	is_close:1;//true if new players are not allowed
 }		t_match;

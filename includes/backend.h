@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/10 12:07:31 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/11 22:08:14 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ void	B_error(t_B *backend, const char *err);
 void	B_timer_start(t_B *back);
 void	B_id_reserve(t_B *back, t_msg *msg);
 void	B_id_release(t_B *back, t_msg *msg);
+void	B_id_ban(t_B *back);
 void	B_id_wait(t_B *back);
 void	B_id_player(t_B *back);
 void	B_matchmaking(t_B *back);

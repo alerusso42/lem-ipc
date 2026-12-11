@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 11:02:28 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/11 22:36:39 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ void	msg_sendAll(t_proc *proc, int msg_type, void *data)
 	if (proc->shared->match.is_start == true)
 		n_client = proc->shared->match.player_start_num + 1;
 	else
-		n_client = proc->shared->n_client;
+		n_client = proc->shared->n_client + 1;
 	sem_post(&proc->shared->s_gen);
 	for (int i = 1; i != n_client + 1; i++)
 		msg_sendId(proc, i, msg_type, data);

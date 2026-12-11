@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   setup.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 15:13:11 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/03 13:04:54 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:20:04 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,14 @@ void	setup(t_proc *data, char **argv)
 	if (data->info.is_master == true)
 		_shm_init(data);
 	else
-		while (data->shared->is_init != -1);//wait initialization
+	{
+		while (data->shared->is_init != -1)
+			usleep(1000);//wait initialization
+	}
 	_msgq_init(data);
 	sem_wait(&data->shared->s_gen);
-	if (data->info.is_master == false && data->shared->match.is_start == true)
+	if (data->info.is_master == false && \
+	(data->shared->match.is_start == true || data->shared->match.is_close == true))
 		return (sem_post(&data->shared->s_gen), error(data, "Match is started"));
 	n_client = ++data->shared->n_client;
 	if (data->info.is_master == false)

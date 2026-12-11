@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:33:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 16:58:24 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/11 22:18:53 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,8 @@ void	B_sigint(int sig)
 void	B_sigsegv(int sig)
 {
 	(void)sig;
-	write(1, "SEGFAULT DETECTED\n", 18);
+	signal(SIGSEGV, NULL);
+	ft_printf("SEGFAULT DETECTED\n\n\n\n");
 	raise(SIGSEGV);
 	global_sigint = true;	
 }

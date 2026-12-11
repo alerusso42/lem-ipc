@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_find.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 01:37:21 by alerusso          #+#    #+#             */
-/*   Updated: 2026/02/09 14:12:53 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:31:03 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,14 @@ bool	_map_find(t_map *ptr, const char *key, void *new_val, t_map_find_val *val)
 	return (true);
 }
 
-// returns true if found
-// else false
+/**
+ * @brief check if a key exists or not in the map.
+ * 
+ * @param ptr {t_map*}	ptr to the map
+ * @param key {char*}	the key to check
+ * @return true if the key exists, 
+ * @return false otherwise.
+ */
 bool	map_find(t_map *ptr, const char *key)
 {
 	t_map_find_val	val;

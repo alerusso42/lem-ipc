@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 17:13:02 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/11 22:34:05 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,13 @@ void	B_matchmaking(t_B *back)
 	if (!matchmaking.start)
 		B_stop(back);
 	if (back->proc->info.is_master)
+	{
+		sem_wait(&back->proc->shared->s_gen);
+		back->proc->shared->match.is_close = true;
+		sem_post(&back->proc->shared->s_gen);
+		B_id_ban(back);
 		debug_log(back->proc, "matchmaking done.");
+	}
 	return ;
 }
 
@@ -110,6 +116,7 @@ static void	_add_player(t_B *back, t_matchmaking *matchmaking, int id, t_info *i
 	}
 	lst_back(&matchmaking->players, node);
 	((t_player *)node->content)->id = id;
+	((t_player *)node->content)->client_id = id;
 	if (info->is_team_lock == false)
 		info->team = _find_littlest_team(back, matchmaking);
 	((t_player *)node->content)->team = info->team;

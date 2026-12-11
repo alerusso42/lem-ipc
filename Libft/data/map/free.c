@@ -3,15 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 01:19:03 by alerusso          #+#    #+#             */
-/*   Updated: 2026/02/09 14:54:31 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/11 21:18:23 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "map_internal.h"
 
+/**
+ * @brief free all memory and data associated with the map.
+ * 
+ * @param ptr {t_map*} ptr to the map
+ */
 void 	map_free(t_map *ptr)
 {
 	map_clear(ptr);

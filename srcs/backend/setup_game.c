@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 12:32:18 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/11 22:35:11 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static void	_map_add_players(t_B *back);
 void	B_setup_game(t_B *back)
 {
 	size_t	size;
-	int		n_cli;
+	int		n_player;
 	int		map_len;
 
 	back->bfs_distance = INT_MAX;
@@ -54,17 +54,18 @@ void	B_setup_game(t_B *back)
 		return ;
 	}
 	debug_log(back->proc, "Extending shared memory..");
-	sem_wait(&back->proc->shared->s_gen);
-	n_cli = back->proc->shared->n_client;
-	sem_post(&back->proc->shared->s_gen);
-	map_len = n_cli <= 3 ? n_cli + 1 : n_cli;
+	n_player = lst_size(back->players_start_info);
+	back->match = &back->proc->shared->match;
+	back->match->player_num = n_player;
+	back->match->player_start_num = n_player;
+	map_len = n_player <= 3 ? n_player + 1 : n_player;
 	back->proc->shared->match.map_x = map_len * INFO_MAP_X;
 	back->proc->shared->match.map_y = map_len * INFO_MAP_Y;
 	size = back->proc->shared->match.map_x * back->proc->shared->match.map_y;
 	back->proc->shared->match.map_area = size;
 	size *= sizeof(t_grid);//size is now the memory for the game map
 	back->proc->shared->offset_player = size;
-	size += (n_cli * (sizeof(t_player)));//size is now shared memory heap buff
+	size += (n_player * (sizeof(t_player)));//size is now shared memory heap buff
 	if (shm_extend(back->proc, size) == false)
 		B_error(back, "cannot extend shared memory");
 	_shm_get_heap_ptr(back);
@@ -99,8 +100,6 @@ static void	_players_init(t_B *back)
 
 	for (int i = 0; i != INFO_TEAM_NUM; i++)
 		back->match->team_offset[i] = INFO_PLAYER_END;
-	back->match->player_num = lst_size(back->players_start_info);
-	back->match->player_start_num = back->match->player_num;
 	p_idx = 0;
 	back->match->team_offset[0] = 0;
 	for (int id_team = 0; id_team != back->proc->info.num_team; id_team++)
