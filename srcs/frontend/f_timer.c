@@ -80,9 +80,9 @@ void	F_timeHandler_endCheck(t_F *front)
 {
 	bool	alone;
 
-	sem_wait(&front->proc->shared->s_gen);
+	cs_lock(front->proc, S_LOCK_GEN);
 	alone = front->proc->shared->n_client <= 1; 
-	sem_post(&front->proc->shared->s_gen);
+	cs_unlock(front->proc, S_LOCK_GEN);
 	if (alone)
 		front->power_on = false;
 }

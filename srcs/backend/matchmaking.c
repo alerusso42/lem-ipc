@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/11 22:34:05 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ static void	_event_none(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
 	[MSGE_START] = _event_client_start,\
 	[MSGE_ID_ASK] = _event_client_ask_id,\
 	[MSGE_ID_RECEIVE] = _event_none,\
+	[MSGE_KART_DEAD] = _event_none,\
 	[MSGE_NUM] = _event_none\
 }
 
@@ -80,9 +81,9 @@ void	B_matchmaking(t_B *back)
 		B_stop(back);
 	if (back->proc->info.is_master)
 	{
-		sem_wait(&back->proc->shared->s_gen);
+		cs_lock(back->proc, S_LOCK_GEN);
 		back->proc->shared->match.is_close = true;
-		sem_post(&back->proc->shared->s_gen);
+		cs_unlock(back->proc, S_LOCK_GEN);
 		B_id_ban(back);
 		debug_log(back->proc, "matchmaking done.");
 	}

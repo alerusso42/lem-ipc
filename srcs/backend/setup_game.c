@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/11 22:35:11 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,9 +76,9 @@ void	B_setup_game(t_B *back)
 	debug_drawTeams(back->proc);
 	B_ai_target(back);
 	msg_sendAll(back->proc, MSGE_START, NULL);
-	sem_wait(&back->proc->shared->s_gen);
+	cs_lock(back->proc, S_LOCK_GEN);
 	back->proc->shared->match.is_start = true;
-	sem_post(&back->proc->shared->s_gen);
+	cs_unlock(back->proc, S_LOCK_GEN);
 }
 
 static void	_shm_get_heap_ptr(t_B *back)

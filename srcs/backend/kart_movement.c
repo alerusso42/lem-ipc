@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 15:27:37 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:02:24 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,7 @@ void	B_kart_move(t_B *back)
 		return ;
 	if (grid_issquare_wall(back->proc, coord) == true)
 	{
-		sem_wait(&back->proc->shared->s_map);
-		sem_wait(&back->proc->shared->s_player);
+		cs_lock(back->proc, S_LOCK_MAP | S_LOCK_PLAYER);
 		_set_game_data(back, back->p_self->id, -1, coord);
 		return ;
 	}
@@ -46,10 +45,10 @@ static bool	_get_data(t_B *back, int *new_coord)
 {
 	int	chunk;
 
-	sem_wait(&back->proc->shared->s_player);
+	cs_lock(back->proc, S_LOCK_PLAYER);
 	if (back->p_self->is_dead || back->p_self->is_stop || back->p_self->is_stun)
 	{
-		sem_post(&back->proc->shared->s_player);
+		cs_unlock(back->proc, S_LOCK_PLAYER);
 		if (back->p_self->is_stop)
 			debug_log_char(back->proc, "%s cannot move: stop", EMOJI_MAP[back->p_self->team]);
 		else if (back->p_self->is_stun)
@@ -58,7 +57,7 @@ static bool	_get_data(t_B *back, int *new_coord)
 	}
 	*new_coord = back->p_self->coord;
 	back->move_dir = back->p_self->move_dir;
-	sem_post(&back->proc->shared->s_player);
+	cs_unlock(back->proc, S_LOCK_PLAYER);
 	chunk = 0;
 	if (back->move_dir & MOVE_X)
 		chunk = 1;
@@ -84,8 +83,7 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 			back->map[coord].val += 1;
 		timer_reset(&back->timers[TIMB_MOVE_STUN]);
 		back->players[p1].is_stun = true;
-		sem_post(&back->proc->shared->s_player);
-		sem_post(&back->proc->shared->s_map);
+		cs_unlock(back->proc, S_LOCK_PLAYER | S_LOCK_MAP);
 		ids.active = p1;
 		ids.passive = coord;
 		msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_WALL, &ids);
@@ -98,8 +96,7 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 		{
 			back->players[p1].is_stun = true;
 			back->players[p2].is_stun = true;
-			sem_post(&back->proc->shared->s_player);
-			sem_post(&back->proc->shared->s_map);
+			cs_unlock(back->proc, S_LOCK_PLAYER | S_LOCK_MAP);
 			ids.active = p1;
 			ids.passive = p2;
 			msg_sendId(back->proc, back->players[p2].client_id, MSGE_KART_CRASH, &ids);
@@ -109,8 +106,7 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 		{
 			back->players[p2].is_stop = false;
 			back->players[p2].move_dir = back->p_self->move_dir;
-			sem_post(&back->proc->shared->s_player);
-			sem_post(&back->proc->shared->s_map);
+			cs_unlock(back->proc, S_LOCK_PLAYER | S_LOCK_MAP);
 		}
 	}
 }
@@ -123,8 +119,7 @@ static void	_upd_map(t_B *back, int coord)
 	int		id;
 
 	failure = false;
-	sem_wait(&back->proc->shared->s_map);
-	sem_wait(&back->proc->shared->s_player);
+	cs_lock(back->proc, S_LOCK_MAP | S_LOCK_PLAYER);
 	failure = back->map[coord].val != SQ_FREE;
 	id = back->map[coord].id;
 	if (failure == true)
@@ -140,8 +135,7 @@ static void	_upd_map(t_B *back, int coord)
 	back->p_self->coord = coord;
 	_check_deaths(back, coord);
 	is_dead = back->p_self->is_dead;
-	sem_post(&back->proc->shared->s_player);
-	sem_post(&back->proc->shared->s_map);
+	cs_unlock(back->proc, S_LOCK_PLAYER | S_LOCK_MAP);
 	if (is_dead == true)
 		B_stop(back);
 }
@@ -235,22 +229,22 @@ static void	_get_dir(t_B *back)
 	int		p_pos;
 	bool	dir_lock;
 
-	sem_wait(&back->proc->shared->s_map);
+	cs_lock(back->proc, S_LOCK_MAP);
 	p_pos = back->p_self->coord;
-	sem_post(&back->proc->shared->s_map);
+	cs_unlock(back->proc, S_LOCK_MAP);
 	if (!back->map_bfs || back->map_bfs[p_pos].id < BFS_NEAR)
 	{
 		if (B_pathfinding(back) == false)
 			return ;
 	}
-	sem_wait(&back->proc->shared->s_player);
+	cs_lock(back->proc, S_LOCK_PLAYER);
 	dir_lock = back->p_self->is_dead;
-	sem_post(&back->proc->shared->s_player);
+	cs_unlock(back->proc, S_LOCK_PLAYER);
 	if (dir_lock)
 		return ;
-	sem_wait(&back->proc->shared->s_map);
+	cs_lock(back->proc, S_LOCK_MAP);
 	p_pos = back->p_self->coord;
-	sem_post(&back->proc->shared->s_map);
+	cs_unlock(back->proc, S_LOCK_MAP);
 	back->map_bfs[p_pos].val = BFS_VISIT;
 	for (int i = 0; i != POS_NUM; i++)
 	{
@@ -259,11 +253,11 @@ static void	_get_dir(t_B *back)
 			return ;
 		if (back->map_bfs[upd_coord].val == BFS_PATH)
 		{
-			sem_wait(&back->proc->shared->s_player);
+			cs_lock(back->proc, S_LOCK_PLAYER);
 			dir_lock = back->p_self->is_dead;
 			if (dir_lock == false)
 				back->p_self->move_dir = 1 << i;
-			sem_post(&back->proc->shared->s_player);
+			cs_unlock(back->proc, S_LOCK_PLAYER);
 		}
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/06 11:13:14 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,10 @@ void	F_create(t_proc *data)
 		error(data, "fork failed");
 	else if (pid != 0)
 		return ;
-	sem_wait(&data->shared->s_gen);
+	cs_lock(data, S_LOCK_GEN);
 	data->shared->n_client += 1;
 	debug_log_int(data, "number of active clients: %d", data->shared->n_client);
-	sem_post(&data->shared->s_gen);
+	cs_unlock(data, S_LOCK_GEN);
 	F_start(&front, data);
 	debug_log(data, "start engine");
 	F_loop(&front);

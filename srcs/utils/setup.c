@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 15:13:11 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/11 22:20:04 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:57:10 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,17 +49,16 @@ void	setup(t_proc *data, char **argv)
 			usleep(1000);//wait initialization
 	}
 	_msgq_init(data);
-	sem_wait(&data->shared->s_gen);
-	if (data->info.is_master == false && \
-	(data->shared->match.is_start == true || data->shared->match.is_close == true))
-		return (sem_post(&data->shared->s_gen), error(data, "Match is started"));
+	if (data->info.is_master == false && cs_isMatchStart(data) == true)
+		return (error(data, "Match is started"));
+	cs_lock(data, S_LOCK_GEN);
 	n_client = ++data->shared->n_client;
 	if (data->info.is_master == false)
 		data->id = data->shared->id_count++;
 	if (data->shared->id_count == INT_MIN)
 		data->shared->id_count = data->shared->n_client + 1;
 	n_team = data->shared->n_team;
-	sem_post(&data->shared->s_gen);
+	cs_unlock(data, S_LOCK_GEN);
 	debug_log_int(data, "Number of active clients: %d", n_client);
 	if (data->info.is_master == false && data->info.team >= n_team + 1)
 		error(data, "in the choosen number of teams, your color does not exist.");
@@ -88,9 +87,9 @@ bool	shm_extend(t_proc *data, size_t size)
 		return (close(fd), false);
 	munmap(data->shared, data->shared->shm_size);
 	data->shared = tmp;
-	cr_lockAll(data);
+	cs_lock(data, S_ALL_LOCK);
 	failure = ftruncate(fd, size) != 0;
-	cr_unlockAll(data);
+	cs_unlock(data, S_ALL_LOCK);
 	close(fd);
 	if (failure == false)
 		data->shared->shm_size = size;

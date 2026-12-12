@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:49:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 13:29:50 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,9 +96,9 @@ static void	_event_kart_dir(t_B *back, t_msg *msg)
 	else
 	{
 		debug_log(back->proc, "Requested dir change..");
-		sem_wait(&back->proc->shared->s_player);
+		cs_lock(back->proc, S_LOCK_PLAYER);
 		back->p_self->move_dir = *(int *)(msg->buff + 1);
-		sem_post(&back->proc->shared->s_player);
+		cs_unlock(back->proc, S_LOCK_PLAYER);
 		back->p_self->is_stop = false;
 	}
 }

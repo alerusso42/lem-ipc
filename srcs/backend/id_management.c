@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:12:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/11 22:12:28 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,9 +83,9 @@ void	B_id_ban(t_B *back)
 
 	if (back->proc->info.is_master == false)
 		return (debug_log(back->proc, "Client entered in B_id_ban"));
-	sem_wait(&back->proc->shared->s_gen);
+	cs_lock(back->proc, S_LOCK_GEN);
 	n_cli = back->proc->shared->n_client;
-	sem_post(&back->proc->shared->s_gen);
+	cs_unlock(back->proc, S_LOCK_GEN);
 	is_playing_arr = ft_calloc(n_cli, sizeof(bool));
 	if (!is_playing_arr)
 		 B_error(back, "B_id_ban alloc failure");
@@ -98,7 +98,10 @@ void	B_id_ban(t_B *back)
 	for (int id = MSGID_MASTER + 1; id < n_cli; id++)
 	{
 		if (is_playing_arr[id] == false)
+		{
+			debug_log_int(back->proc, "ban client %d: not in game", id);
 			msg_sendId(back->proc, id, MSGE_QUIT, NULL);
+		}
 	}
 	free(is_playing_arr);
 }

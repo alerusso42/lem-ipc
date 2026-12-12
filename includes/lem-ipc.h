@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:19:24 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/06 12:44:21 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:57:10 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ struct s_proc
 	int			msg_fd;//msg queue fd
 	int			id;
 	int			min_players;//minimum number of players to start
+	int			sem_state;//info about process sem lock state
 	t_info		info;
 };
 
@@ -71,6 +72,15 @@ typedef struct s_shared
 	char 		heap[];//buffer that stores {game map, player data array}
 }		t_shared;
 
+enum	e_sem
+{
+	S_LOCK_MAP =		1 << 0,
+	S_LOCK_PLAYER =		1 << 1,
+	S_LOCK_GEN =		1 << 2,
+	S_LOCK_PRINT =		1 << 3,
+	S_ALL_LOCK =		(1 << 4) - 1,	
+};
+
 //SECTION - functions
 
 void	parse_argv(t_proc *data, char **argv);
@@ -78,8 +88,9 @@ void	error(t_proc *data, const char *err);
 void	cleanup(t_proc *data);
 bool	shm_extend(t_proc *data, size_t size);
 bool	shm_update(t_proc *data);
-void	cr_lockAll(t_proc *proc);
-void	cr_unlockAll(t_proc *proc);
+void	cs_lock(t_proc *proc, int mask);
+void	cs_unlock(t_proc *proc, int mask);
+bool	cs_isMatchStart(t_proc *proc);
 void	msg_receive(t_proc *data);
 void	msg_sendId(t_proc *data, int id, int msg_type, void *ptr);
 void	msg_sendAll(t_proc *data, int msg_type, void *ptr);

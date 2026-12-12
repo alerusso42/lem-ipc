@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:53:13 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/04 11:55:24 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,12 +60,12 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 		return ;
 	if (data->info.is_master == true && shared->match.is_start == false)
 		msg_sendAll(data, MSGE_QUIT, NULL);
-	sem_wait(&shared->s_gen);
+	cs_lock(data, S_LOCK_GEN);
 	if (shared->n_client == 2)
 	{
-		sem_post(&shared->s_gen);
+		cs_unlock(data, S_LOCK_GEN);
 		msg_sendAll(data, MSGE_QUIT, NULL);
-		sem_wait(&shared->s_gen);
+		cs_lock(data, S_LOCK_GEN);
 	}
 	if (shared->n_client == 1)
 	{
@@ -79,14 +79,15 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 		shm_unlink(SHM_FILE);
 		data->shared = NULL;
 		debug_log(data, "$Yshared memory BRUTALLY DESTROYED.$Z");
+		debug_log(data, "$Cexit after cleanup$Z");
 	}
 	else
 	{
 		shared->n_client -= 1;
-		sem_post(&shared->s_gen);
 		debug_log_int(data, "$Cprocess left$Z: %d", shared->n_client);
+		debug_log(data, "$Cexit after cleanup$Z");
+		cs_unlock(data, S_LOCK_GEN);
 	}
-	debug_log(data, "$Cexit after cleanup$Z");
 	munmap(shared, sizeof(t_shared));
 }
 

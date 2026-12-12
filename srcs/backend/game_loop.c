@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:32:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 15:22:00 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ void	B_game_loop(t_B *back)
 	{
 		timer_checkAll(back->timers, TIMB_NUM);
 		B_game_msg(back);
-		sem_wait(&back->proc->shared->s_player);
+		cs_lock(back->proc, S_LOCK_PLAYER);
 		is_dead = back->p_self->is_dead;
-		sem_post(&back->proc->shared->s_player);
+		cs_unlock(back->proc, S_LOCK_PLAYER);
 		if (is_dead == true)
 			B_stop(back);
 		usleep(WAIT_GAME);

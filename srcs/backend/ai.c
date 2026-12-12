@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:01:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 15:48:28 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ bool	B_ai_target(t_B *back)
 			i = 0;
 		if (back->players[i].team == back->p_self->team)
 			continue ;
-		sem_wait(&back->proc->shared->s_player);
+		cs_lock(back->proc, S_LOCK_PLAYER);
 		is_dead = back->players[i].is_dead;
-		sem_post(&back->proc->shared->s_player);
+		cs_unlock(back->proc, S_LOCK_PLAYER);
 		if (is_dead == true)
 			continue ;
 		back->p_target = &back->players[i];

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:52:17 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 12:36:23 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,18 +83,18 @@ void	grid_get_data(t_proc *proc, t_grid *map_copy, t_player *players_copy)
 	match = &proc->shared->match;
 	if (map_copy)
 	{
-		sem_wait(&proc->shared->s_map);
+		cs_lock(proc, S_LOCK_MAP);
 		ft_memcpy(map_copy, proc->map, match->map_area * sizeof(t_grid));
 		// for (int i = 0; i != match->map_area; i++)
 		// 	map_copy[i] = proc->map[i];
-		sem_post(&proc->shared->s_map);
+		cs_unlock(proc, S_LOCK_MAP);
 	}
 	if (players_copy)
 	{
-		sem_wait(&proc->shared->s_player);
+		cs_lock(proc, S_LOCK_PLAYER);
 		ft_memcpy(players_copy, proc->players, match->player_start_num * sizeof(t_player));
 		// for (int i = 0; i != match->player_start_num; i++)
 		// 	players_copy[i] = proc->players[i];
-		sem_post(&proc->shared->s_player);
+		cs_unlock(proc, S_LOCK_PLAYER);
 	}
 }

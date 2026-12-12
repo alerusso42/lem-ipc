@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:28:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 12:04:49 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:07:47 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ void	debug_drawMap(t_proc *proc)
 		return ;
 	str_new(&str2, "\n");
 	match = &proc->shared->match;
-	sem_wait(&proc->shared->s_map);
+	cs_lock(proc, S_LOCK_MAP);
 	for (int i = match->map_topl; i != match->map_area; i++)
 	{
 		if (i != 0 && i % match->map_x == 0)
@@ -102,7 +102,7 @@ void	debug_drawMap(t_proc *proc)
 		str_printf(str, "%s", EMOJI_MAP[proc->map[i].val]);
 		str_printf(str2, "%c", proc->map[i].val + '0');
 	}
-	sem_post(&proc->shared->s_map);
+	cs_unlock(proc, S_LOCK_MAP);
 	debug_log_char_char(proc, "Map print:\nemoji:%s\nascii:%s\n", str->buff, str2->buff);
 	str_delete(str);
 	str_delete(str2);
@@ -116,7 +116,7 @@ void	debug_drawTeams(t_proc *proc)
 	if (str_new(&str, "") != 0)
 		return ;
 	match = &proc->shared->match;
-	sem_wait(&proc->shared->s_player);
+	cs_lock(proc, S_LOCK_PLAYER);
 	for (int i = 0; i != proc->shared->match.player_start_num; i++)
 	{
 		for (int id_team = 0; id_team != INFO_TEAM_NUM; id_team++)
@@ -124,12 +124,12 @@ void	debug_drawTeams(t_proc *proc)
 			if (i == match->team_offset[id_team])
 				str_printf(str, "%s TEAM:\n", TEAMS_STR[id_team]);
 		}
-		str_printf(str, "ID[%d], TEAM:[%s]", \
-		proc->players[i].id, EMOJI_MAP[proc->players[i].team]);
+		str_printf(str, "ID[%d], CLI[%d], TEAM:[%s]", \
+		proc->players[i].id, proc->players[i].client_id, EMOJI_MAP[proc->players[i].team]);
 		if (i != proc->shared->match.player_start_num - 1)
 			str_addr(str, '\n');
 	}
-	sem_post(&proc->shared->s_player);
+	cs_unlock(proc, S_LOCK_PLAYER);
 	debug_log_char(proc, "Active players print:\n%s", str->buff);
 	str_delete(str);
 }
@@ -146,7 +146,7 @@ static bool	_print_start(t_proc *proc, const char *msg, t_str **ptr)
 		return (false);
 	red = EMPTY;
 	reset = EMPTY;
-	is_match_start = proc->shared && proc->shared->match.is_start;
+	is_match_start = proc->shared && cs_isMatchStart(proc);
 	if (proc->info.error == true)
 	{
 		red = RED;
@@ -165,13 +165,13 @@ static bool	_print_start(t_proc *proc, const char *msg, t_str **ptr)
 	if ((*ptr)->err != 0)
 		return (str_delete(*ptr), false);
 	if (proc->shared)
-		sem_wait(&proc->shared->s_print);
+		cs_lock(proc, S_LOCK_PRINT);
 	return (true);
 }
 
 static void	_print_end(t_proc *proc, t_str **ptr)
 {
 	if (proc->shared)
-		sem_post(&proc->shared->s_print);
+		cs_unlock(proc, S_LOCK_PRINT);
 	*ptr = str_delete(*ptr);
 }

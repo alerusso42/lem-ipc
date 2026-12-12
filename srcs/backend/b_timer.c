@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 16:23:37 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,9 +91,9 @@ static void	B_timeHandler_bfs(t_B *back)
 	//debug_log(back->proc, "bfs update");
 	if (B_pathfinding(back) == true)
 	{
-		sem_wait(&back->proc->shared->s_player);
+		cs_lock(back->proc, S_LOCK_PLAYER);
 		back->p_self->is_stop = false;
-		sem_post(&back->proc->shared->s_player);
+		cs_unlock(back->proc, S_LOCK_PLAYER);
 	}
 }
 
@@ -102,33 +102,33 @@ static void	B_timeHandler_move(t_B *back)
 	// bool	pushed;
 
 	B_kart_move(back);
-	// sem_wait(&back->proc->shared->s_player);
+	// cs_lock(back->proc, S_LOCK_PLAYER);
 	// pushed = back->p_self->is_stun == false && back->p_self->is_push == false;
-	// sem_post(&back->proc->shared->s_player);
+	// cs_unlock(back->proc, S_LOCK_PLAYER);
 	// if (pushed)
 	// {
 	// 	B_kart_move(back);
-	// 	sem_wait(&back->proc->shared->s_player);
+	// 	cs_lock(back->proc, S_LOCK_PLAYER);
 	// 	back->p_self->is_push = false;
-	// 	sem_post(&back->proc->shared->s_player);
+	// 	cs_unlock(back->proc, S_LOCK_PLAYER);
 	// }
 }
 
 static void	B_timeHandler_move_stun(t_B *back)
 {
 	//back->timers[TIMB_MOVE_STUN].freeze = true;
-	sem_wait(&back->proc->shared->s_player);
+	cs_lock(back->proc, S_LOCK_PLAYER);
 	back->p_self->is_stun = false;
-	sem_post(&back->proc->shared->s_player);
+	cs_unlock(back->proc, S_LOCK_PLAYER);
 }
 
 static void	B_timeHandler_client_check(t_B *back)
 {
 	bool	is_last;
 
-	sem_wait(&back->proc->shared->s_gen);
+	cs_lock(back->proc, S_LOCK_GEN);
 	is_last = back->proc->shared->n_client <= 2;
-	sem_post(&back->proc->shared->s_gen);
+	cs_unlock(back->proc, S_LOCK_GEN);
 	if (is_last)
 	{
 		debug_log(back->proc, "It seems I am alone.. well, goodnight");

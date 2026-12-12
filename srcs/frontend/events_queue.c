@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 10:55:38 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:04:13 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,9 +74,9 @@ static void	_event_client_del(t_F *front, t_msg *msg)
 	bool	alone;
 
 	debug_log_int(front->proc, "Client %d left", _get_id(msg));
-	sem_wait(&front->proc->shared->s_gen);
+	cs_lock(front->proc, S_LOCK_GEN);
 	alone = front->proc->shared->n_client <= 1;	
-	sem_post(&front->proc->shared->s_gen);
+	cs_unlock(front->proc, S_LOCK_GEN);
 	if (alone)
 		_event_quit(front, msg);
 }
