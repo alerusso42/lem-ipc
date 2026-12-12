@@ -6,12 +6,27 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 15:42:22 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 18:10:19 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:34:41 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/lem-ipc.h"
 
+/**
+ * @brief locks all semaphores indicated by mask, 
+ * checking that a sem is not already lock by this process.
+ * 
+ * Mask values are:
+ * ```md
+ * - S_LOCK_MAP:	locks the map sem;
+ * -S_LOCK_PLAYER:	locks the player sem;
+ * - S_LOCK_GEN:	locks the general sem;
+ * - S_LOCK_PRINT:	locks the print sem.
+ * ```
+ * 
+ * @param proc {t_proc*} process data ptr
+ * @param mask {int} a mask with all the sem to lock.
+ */
 void	cs_lock(t_proc *proc, int mask)
 {
 	if (!proc->shared)
@@ -27,6 +42,21 @@ void	cs_lock(t_proc *proc, int mask)
 	proc->sem_state |= (mask & S_ALL_LOCK);
 }
 
+/**
+ * @brief unlocks all semaphores indicated by mask, 
+ * checking that a sem is not already unlock by this process.
+ * 
+ * Mask values are:
+ * ```md
+ * - S_LOCK_MAP:	unlocks the map sem;
+ * -S_LOCK_PLAYER:	unlocks the player sem;
+ * - S_LOCK_GEN:	unlocks the general sem;
+ * - S_LOCK_PRINT:	unlocks the print sem.
+ * ```
+ * 
+ * @param proc {t_proc*} process data ptr
+ * @param mask {int} a mask with all the sem to unlock.
+ */
 void	cs_unlock(t_proc *proc, int mask)
 {
 	if (!proc->shared)
@@ -42,6 +72,13 @@ void	cs_unlock(t_proc *proc, int mask)
 	proc->sem_state &= ~(mask & S_ALL_LOCK);
 }
 
+/**
+ * @brief checks if the match is already started.
+ * 
+ * @param proc 
+ * @return true if it is,
+ * @return false otherwise.
+ */
 bool	cs_isMatchStart(t_proc *proc)
 {
 	bool	is_start;
