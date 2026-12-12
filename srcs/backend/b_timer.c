@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:44:43 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -139,8 +139,8 @@ static void	B_timeHandler_client_check(t_B *back)
 static void	B_timeHandler_test(t_B *back)
 {
 	(void)back;
-	if (!back->p_self)
-		return ;
-	if (back->p_self->team == INFO_TEAM_GREEN)
-		debug_drawBfs(back);
+	// if (!back->p_self)
+	// 	return ;
+	// if (back->p_self->team == INFO_TEAM_GREEN)
+	// 	debug_drawBfs(back);
 }

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:19:24 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/12 17:57:10 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:50:41 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,7 @@ enum	e_sem
 
 void	parse_argv(t_proc *data, char **argv);
 void	error(t_proc *data, const char *err);
+void	warning(t_proc *data, const char *err);
 void	cleanup(t_proc *data);
 bool	shm_extend(t_proc *data, size_t size);
 bool	shm_update(t_proc *data);

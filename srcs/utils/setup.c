@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 15:13:11 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/12 17:57:10 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:51:04 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	setup(t_proc *data, char **argv)
 	}
 	_msgq_init(data);
 	if (data->info.is_master == false && cs_isMatchStart(data) == true)
-		return (error(data, "Match is started"));
+		return (warning(data, "Match is started"));
 	cs_lock(data, S_LOCK_GEN);
 	n_client = ++data->shared->n_client;
 	if (data->info.is_master == false)
@@ -61,7 +61,7 @@ void	setup(t_proc *data, char **argv)
 	cs_unlock(data, S_LOCK_GEN);
 	debug_log_int(data, "Number of active clients: %d", n_client);
 	if (data->info.is_master == false && data->info.team >= n_team + 1)
-		error(data, "in the choosen number of teams, your color does not exist.");
+		warning(data, "in the choosen number of teams, your color does not exist.");
 }
 
 /**

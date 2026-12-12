@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 18:02:24 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:45:14 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,10 @@ static bool	_get_data(t_B *back, int *new_coord)
 	if (back->p_self->is_dead || back->p_self->is_stop || back->p_self->is_stun)
 	{
 		cs_unlock(back->proc, S_LOCK_PLAYER);
-		if (back->p_self->is_stop)
-			debug_log_char(back->proc, "%s cannot move: stop", EMOJI_MAP[back->p_self->team]);
-		else if (back->p_self->is_stun)
-			debug_log_char(back->proc, "%s cannot move: stun", EMOJI_MAP[back->p_self->team]);
+		// if (back->p_self->is_stop)
+		// 	debug_log_char(back->proc, "%s cannot move: stop", EMOJI_MAP[back->p_self->team]);
+		// else if (back->p_self->is_stun)
+		// 	debug_log_char(back->proc, "%s cannot move: stun", EMOJI_MAP[back->p_self->team]);
 		return (false);
 	}
 	*new_coord = back->p_self->coord;

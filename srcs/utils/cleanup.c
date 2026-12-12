@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:53:13 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/12 18:50:13 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@ static void	_end_sem(t_shared *shared);
 
 /**
  * @brief used when a kernel/library function fails
- * called by B_error, F_error and during setup
+ * called by B_error, F_error and during setup.
+ * Print an error and quits ALL lem-ipc processes.
  * 
  * @param data ptr to program data
  * @param err the message error
@@ -30,6 +31,25 @@ void	error(t_proc *data, const char *err)
 	else if (err)
 		debug_log(data, err);
 	msg_sendAll(data, MSGE_QUIT, NULL);
+	cleanup(data);
+	exit(1);
+}
+
+/**
+ * @brief used when a kernel/library function fails
+ * called by B_error, F_error and during setup.
+ * Print an error and quits THIS lem-ipc process.
+ * 
+ * @param data ptr to program data
+ * @param err the message error
+ */
+void	warning(t_proc *data, const char *err)
+{
+	data->info.error = true;
+	if (err && errno)
+		perror(err);
+	else if (err)
+		debug_log(data, err);
 	cleanup(data);
 	exit(1);
 }
