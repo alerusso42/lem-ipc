@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:40:36 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/06 11:34:08 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/13 15:27:08 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,8 @@ enum e_msg
 	MSGE_INVALID = 0,//	invalid message	|	{1TYPE}
 	MSGE_CLIENT_NEW,//	new client		| 	{1TYPE, 4_ID, 2_t_info}
 	MSGE_CLIENT_DEL,//  client deleted	|	{1TYPE, 4_ID}
-	MSGE_QUIT,//		quit everything	|	{1TYPE}
+	MSGE_QUIT,//		quit everything	|	{1TYPE, 4_ID}
+	MSGE_BAN,//			quit silently	|	{1TYPE, 4_ID}
 	MSGE_START,//		matchmaking end	|	{1TYPE, 4_ID}
 	MSGE_ERROR,//		general error	|	{1TYPE, n_string, \0}
 	MSGE_ID_ASK,//		client asks id	|	{1TYPE, 4_tmpID}

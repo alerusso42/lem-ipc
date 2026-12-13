@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/13 16:40:17 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,22 +20,20 @@ static int	_find_littlest_team(t_B *back, t_matchmaking *matchmaking);
 static void	_event_client_new(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
 static void	_event_client_del(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
 static void	_event_client_quit(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
+static void	_event_client_ban(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
 static void	_event_client_start(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
 static void	_event_client_ask_id(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
-static void	_event_none(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
 
 #define EVENTS_HANDLER \
 (void (*[])(t_B*, t_matchmaking*, t_msg*))\
 {\
-	[MSGE_INVALID] = _event_none,\
 	[MSGE_CLIENT_NEW] = _event_client_new,\
 	[MSGE_CLIENT_DEL] = _event_client_del,\
 	[MSGE_QUIT] = _event_client_quit,\
+	[MSGE_BAN] = _event_client_ban,\
 	[MSGE_START] = _event_client_start,\
 	[MSGE_ID_ASK] = _event_client_ask_id,\
-	[MSGE_ID_RECEIVE] = _event_none,\
-	[MSGE_KART_DEAD] = _event_none,\
-	[MSGE_NUM] = _event_none\
+	[MSGE_NUM] = NULL\
 }
 
 /**
@@ -69,8 +67,8 @@ void	B_matchmaking(t_B *back)
 		while (back->proc->msg_list)
 		{
 			msg = back->proc->msg_list->content;
-			if (msg && *(msg->buff) > MSGE_INVALID && *(msg->buff) < MSGE_NUM)
-				EVENTS_HANDLER[(int)*(msg->buff)](back, &matchmaking, msg);
+			if (msg_validEvent(msg, (void**)EVENTS_HANDLER) == true)
+				EVENTS_HANDLER[(int)msg->buff[0]](back, &matchmaking, msg);
 			lst_delone(&back->proc->msg_list, free);
 		}
 		usleep(WAIT_MATCHMAKING);
@@ -136,9 +134,15 @@ static int	_check_match_conditions(t_B *back, t_matchmaking *matchmaking)
 {
 	bool	try_shuffle;
 
+	if (matchmaking->start == true)
+		return (true);
 	try_shuffle = false;
+	debug_log_int(back->proc, "$YQueue size: $Z%d", matchmaking->size);
 	if (matchmaking->size < back->proc->min_players)
 		return (false);
+	if (matchmaking->size % back->proc->info.num_team != 0)
+		return (false);
+	debug_log(back->proc, "$YSHOULD START NOW..$Z");
 	for (int i = 1; i != back->proc->info.num_team; i++)
 		if (matchmaking->teams_size[0] != matchmaking->teams_size[i])
 			try_shuffle = true;
@@ -241,6 +245,13 @@ static void	_event_client_quit(t_B *back, t_matchmaking *matchmaking, t_msg *msg
 	back->power_on = false;
 }
 
+static void	_event_client_ban(t_B *back, t_matchmaking *matchmaking, t_msg *msg)
+{
+	(void)msg, (void)matchmaking;
+	debug_log(back->proc, "Ban from queue..");
+	B_stop(back);
+}
+
 //[MASTER] - checks the conditions, then starts the game.
 //[MASTER] - starts the game.
 static void	_event_client_start(t_B *back, t_matchmaking *matchmaking, t_msg *msg)
@@ -267,9 +278,4 @@ static void	_event_client_ask_id(t_B *back, t_matchmaking *matchmaking, t_msg *m
 	if (back->proc->info.is_master == false)
 		return ;
 	B_id_reserve(back, msg);
-}
-
-static void	_event_none(t_B *back, t_matchmaking *matchmaking, t_msg *msg)
-{
-	(void)back, (void)msg, (void)matchmaking;
 }

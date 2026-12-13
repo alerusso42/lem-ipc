@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 18:56:20 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/13 16:22:19 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static void	_parse_none(t_proc *proc, void *data);
 	[MSGE_INVALID] = _parse_none,\
 	[MSGE_CLIENT_NEW] = _parse_info,\
 	[MSGE_CLIENT_DEL] = _parse_id,\
-	[MSGE_QUIT] = _parse_none,\
+	[MSGE_QUIT] = _parse_id,\
 	[MSGE_START] = _parse_id,\
 	[MSGE_ERROR] = _parse_string,\
 	[MSGE_ID_ASK] = _parse_id,\
@@ -77,7 +77,7 @@ void	msg_sendId(t_proc *proc, int id, int msg_type, void *data)
 		return ;
 	proc->msg.mtype = id;
 	proc->msg.buff[0] = msg_type;
-	if (msg_type > 0 && msg_type < MSGE_NUM)
+	if (msg_validEvent(&proc->msg, (void**)MSG_PARSER) == true)
 		MSG_PARSER[msg_type](proc, data);
 	msgsnd(proc->msg_fd, &proc->msg, BUFF_LEN, IPC_NOWAIT);
 	proc->msg.mtype = proc->id;
@@ -104,6 +104,20 @@ void	msg_sendAll(t_proc *proc, int msg_type, void *data)
 	cs_unlock(proc, S_LOCK_GEN);
 	for (int i = 1; i != n_client + 1; i++)
 		msg_sendId(proc, i, msg_type, data);
+}
+
+bool	msg_validEvent(t_msg *msg, void **events)
+{
+	int	i;
+
+	if (!msg)
+		return (false);
+	i = *(msg->buff);
+	if (i <= MSGE_INVALID || i >= MSGE_NUM)
+		return (false);
+	else if (!events[i])
+		return (false);
+	return (true);
 }
 
 static void	_parse_id(t_proc *proc, void *data)

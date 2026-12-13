@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:12:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 18:47:24 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/13 16:20:48 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ void	B_id_ban(t_B *back)
 		if (is_playing_arr[id] == false)
 		{
 			debug_log_int(back->proc, "ban client %d: not in game", id);
-			msg_sendId(back->proc, id, MSGE_QUIT, NULL);
+			msg_sendId(back->proc, id, MSGE_BAN, NULL);
 		}
 	}
 	free(is_playing_arr);
@@ -144,7 +144,7 @@ void	B_id_wait(t_B *back)
 		}
 		timer_check(&back->timers[TIMB_ID_WAIT]);//quit when expires
 	}
-	B_error(back, "new id did not arrive in time :-(");
+	B_warning(back, "new id did not arrive in time :-(");
 }
 
 /**
@@ -164,5 +164,5 @@ void	B_id_player(t_B *back)
 		back->p_self = &back->players[i];
 		return ;
 	}
-	B_error(back, "My player id is missing");
+	B_warning(back, "My player id is missing");
 }

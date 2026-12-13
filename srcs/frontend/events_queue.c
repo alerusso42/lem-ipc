@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 18:04:13 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/13 16:04:09 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,26 +20,21 @@ static void	_event_error(t_F *front, t_msg *msg);
 static void	_event_kart_dead(t_F *front, t_msg *msg);
 static void	_event_kart_crash(t_F *front, t_msg *msg);
 static void	_event_kart_wall(t_F *front, t_msg *msg);
-static void	_event_none(t_F *front, t_msg *msg);
 static int	_get_id(t_msg *msg);
 
 //https://stackoverflow.com/questions/252748/how-can-i-use-an-array-of-function-pointers
 #define QUEUE_HANDLER \
 (void (*[])(t_F *, t_msg*))\
 {\
-	[MSGE_INVALID] = _event_none,\
 	[MSGE_CLIENT_NEW] = _event_client_new,\
 	[MSGE_CLIENT_DEL] = _event_client_del,\
 	[MSGE_QUIT] = _event_quit,\
 	[MSGE_START] = _event_start,\
 	[MSGE_ERROR] = _event_error,\
-	[MSGE_ID_ASK] = _event_none,\
-	[MSGE_ID_RECEIVE] = _event_none,\
-	[MSGE_KART_DIR] = _event_none,\
 	[MSGE_KART_CRASH] = _event_kart_crash,\
 	[MSGE_KART_WALL] = _event_kart_wall,\
 	[MSGE_KART_DEAD] = _event_kart_dead,\
-	[MSGE_NUM] = _event_none\
+	[MSGE_NUM] = NULL\
 }
 
 /**
@@ -55,7 +50,7 @@ void	F_events_queue(t_F *front)
 	while (front->proc->msg_list)
 	{
 		msg = front->proc->msg_list->content;
-		if (msg && msg->buff[0] > 0 && msg->buff[0] < MSGE_NUM)
+		if (msg_validEvent(msg, (void**)QUEUE_HANDLER) == true)
 			QUEUE_HANDLER[(int)msg->buff[0]](front, msg);	
 		lst_delone(&front->proc->msg_list, free);
 	}
@@ -129,12 +124,6 @@ static void	_event_kart_wall(t_F *front, t_msg *msg)
 
 	//debug_log(front->proc, "KART CRASH!");
 	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_WALL_CRASH].ptr);
-}
-
-static void	_event_none(t_F *front, t_msg *msg)
-{
-	(void)front, (void)msg;
-	debug_log_int(front->proc, "Invalid message type from %d", _get_id(msg));
 }
 
 //SECTION - parse functions

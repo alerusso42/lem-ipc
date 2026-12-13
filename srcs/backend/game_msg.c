@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:49:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/13 16:32:49 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 
 static void	_event_client_del(t_B *back, t_msg *msg);
 static void	_event_client_quit(t_B *back, t_msg *msg);
+static void	_event_client_ban(t_B *back, t_msg *msg);
 static void	_event_kart_dir(t_B *back, t_msg *msg);
 static void	_event_kart_dead(t_B *back, t_msg *msg);
 static void	_event_kart_crash(t_B *back, t_msg *msg);
@@ -21,13 +22,9 @@ static void	_event_kart_crash(t_B *back, t_msg *msg);
 #define EVENTS_HANDLER \
 (void (*[])(t_B*, t_msg*))\
 {\
-	[MSGE_INVALID] = NULL,\
-	[MSGE_CLIENT_NEW] = NULL,\
 	[MSGE_CLIENT_DEL] = _event_client_del,\
 	[MSGE_QUIT] = _event_client_quit,\
-	[MSGE_START] = NULL,\
-	[MSGE_ID_ASK] = NULL,\
-	[MSGE_ID_RECEIVE] = NULL,\
+	[MSGE_BAN] = _event_client_ban,\
 	[MSGE_KART_DIR] = _event_kart_dir,\
 	[MSGE_KART_DEAD] = _event_kart_dead,\
 	[MSGE_KART_CRASH] = _event_kart_crash,\
@@ -37,15 +34,15 @@ static void	_event_kart_crash(t_B *back, t_msg *msg);
 void	B_game_msg(t_B *back)
 {
 	t_msg	*msg;
-	int		msge;
+	void	**TEST = (void**)EVENTS_HANDLER;
 
+	(void)TEST;
 	msg_receive(back->proc);
 	while (back->proc->msg_list)
 	{
 		msg = back->proc->msg_list->content;
-		msge = msg ? (int)*(msg->buff) : -1;
-		if (msge >= 0 && msge < MSGE_NUM && EVENTS_HANDLER[msge])
-			EVENTS_HANDLER[msge](back, msg);
+		if (msg_validEvent(msg, (void**)EVENTS_HANDLER) == true)
+			EVENTS_HANDLER[(int)msg->buff[0]](back, msg);
 		lst_delone(&back->proc->msg_list, free);
 	}
 }
@@ -60,6 +57,13 @@ static void	_event_client_quit(t_B *back, t_msg *msg)
 	(void)msg;
 	debug_log(back->proc, "Request quit..");
 	back->power_on = false;
+}
+
+static void	_event_client_ban(t_B *back, t_msg *msg)
+{
+	(void)msg;
+	debug_log(back->proc, "Ban from queue..");
+	B_stop(back);
 }
 
 static void	_event_kart_dead(t_B *back, t_msg *msg)

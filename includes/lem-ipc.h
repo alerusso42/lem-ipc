@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:19:24 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/12 18:50:41 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/13 16:03:58 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ bool	cs_isMatchStart(t_proc *proc);
 void	msg_receive(t_proc *data);
 void	msg_sendId(t_proc *data, int id, int msg_type, void *ptr);
 void	msg_sendAll(t_proc *data, int msg_type, void *ptr);
-int		msg_get_id(t_msg *msg);
+bool	msg_validEvent(t_msg *msg, void **events);
 bool	grid_issquare_wall(t_proc *proc, int coord);
 int		grid_mv_coord(t_proc *proc, int coord, int mv_mask);
 void	grid_get_data(t_proc *proc, t_grid *map_copy, t_player *players_copy);
