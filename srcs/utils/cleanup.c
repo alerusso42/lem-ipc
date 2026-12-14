@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:53:13 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/12 18:50:13 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 14:23:28 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	error(t_proc *data, const char *err)
  */
 void	warning(t_proc *data, const char *err)
 {
-	data->info.error = true;
+	data->info.warning = true;
 	if (err && errno)
 		perror(err);
 	else if (err)
@@ -82,11 +82,7 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 		msg_sendAll(data, MSGE_QUIT, NULL);
 	cs_lock(data, S_LOCK_GEN);
 	if (shared->n_client == 2)
-	{
-		cs_unlock(data, S_LOCK_GEN);
 		msg_sendAll(data, MSGE_QUIT, NULL);
-		cs_lock(data, S_LOCK_GEN);
-	}
 	if (shared->n_client == 1)
 	{
 		usleep(1000);
@@ -95,11 +91,12 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 			perror("msgctl, IPC_RMID");
 		else
 			debug_log(data, "$YQueue completely DEMOLISHED.$Z");
+		debug_log(data, "$Yshared memory BRUTALLY DESTROYED.$Z");
+		debug_log(data, "$Cexit after cleanup$Z");
+		cs_unlock(data, S_ALL_LOCK);
 		_end_sem(shared);
 		shm_unlink(SHM_FILE);
 		data->shared = NULL;
-		debug_log(data, "$Yshared memory BRUTALLY DESTROYED.$Z");
-		debug_log(data, "$Cexit after cleanup$Z");
 	}
 	else
 	{
@@ -113,8 +110,8 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 
 static void	_end_sem(t_shared *shared)
 {
-	sem_destroy(&shared->s_player);
 	sem_destroy(&shared->s_map);
+	sem_destroy(&shared->s_player);
 	sem_destroy(&shared->s_print);
 	sem_destroy(&shared->s_gen);
 }

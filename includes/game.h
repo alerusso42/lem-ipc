@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/11 21:52:32 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 17:07:25 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,7 @@ typedef struct s_info
 	uint8_t	num_team:3;
 	uint8_t	team:2;
 	uint8_t	error:1;//on in case of error
+	uint8_t	warning:1;//on in case of warning
 	uint8_t	is_team_lock:1;
 	uint8_t	is_ai:1;
 	uint8_t	is_sdl_disabled:1;
@@ -127,13 +128,13 @@ typedef struct s_player
 	int			coord;//⚠️NEEDS s_player sem. map coord
 	int			id;
 	int			client_id;
-	int			anim_boom;//used by frontend for explosion animation
+	int			anim_boom;//[⚠️FRONTEND ONLY] - used for explosion animation
 	uint8_t		move_dir:5;//⚠️NEEDS s_player sem. see MOVE_* in enum e_game
 	uint8_t		team:2;
 	uint8_t		is_team_lock:1;
-	uint8_t		is_stun:1;//⚠️NEEDS s_gen sem. true if player is stunned
-	uint8_t		is_dead:1;//⚠️NEEDS s_gen sem. true if player is dead
-	uint8_t		is_stop:1;//⚠️NEEDS s_gen sem. true if player is not moving
+	uint8_t		is_stun:1;//⚠️NEEDS s_player sem. true if player is stunned
+	uint8_t		is_dead:1;//⚠️NEEDS s_player sem. true if player is dead
+	uint8_t		is_stop:1;//⚠️NEEDS s_player sem. true if player is not moving
 }		t_player;
 
 //size = (sizeof(t_map) * (x_map * y_map))

@@ -6,93 +6,93 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 15:13:11 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/12 18:51:04 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 14:03:11 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/lem-ipc.h"
 
 static void	_shm_init(t_proc *shared);
-static void	_msgq_init(t_proc *data);
+static void	_msgq_init(t_proc *proc);
 
 /**
  * @brief setups the shared memory
  * 
- * @param data ptr to data
+ * @param proc ptr to proc
  */
-void	setup(t_proc *data, char **argv)
+void	setup(t_proc *proc, char **argv)
 {
 	int	fd;
 	int	n_client;
 	int	n_team;
 
-	*data = (t_proc){0};
-	data->msg_fd = -1;
-	parse_argv(data, argv);
+	*proc = (t_proc){0};
+	proc->msg_fd = -1;
+	parse_argv(proc, argv);
 	//NOTE - if two processes becomes master, _shm_init handles it
-	data->info.is_master = access("/dev/shm" SHM_FILE, F_OK) == -1;
+	proc->info.is_master = access("/dev/shm" SHM_FILE, F_OK) == -1;
 	errno = 0;
 	fd = shm_open(SHM_FILE, O_RDWR | O_CREAT, 0666);
 	if (fd == -1)
-		error(data, "shm_open failed");
-	data->shared = mmap(NULL, sizeof(t_shared), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-	if (data == (void *)-1)
-		return (close(fd), error(data, "mmap failed"));
+		error(proc, "shm_open failed");
+	proc->shared = mmap(NULL, sizeof(t_shared), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+	if (proc == (void *)-1)
+		return (close(fd), error(proc, "mmap failed"));
 	if (ftruncate(fd, sizeof(t_shared)) != 0)
-		return (close(fd), error(data, "ftruncate failed"));
+		return (close(fd), error(proc, "ftruncate failed"));
 	close(fd);
-	if (data->info.is_master == true)
-		_shm_init(data);
+	if (proc->info.is_master == true)
+		_shm_init(proc);
 	else
 	{
-		while (data->shared->is_init != -1)
+		while (proc->shared->is_init != -1)
 			usleep(1000);//wait initialization
 	}
-	_msgq_init(data);
-	if (data->info.is_master == false && cs_isMatchStart(data) == true)
-		return (warning(data, "Match is started"));
-	cs_lock(data, S_LOCK_GEN);
-	n_client = ++data->shared->n_client;
-	if (data->info.is_master == false)
-		data->id = data->shared->id_count++;
-	if (data->shared->id_count == INT_MIN)
-		data->shared->id_count = data->shared->n_client + 1;
-	n_team = data->shared->n_team;
-	cs_unlock(data, S_LOCK_GEN);
-	debug_log_int(data, "Number of active clients: %d", n_client);
-	if (data->info.is_master == false && data->info.team >= n_team + 1)
-		warning(data, "in the choosen number of teams, your color does not exist.");
+	_msgq_init(proc);
+	cs_lock(proc, S_LOCK_GEN);
+	n_client = ++proc->shared->n_client;
+	if (proc->info.is_master == false)
+		proc->id = proc->shared->id_count++;
+	if (proc->shared->id_count == INT_MIN)
+		proc->shared->id_count = proc->shared->n_client + 1;
+	n_team = proc->shared->n_team;
+	cs_unlock(proc, S_LOCK_GEN);
+	if (proc->info.is_master == false && cs_isMatchStart(proc) == true)
+		return (warning(proc, "Match is started"));
+	debug_log_int(proc, "Number of active clients: %d", n_client);
+	if (proc->info.is_master == false && proc->info.team >= n_team + 1)
+		warning(proc, "in the choosen number of teams, your color does not exist.");
 }
 
 /**
  * @brief tries to extended shm memory.
  * 
- * @param data 
+ * @param proc 
  * @param size the size to add to the shared memory block
  * @return true if succeed
  * @return false if fails
  */
-bool	shm_extend(t_proc *data, size_t size)
+bool	shm_extend(t_proc *proc, size_t size)
 {
 	bool		failure;
 	t_shared	*tmp;
 	int			fd;
 
-	size = data->shared->shm_size + size;
+	size = proc->shared->shm_size + size;
 	fd = shm_open(SHM_FILE, O_RDWR | O_CREAT, 0666);
 	if (fd == -1)
 		return (false);
 	tmp = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
 	if (tmp == (void *)-1)
 		return (close(fd), false);
-	munmap(data->shared, data->shared->shm_size);
-	data->shared = tmp;
-	cs_lock(data, S_ALL_LOCK);
+	munmap(proc->shared, proc->shared->shm_size);
+	proc->shared = tmp;
+	cs_lock(proc, S_ALL_LOCK);
 	failure = ftruncate(fd, size) != 0;
-	cs_unlock(data, S_ALL_LOCK);
+	cs_unlock(proc, S_ALL_LOCK);
 	close(fd);
 	if (failure == false)
-		data->shared->shm_size = size;
+		proc->shared->shm_size = size;
 	return (failure == false);
 }
 
@@ -104,27 +104,27 @@ bool	shm_extend(t_proc *data, size_t size)
  * - shared player info array
  * ```
  * 
- * @param data 
+ * @param proc 
  * @return true = success, 
  * @return false = failure
  */
-bool	shm_update(t_proc *data)
+bool	shm_update(t_proc *proc)
 {
 	t_shared	*tmp;
 	int			fd;
 	size_t		size;
 
-	size = data->shared->shm_size;
+	size = proc->shared->shm_size;
 	fd = shm_open(SHM_FILE, O_RDWR | O_CREAT, 0666);
 	if (fd == -1)
 		return (false);
 	tmp = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
 	if (tmp == (void *)-1)
 		return (close(fd), false);
-	munmap(data->shared, sizeof(t_shared));
-	data->shared = tmp;
-	data->map = (t_grid *)data->shared->heap;
-	data->players = (t_player *)(data->shared->heap + data->shared->offset_player);
+	munmap(proc->shared, sizeof(t_shared));
+	proc->shared = tmp;
+	proc->map = (t_grid *)proc->shared->heap;
+	proc->players = (t_player *)(proc->shared->heap + proc->shared->offset_player);
 	return (true);
 }
 
@@ -133,44 +133,45 @@ bool	shm_update(t_proc *data)
  * 
  * an atomic variable checks that two masters cannot exist
  * 
- * @param data 
+ * @param proc 
  */
-static void	_shm_init(t_proc *data)
+static void	_shm_init(t_proc *proc)
 {
-	if (++data->shared->is_init != 1)
+	if (++proc->shared->is_init != 1)
 	{
-		munmap(data->shared, sizeof(data->shared));
+		munmap(proc->shared, sizeof(proc->shared));
 		err_printf("two master detected.\n");
 		exit(1);
 	}
-	data->shared->shm_size = sizeof(t_shared);
-	if (sem_init(&data->shared->s_gen, 1, 1) != 0)
-		error(data, "sem_init failed");
-	if (sem_init(&data->shared->s_print, 1, 1) != 0)
-		error(data, "sem_init failed");
-	if (sem_init(&data->shared->s_map, 1, 1) != 0)
-		error(data, "sem_init failed");
-	if (sem_init(&data->shared->s_player, 1, 1) != 0)
-		error(data, "sem_init failed");
-	data->shared->id_count = 3;//1 is reserved for SDL3 frontend, 2 for master
-	data->shared->n_team = data->info.num_team;
-	data->info.is_id_ok = true;
-	data->id = MSGID_MASTER;
-	debug_log(data, "$Yshared memory created..$Z");
-	data->shared->is_init = -1;
+	proc->shared->shm_size = sizeof(t_shared);
+	if (sem_init(&proc->shared->s_gen, 1, 1) != 0)
+		error(proc, "sem_init failed");
+	if (sem_init(&proc->shared->s_print, 1, 1) != 0)
+		error(proc, "sem_init failed");
+	if (sem_init(&proc->shared->s_map, 1, 1) != 0)
+		error(proc, "sem_init failed");
+	if (sem_init(&proc->shared->s_player, 1, 1) != 0)
+		error(proc, "sem_init failed");
+	proc->shared->id_count = 3;//1 is reserved for SDL3 frontend, 2 for master
+	proc->shared->id_highest = MSGID_MASTER;
+	proc->shared->n_team = proc->info.num_team;
+	proc->info.is_id_ok = true;
+	proc->id = MSGID_MASTER;
+	debug_log(proc, "$Yshared memory created..$Z");
+	proc->shared->is_init = -1;
 }
 
 //	usage of msgget taken from here
 //https://stackoverflow.com/questions/49570961/message-queue-msgget-msgsnd-msgrcv-linux-eidrm
 //https://stackoverflow.com/questions/7358400/whats-is-purpose-ftok-in-message-queues
-static void	_msgq_init(t_proc *data)
+static void	_msgq_init(t_proc *proc)
 {
 	key_t	key;
 
 	key = ftok(MSQ_FILE, 42);
 	if (key < 0)
-		return (error(data, "ftok"));
-	data->msg_fd = msgget(key, IPC_CREAT | 0666);
-	if (data->msg_fd < 0)
-		return (error(data, "msgget"));
+		return (error(proc, "ftok"));
+	proc->msg_fd = msgget(key, IPC_CREAT | 0666);
+	if (proc->msg_fd < 0)
+		return (error(proc, "msgget"));
 }

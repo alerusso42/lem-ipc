@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 18:44:43 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 17:04:39 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	B_timer_start(t_B *back)
 
 static void	B_timeHandler_id_wait(t_B *back)
 {
-	back->proc->info.error = true;
+	back->proc->info.warning = true;
 	back->power_on = false;
 	debug_log(back->proc, "ID timer's up");
 }
@@ -99,19 +99,7 @@ static void	B_timeHandler_bfs(t_B *back)
 
 static void	B_timeHandler_move(t_B *back)
 {
-	// bool	pushed;
-
 	B_kart_move(back);
-	// cs_lock(back->proc, S_LOCK_PLAYER);
-	// pushed = back->p_self->is_stun == false && back->p_self->is_push == false;
-	// cs_unlock(back->proc, S_LOCK_PLAYER);
-	// if (pushed)
-	// {
-	// 	B_kart_move(back);
-	// 	cs_lock(back->proc, S_LOCK_PLAYER);
-	// 	back->p_self->is_push = false;
-	// 	cs_unlock(back->proc, S_LOCK_PLAYER);
-	// }
 }
 
 static void	B_timeHandler_move_stun(t_B *back)
@@ -119,6 +107,7 @@ static void	B_timeHandler_move_stun(t_B *back)
 	//back->timers[TIMB_MOVE_STUN].freeze = true;
 	cs_lock(back->proc, S_LOCK_PLAYER);
 	back->p_self->is_stun = false;
+	back->p_self->is_stop = false;
 	cs_unlock(back->proc, S_LOCK_PLAYER);
 }
 

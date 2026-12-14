@@ -6,12 +6,13 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:28:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 18:07:47 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 13:09:31 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/lem-ipc.h"
 #define RED		"$R"
+#define MAGENTA	"$M"
 #define RESET	"$Z"
 #define EMPTY	""
 
@@ -138,30 +139,30 @@ void	debug_drawTeams(t_proc *proc)
 
 static bool	_print_start(t_proc *proc, const char *msg, t_str **ptr)
 {
-	char	*red;
+	char	*color;
 	char	*reset;
 	bool	is_match_start;
 
 	if (str_new(ptr, "") != 0)
 		return (false);
-	red = EMPTY;
+	color = EMPTY;
 	reset = EMPTY;
 	is_match_start = proc->shared && cs_isMatchStart(proc);
-	if (proc->info.error == true)
+	if (proc->info.error || proc->info.warning)
 	{
-		red = RED;
+		color = (proc->info.error) ? RED : MAGENTA;
 		reset = RESET;
 	}
 	if (proc->id == 0)
-		str_printf(*ptr, "%s[SETUP]%s: %s\n", red, reset, msg);
+		str_printf(*ptr, "%s[SETUP]%s: %s\n", color, reset, msg);
 	else if (proc->id == MSGID_FRONT)
-		str_printf(*ptr, "%s[FRONT]%s: %s\n", red, reset, msg);
+		str_printf(*ptr, "%s[FRONT]%s: %s\n", color, reset, msg);
 	else if (proc->id == MSGID_MASTER && is_match_start == false)
-		str_printf(*ptr, "%s[CHIEF]%s: %s\n", red, reset, msg);
+		str_printf(*ptr, "%s[CHIEF]%s: %s\n", color, reset, msg);
 	else if (proc->info.is_id_ok == false)
-		str_printf(*ptr, "%s[CLI ?]%s: %s\n", red, reset, msg);
+		str_printf(*ptr, "%s[CLI ?]%s: %s\n", color, reset, msg);
 	else
-		str_printf(*ptr, "%s[CLI %d]%s: %s\n", red, proc->id, reset, msg);
+		str_printf(*ptr, "%s[CLI %d]%s: %s\n", color, proc->id, reset, msg);
 	if ((*ptr)->err != 0)
 		return (str_delete(*ptr), false);
 	if (proc->shared)

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/09 17:45:01 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 16:14:36 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,10 @@ static bool	_choose_texture_player(t_F *front, int id, SDL_FRect *sprite, SDL_Te
 	if (front->players_copy[id].is_dead == true)
 		return (false);
 	*texture = front->sdl.txt[T_KART_RED + front->players[id].team].ptr;
-	sprite->x = INFO_SPRITE_SIZE * (front->anim % ANIM_KART);
+	if (front->players_copy[id].is_stop || front->players_copy[id].is_stun)
+		sprite->x = 0;
+	else
+		sprite->x = INFO_SPRITE_SIZE * (front->anim % ANIM_KART);
 	sprite->y = INFO_SPRITE_SIZE * shift_reverse(front->players_copy[id].move_dir);
 	return (true);
 }

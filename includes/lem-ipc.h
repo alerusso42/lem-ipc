@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:19:24 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/13 16:03:58 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 12:09:13 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,7 @@ typedef struct s_shared
 	size_t		shm_size;//[MASTER ONLY] - size in bytes of shared memory
 	size_t		offset_player;//offset from which the player array starts
 	int			id_count;//[MASTER ONLY] - a counter used to give temp IDs
+	int			id_highest;//⚠️NEEDS s_gen sem - used by msg_sendAll
 	int			n_client;//⚠️NEEDS s_gen sem
 	int			n_team;//number of teams
 	atomic_char	is_init;//https://beej.us/guide/bgc/html/split/chapter-atomics.html

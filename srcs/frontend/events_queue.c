@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/13 16:04:09 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 13:29:24 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,8 @@ static void	_event_kart_dead(t_F *front, t_msg *msg)
 	int	cli_id;
 	int	id;
 
+	if (!front->players || !front->map)
+		return ;
 	id = _get_id(msg);
 	cli_id = front->players[id].client_id;
 	debug_log_int(front->proc, "I am really sorry, client %d. Your race ends HERE", cli_id);
@@ -115,6 +117,8 @@ static void	_event_kart_dead(t_F *front, t_msg *msg)
 
 static void	_event_kart_crash(t_F *front, t_msg *msg)
 {
+	if (!front->players || !front->map)
+		return ;
 	(void)front, (void)msg;
 }
 

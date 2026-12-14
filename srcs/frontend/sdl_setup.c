@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 13:03:56 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,11 @@ void	F_create(t_proc *data)
 		return ;
 	cs_lock(data, S_LOCK_GEN);
 	data->shared->n_client += 1;
-	debug_log_int(data, "number of active clients: %d", data->shared->n_client);
 	cs_unlock(data, S_LOCK_GEN);
 	F_start(&front, data);
 	debug_log(data, "start engine");
 	F_loop(&front);
 	F_stop(&front);
-	cleanup(data);
 	exit(0);
 }
 
@@ -80,7 +78,6 @@ void	F_error(t_F *front, const char *err)
 	front->proc->info.error = true;
 	debug_log_char_char(front->proc, "SDL ERROR => \"%s\": %s", err, SDL_GetError());
 	F_stop(front);
-	exit(1);
 }
 
 //cleanup sdl data
@@ -103,6 +100,8 @@ void	F_stop(t_F *front)
 	SDL_Quit();
 	_clean((void **)&front->map_copy, free);
 	_clean((void **)&front->players_copy, free);
+	cleanup(front->proc);
+	exit(front->proc->info.error || front->proc->info.warning);
 }
 
 void	F_modeGame(t_F *front)

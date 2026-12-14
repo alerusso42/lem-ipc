@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 16:56:04 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,10 +75,14 @@ void	B_setup_game(t_B *back)
 	debug_drawMap(back->proc);
 	debug_drawTeams(back->proc);
 	B_ai_target(back);
-	msg_sendAll(back->proc, MSGE_START, NULL);
 	cs_lock(back->proc, S_LOCK_GEN);
 	back->proc->shared->match.is_start = true;
 	cs_unlock(back->proc, S_LOCK_GEN);
+	msg_sendId(back->proc, MSGID_FRONT, MSGE_START, NULL);
+	usleep(10000);
+	for (t_list *list = back->players_start_info; list != NULL; list = list->next)
+		msg_sendId(back->proc, ((t_player *)list->content)->client_id, MSGE_START, NULL);
+	lst_clear(&back->players_start_info, free);
 }
 
 static void	_shm_get_heap_ptr(t_B *back)
@@ -130,7 +134,6 @@ static void	_players_init(t_B *back)
 	}
 	if (back->proc->info.is_ai == false)
 		back->p_self->is_stop = true;
-	lst_clear(&back->players_start_info, free);
 }
 
 static void	_map_init(t_B *back)

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 18:45:14 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 17:05:39 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,6 @@
 static bool	_get_data(t_B *back, int *new_coord);
 static void	_set_game_data(t_B *back, int p1, int p2, int coord);
 static void	_upd_map(t_B *back, int coord);
-static void	_check_deaths(t_B *back, int coord);
-static void	_get_corners(t_B *back, int corners[], int coord);
-static bool	_is_dead(t_B *back, int coord);
-static void	_kill_player(t_B *back, int coord);
 static void	_get_dir(t_B *back);
 
 void	B_kart_move(t_B *back)
@@ -31,7 +27,6 @@ void	B_kart_move(t_B *back)
 		return ;
 	if (grid_issquare_wall(back->proc, coord) == true)
 	{
-		cs_lock(back->proc, S_LOCK_MAP | S_LOCK_PLAYER);
 		_set_game_data(back, back->p_self->id, -1, coord);
 		return ;
 	}
@@ -49,10 +44,6 @@ static bool	_get_data(t_B *back, int *new_coord)
 	if (back->p_self->is_dead || back->p_self->is_stop || back->p_self->is_stun)
 	{
 		cs_unlock(back->proc, S_LOCK_PLAYER);
-		// if (back->p_self->is_stop)
-		// 	debug_log_char(back->proc, "%s cannot move: stop", EMOJI_MAP[back->p_self->team]);
-		// else if (back->p_self->is_stun)
-		// 	debug_log_char(back->proc, "%s cannot move: stun", EMOJI_MAP[back->p_self->team]);
 		return (false);
 	}
 	*new_coord = back->p_self->coord;
@@ -69,15 +60,13 @@ static bool	_get_data(t_B *back, int *new_coord)
 	return (true);
 }
 
-//⚠️NEEDS s_player/map locked. function release sems
 //update players/map data
 static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 {
-	int		dir1;
-	int		dir2;
 	t_ids	ids;
 
-	if (p2 == -1)
+	cs_lock(back->proc, S_LOCK_MAP | S_LOCK_PLAYER);
+	if (p2 == -1)//hit a wall
 	{
 		if (back->map[coord].val < SQ_WALL_DMG3)
 			back->map[coord].val += 1;
@@ -90,24 +79,8 @@ static void	_set_game_data(t_B *back, int p1, int p2, int coord)
 	}
 	else
 	{
-		dir1 = shift_reverse(back->players[p1].move_dir);
-		dir2 = shift_reverse(back->players[p2].move_dir);
-		if (dir1 == (dir2 + 2) % 4)//kart going to opposite directions
-		{
-			back->players[p1].is_stun = true;
-			back->players[p2].is_stun = true;
-			cs_unlock(back->proc, S_LOCK_PLAYER | S_LOCK_MAP);
-			ids.active = p1;
-			ids.passive = p2;
-			msg_sendId(back->proc, back->players[p2].client_id, MSGE_KART_CRASH, &ids);
-			msg_sendId(back->proc, MSGID_FRONT, MSGE_KART_CRASH, &ids);
-		}
-		else
-		{
-			back->players[p2].is_stop = false;
-			back->players[p2].move_dir = back->p_self->move_dir;
-			cs_unlock(back->proc, S_LOCK_PLAYER | S_LOCK_MAP);
-		}
+		B_kart_push(back, coord);
+		cs_unlock(back->proc, S_LOCK_PLAYER | S_LOCK_MAP);
 	}
 }
 
@@ -127,100 +100,16 @@ static void	_upd_map(t_B *back, int coord)
 		_set_game_data(back, back->p_self->id, id, coord);
 		return ;
 	}
-	//debug_log_int_int(back->proc, "Player moved from %d to %d", back->p_self->coord, coord);
 	back->map[back->p_self->coord].id = -1;
 	back->map[back->p_self->coord].val = SQ_FREE;
 	back->map[coord].id = back->p_self->id;
 	back->map[coord].val = back->p_self->team;
 	back->p_self->coord = coord;
-	_check_deaths(back, coord);
+	B_kart_death_check(back, coord);
 	is_dead = back->p_self->is_dead;
 	cs_unlock(back->proc, S_LOCK_PLAYER | S_LOCK_MAP);
 	if (is_dead == true)
 		B_stop(back);
-}
-
-//⚠️NEEDS s_player/map locked
-//checks and update player and surrondings alive/dead state
-static void	_check_deaths(t_B *back, int coord)
-{
-	int	corners[8];
-
-	_get_corners(back, corners, coord);
-	if (_is_dead(back, coord))
-		_kill_player(back, coord);
-	for (int i = 0; i != 8; i++)
-	{
-		if (_is_dead(back, corners[i]))
-			_kill_player(back, corners[i]);
-	}
-}
-
-//fill an array of 8 elements with the coordinates of the surrondings
-static void	_get_corners(t_B *back, int corners[], int coord)
-{
-	for (int i = 0; i != 3; i++)//above player
-		corners[i] = (coord - back->match->map_x - 1) + i;
-	corners[3] = coord - 1;//left player
-	corners[4] = coord + 1;//right player
-	for (int i = 5; i != 8; i++)//below player
-		corners[i] = (coord + back->match->map_x - 1) + (i - 5);
-}
-
-//⚠️NEEDS s_player/map locked
-//checks if a player is dead
-static bool	_is_dead(t_B *back, int coord)
-{
-	int	corners[8];//number of position near squares  
-	int	team_counter[INFO_TEAM_NUM];
-	int	player_team;
-	int	id;
-
-	if (grid_issquare_wall(back->proc, coord) == true)
-		return (false);
-	id = back->map[coord].id;
-	if (id == -1)
-		return (false);
-	if (back->players[id].is_dead == true)
-		return (false);
-	player_team = back->map[coord].val;
-	_get_corners(back, corners, coord);
-	for (int i = 0; i != INFO_TEAM_NUM; i++)
-		team_counter[i] = 0;
-	for (int i = 0; i != 8; i++)
-	{
-		if (corners[i] > back->match->map_botl || corners[i] < back->match->map_topr)
-			continue ;
-		if (back->map[corners[i]].val < INFO_TEAM_NUM)
-			team_counter[back->map[corners[i]].val] += 1;
-	}
-	for (int i = 0; i != INFO_TEAM_NUM; i++)
-	{
-		if (i != player_team && team_counter[i] >= INFO_KART_TO_KILL)
-			return (true);
-	}
-	return (false);
-}
-
-//⚠️NEEDS s_player/map locked
-//kills a player
-static void	_kill_player(t_B *back, int coord)
-{
-	t_player	*player;
-
-	player = &back->players[back->map[coord].id];
-	player->is_dead = true;
-	back->map[coord].id = -1;
-	back->map[coord].val = SQ_FREE;
-	if (player->client_id == back->proc->id)
-		debug_log(back->proc, "I am dead");
-	else
-	{
-		msg_sendAll(back->proc, MSGE_KART_DEAD, &player->id);	
-		debug_log_int(back->proc, "client %d is dead", player->client_id);
-	}
-	if (back->p_target && back->p_target->id == player->id)
-		back->p_target = NULL;
 }
 
 static void	_get_dir(t_B *back)
@@ -254,9 +143,7 @@ static void	_get_dir(t_B *back)
 		if (back->map_bfs[upd_coord].val == BFS_PATH)
 		{
 			cs_lock(back->proc, S_LOCK_PLAYER);
-			dir_lock = back->p_self->is_dead;
-			if (dir_lock == false)
-				back->p_self->move_dir = 1 << i;
+			back->p_self->move_dir = 1 << i;
 			cs_unlock(back->proc, S_LOCK_PLAYER);
 		}
 	}

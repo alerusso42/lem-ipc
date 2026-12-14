@@ -6,11 +6,13 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:12:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/13 16:20:48 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 14:19:32 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/backend.h"
+
+static void	_update_highest_id(t_B *back, int i);
 
 /**
  * @brief [MASTER] - used when a new client arrives, to assign it a unique ID
@@ -47,6 +49,10 @@ void	B_id_reserve(t_B *back, t_msg *msg)
 		break ;
 	}
 	back->arr_id[i] = ID_TAKEN;
+	cs_lock(back->proc, S_LOCK_GEN);
+	if (i > back->proc->shared->id_highest)
+		back->proc->shared->id_highest = i;
+	cs_unlock(back->proc, S_LOCK_GEN);
 	msg_sendId(back->proc, tmp_id, MSGE_ID_RECEIVE, &i);
 }
 
@@ -68,6 +74,7 @@ void	B_id_release(t_B *back, t_msg *msg)
 	if (!back->arr_id || i == MSGID_FRONT)
 		return ;
 	back->arr_id[i] = ID_FREE;
+	_update_highest_id(back, i);
 }
 
 /**
@@ -101,6 +108,7 @@ void	B_id_ban(t_B *back)
 		{
 			debug_log_int(back->proc, "ban client %d: not in game", id);
 			msg_sendId(back->proc, id, MSGE_BAN, NULL);
+			_update_highest_id(back, id);
 		}
 	}
 	free(is_playing_arr);
@@ -165,4 +173,22 @@ void	B_id_player(t_B *back)
 		return ;
 	}
 	B_warning(back, "My player id is missing");
+}
+
+//find and updates the id_highest variable, if the current highest id exits
+static void	_update_highest_id(t_B *back, int i)
+{
+	cs_lock(back->proc, S_LOCK_GEN);
+	if (i != back->proc->shared->id_highest)
+		return (cs_unlock(back->proc, S_LOCK_GEN));
+	cs_unlock(back->proc, S_LOCK_GEN);
+	for (int j = i - 1; j > MSGID_MASTER; j--)
+	{
+		if (back->arr_id[j] == ID_FREE)
+			continue ;
+		cs_lock(back->proc, S_LOCK_GEN);
+		back->proc->shared->id_highest = j;
+		cs_unlock(back->proc, S_LOCK_GEN);
+		break ;
+	}
 }

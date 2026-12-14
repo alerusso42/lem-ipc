@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:47:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/10 12:17:22 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 14:48:43 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,6 @@ bool	B_pathfinding(t_B *back)
 	int	start;
 	int	target;
 
-	// if (back->proc->info.is_master == false)
-	// 	return (debug_log(back->proc, "pathfinding call"), false);
 	if (back->proc->info.is_ai == false)
 		B_error(back, "a human player called pathfinding");
 	if (!back->p_target)
@@ -86,7 +84,6 @@ bool	B_pathfinding(t_B *back)
 	}
 	else if (target == -1)
 	{
-		debug_log(back->proc, "$CBFS: Lost my target..$Z");
 		if (B_ai_target(back) == false)
 			return (debug_log(back->proc, "BFS: No targets left"), B_stop(back), false);	
 		return (false);

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/13 16:40:17 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 11:58:01 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -253,7 +253,7 @@ static void	_event_client_ban(t_B *back, t_matchmaking *matchmaking, t_msg *msg)
 }
 
 //[MASTER] - checks the conditions, then starts the game.
-//[MASTER] - starts the game.
+//[CLIENT] - starts the game.
 static void	_event_client_start(t_B *back, t_matchmaking *matchmaking, t_msg *msg)
 {
 	(void)msg;

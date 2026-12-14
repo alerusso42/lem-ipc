@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/13 16:16:32 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/14 16:01:13 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,8 @@ void	B_setup_game(t_B *back);
 void	B_game_loop(t_B *back);
 void	B_game_msg(t_B *back);
 void	B_kart_move(t_B *back);
+void	B_kart_death_check(t_B *back, int coord);
+void	B_kart_push(t_B *back, int coord);
 bool	B_ai_target(t_B *back);
 bool	B_pathfinding(t_B *back);
 void	debug_drawBfs(t_B *back);
