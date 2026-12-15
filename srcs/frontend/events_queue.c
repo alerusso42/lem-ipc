@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 09:26:57 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/15 12:13:59 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static void	_event_client_del(t_F *front, t_msg *msg)
 	cs_lock(front->proc, S_LOCK_GEN);
 	alone = front->proc->shared->n_client <= 1;	
 	cs_unlock(front->proc, S_LOCK_GEN);
-	if (alone && front->proc->info.is_master == false)
+	if (alone && front->proc->info.is_ai == true)
 		_event_quit(front, msg);
 }
 

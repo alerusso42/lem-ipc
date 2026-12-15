@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   kart_death.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:21:22 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 17:14:24 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 12:00:07 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,9 +85,7 @@ static void	_kill_player(t_B *back, int coord)
 	t_player	*player;
 
 	player = &back->players[back->map[coord].id];
-	player->is_dead = true;
-	back->map[coord].id = -1;
-	back->map[coord].val = SQ_FREE;
+	B_kart_pos_update(back, coord, -1);
 	if (player->client_id == back->proc->id)
 	{
 		debug_log(back->proc, "I am dead");

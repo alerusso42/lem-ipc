@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 17:07:25 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 11:37:24 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,8 +141,10 @@ typedef struct s_player
 
 typedef struct s_grid
 {
+	int			kart_near[INFO_TEAM_NUM];//number of kart near per team
 	int			id;//id of the kart
 	uint32_t	val;
+	uint8_t		danger:4;//4 bits(one per team);toggled if >2 opponents are near 
 }		t_grid;
 
 typedef struct s_match

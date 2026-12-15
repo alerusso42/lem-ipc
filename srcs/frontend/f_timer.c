@@ -83,7 +83,7 @@ void	F_timeHandler_endCheck(t_F *front)
 	cs_lock(front->proc, S_LOCK_GEN);
 	alone = front->proc->shared->n_client <= 1; 
 	cs_unlock(front->proc, S_LOCK_GEN);
-	if (alone && front->proc->info.is_master == false)
+	if (alone && front->proc->info.is_ai == true)
 		front->power_on = false;
 }
 

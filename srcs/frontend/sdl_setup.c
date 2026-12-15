@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sdl_setup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/14 13:03:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 12:11:44 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ void	F_start(t_F *front, t_proc *data)
 	*front = (t_F){0};
 	front->power_on = true;
 	front->proc = data;
-	data->info.is_master = false;
 	data->id = MSGID_FRONT;
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_EVENTS) != 1)
 		F_error(front, "SDL init failed");

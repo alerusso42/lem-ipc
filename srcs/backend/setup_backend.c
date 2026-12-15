@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   setup_backend.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:33:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 17:12:50 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 12:04:52 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,7 @@ void	B_stop(t_B *back)
 	lst_clear(&back->players_start_info, free);
 	if (back->p_self)
 	{
-		cs_lock(back->proc, S_LOCK_MAP | S_LOCK_PLAYER);
-		back->map[back->p_self->coord].id = -1;
-		back->map[back->p_self->coord].val = SQ_FREE;
-		back->p_self->is_dead = true;
-		cs_unlock(back->proc, S_LOCK_MAP | S_LOCK_PLAYER);
+		B_kart_pos_update(back, -1, -1);
 		msg_sendAll(back->proc, MSGE_KART_DEAD, &back->id_player);
 	}
 	if (back->proc->info.error)

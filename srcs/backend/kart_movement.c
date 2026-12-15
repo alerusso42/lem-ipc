@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   kart_movement.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 17:05:39 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 12:06:48 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,42 @@ void	B_kart_move(t_B *back)
 	if (back->proc->info.is_ai == true && back->p_target == NULL)
 		if (B_ai_target(back) == false)
 			B_stop(back);
+}
+
+/**
+ * @brief swaps the kart coords
+ * 
+ * @param back 
+ * @param coord1 {int | -1} start coord. -1 means "kart current position" 
+ * @param coord2 {int | -1} new coord. -1 means "delete this kart"
+ */
+void	B_kart_pos_update(t_B *back, int coord1, int coord2)
+{
+	t_player	*player;
+	int			lock_mask;
+
+	lock_mask = back->proc->sem_state;
+	cs_lock(back->proc, S_LOCK_MAP | S_LOCK_PLAYER);
+	if (coord1 == -1)
+		coord1 = back->p_self->coord;
+	player = &back->players[back->map[coord1].id];
+	if (player->is_dead == true)
+	{
+		cs_unlock(back->proc, ~(lock_mask) & (S_LOCK_MAP | S_LOCK_PLAYER));
+		return ;
+	}
+	back->map[coord1].val = SQ_FREE;
+	back->map[coord1].id = -1;
+	if (coord2 == -1)
+		player->is_dead = true;
+	else
+	{
+		back->map[coord2].val = player->team;
+		back->map[coord2].id = player->id;
+		player->coord = coord2;
+	}
+	//unlocks only if the two locks weren't already locking
+	cs_unlock(back->proc, ~(lock_mask) & (S_LOCK_MAP | S_LOCK_PLAYER));
 }
 
 static bool	_get_data(t_B *back, int *new_coord)
