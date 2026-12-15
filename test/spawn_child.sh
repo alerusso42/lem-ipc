@@ -7,7 +7,7 @@ readonly PATH_SCRIPT="test/spawn_child.sh"
 readonly PATH_SHM="/dev/shm/lem-ipc_shared_memory"
 readonly NAME="lem-ipc"
 readonly CHILD_MAX_VALGRIND="30"
-CHILD_MAX="100"
+CHILD_MAX="200"
 
 CHILD_NUM="0"
 USE_VALGRIND="false"

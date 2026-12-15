@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug_log.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:28:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 13:09:31 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 15:49:28 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,16 @@ void	debug_log_int_char(t_proc *proc, const char *msg, int n, const char *s)
 	if (_print_start(proc, msg, &str) == false)
 		return ;
 	ft_printf(str->buff, n, s);
+	_print_end(proc, &str);
+}
+
+void	debug_log_char_int(t_proc *proc, const char *msg, const char *s, int n)
+{
+	t_str	*str;
+
+	if (_print_start(proc, msg, &str) == false)
+		return ;
+	ft_printf(str->buff, s, n);
 	_print_end(proc, &str);
 }
 

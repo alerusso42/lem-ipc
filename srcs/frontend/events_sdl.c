@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:34:57 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/01 16:58:13 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:16:37 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,11 @@ void	F_events_sdl(t_F *front)
 				_keypressed(front, MOVE_WEST);
 			else if (key == SDLK_RIGHT || key == SDLK_D)
 				_keypressed(front, MOVE_EAST);
+			else if (key == SDLK_0)
+			{
+				msg_sendId(front->proc, MSGID_MASTER, MSGE_DEBUG, NULL);
+				debug_log(front->proc, "Debug request sent.");
+			}
 		}
 		else if (event->type == SDL_EVENT_QUIT)
 		{

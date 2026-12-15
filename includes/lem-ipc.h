@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lem-ipc.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:19:24 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/14 12:09:13 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 15:49:47 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@ bool	msg_validEvent(t_msg *msg, void **events);
 bool	grid_issquare_wall(t_proc *proc, int coord);
 int		grid_mv_coord(t_proc *proc, int coord, int mv_mask);
 void	grid_get_data(t_proc *proc, t_grid *map_copy, t_player *players_copy);
+void	grid_get_corners(t_proc *proc, int corners[], int coord);
 void	debug_log(t_proc *proc, const char *msg);
 void	debug_drawMap(t_proc *proc);
 void	debug_drawTeams(t_proc *proc);
@@ -108,3 +109,4 @@ void	debug_log_char(t_proc *proc, const char *msg, const char *s);
 void	debug_log_char_char(t_proc *proc, const char *msg, const char *s1, const char *s2);
 void	debug_log_int_int(t_proc *proc, const char *msg, int n1, int n2);
 void	debug_log_int_char(t_proc *proc, const char *msg, int n, const char *s);
+void	debug_log_char_int(t_proc *proc, const char *msg, const char *s, int n);

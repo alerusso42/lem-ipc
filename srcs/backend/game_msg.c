@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:49:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 10:58:55 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:10:40 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ static void	_event_client_ban(t_B *back, t_msg *msg);
 static void	_event_kart_dir(t_B *back, t_msg *msg);
 static void	_event_kart_dead(t_B *back, t_msg *msg);
 static void	_event_kart_crash(t_B *back, t_msg *msg);
+static void	_event_debug(t_B *back, t_msg *msg);
 
 #define EVENTS_HANDLER \
 (void (*[])(t_B*, t_msg*))\
@@ -28,6 +29,7 @@ static void	_event_kart_crash(t_B *back, t_msg *msg);
 	[MSGE_KART_DIR] = _event_kart_dir,\
 	[MSGE_KART_DEAD] = _event_kart_dead,\
 	[MSGE_KART_CRASH] = _event_kart_crash,\
+	[MSGE_DEBUG] = _event_debug,\
 	[MSGE_NUM] = NULL\
 }
 
@@ -116,4 +118,9 @@ static void	_event_kart_crash(t_B *back, t_msg *msg)
 {
 	(void)msg;
 	timer_reset(&back->timers[TIMB_MOVE_STUN]);
+}
+
+static void	_event_debug(t_B *back, t_msg *msg)
+{
+	(void)back, (void)msg;//used with gdb breakpoints
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grid.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:52:17 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/12 17:56:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 16:26:51 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,5 +96,28 @@ void	grid_get_data(t_proc *proc, t_grid *map_copy, t_player *players_copy)
 		// for (int i = 0; i != match->player_start_num; i++)
 		// 	players_copy[i] = proc->players[i];
 		cs_unlock(proc, S_LOCK_PLAYER);
+	}
+}
+
+/**
+ * @brief fill an array of 8 elements with the coordinates of the surrondings.
+ * 			invalid/wall corners' coords are set to -1
+ * 
+ * @param proc 
+ * @param corners {int[8]} array where the corners values must be put
+ * @param coord {int} the coord where the coords must be calculate from
+ */
+void	grid_get_corners(t_proc *proc, int corners[], int coord)
+{
+	for (int i = 0; i != 3; i++)//above player
+		corners[i] = (coord - proc->shared->match.map_x - 1) + i;
+	corners[3] = coord - 1;//left player
+	corners[4] = coord + 1;//right player
+	for (int i = 5; i != 8; i++)//below player
+		corners[i] = (coord + proc->shared->match.map_x - 1) + (i - 5);
+	for (int i = 0; i != 8; i++)
+	{
+		if (grid_issquare_wall(proc, corners[i]) == true)
+			corners[i] = -1;
 	}
 }

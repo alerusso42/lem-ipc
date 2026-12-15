@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 10:56:38 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:12:05 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,11 @@ static void	_parse_id2(t_proc *proc, void *data);
 static void	_parse_byte(t_proc *proc, void *data);
 static void	_parse_newid(t_proc *proc, void *data);
 static void	_parse_string(t_proc *proc, void *data);
-static void	_parse_none(t_proc *proc, void *data);
 
 #define MSG_PARSER \
 (void (*[])(t_proc*, void*))\
 {\
-	[MSGE_INVALID] = _parse_none,\
+	[MSGE_INVALID] = NULL,\
 	[MSGE_CLIENT_NEW] = _parse_info,\
 	[MSGE_CLIENT_DEL] = _parse_id,\
 	[MSGE_QUIT] = _parse_id,\
@@ -35,7 +34,7 @@ static void	_parse_none(t_proc *proc, void *data);
 	[MSGE_KART_WALL] = _parse_id2,\
 	[MSGE_KART_CRASH] = _parse_id2,\
 	[MSGE_KART_DIR] = _parse_byte,\
-	[MSGE_NUM] = _parse_none\
+	[MSGE_NUM] = NULL\
 }
 
 /**
@@ -150,9 +149,4 @@ static void	_parse_string(t_proc *proc, void *data)
 {
 	_parse_id(proc, NULL);
 	ft_strlcpy(proc->msg.buff + 1 + sizeof(int), (char *)data, BUFF_LEN - 2);	
-}
-
-static void	_parse_none(t_proc *proc, void *data)
-{
-	(void)proc, (void)data;
 }

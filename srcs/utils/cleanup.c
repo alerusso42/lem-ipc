@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:53:13 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/15 09:29:08 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/15 15:34:39 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ void	error(t_proc *data, const char *err)
 }
 
 /**
- * @brief used when a kernel/library function fails
- * called by B_error, F_error and during setup.
+ * @brief used when non-fatal error happens
+ * called by B_warning, F_warning.
  * Print an error and quits THIS lem-ipc process.
  * 
  * @param data ptr to program data
@@ -101,7 +101,7 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 		shared->n_client -= 1;
 		debug_log_int(data, "$Cprocess left$Z: %d", shared->n_client);
 		debug_log(data, "$Cexit after cleanup$Z");
-		cs_unlock(data, S_LOCK_GEN);
+		cs_unlock(data, data->sem_state);
 	}
 	munmap(shared, sizeof(t_shared));
 }

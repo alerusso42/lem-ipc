@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   setup_game.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:23:19 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 16:56:04 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 17:19:13 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -228,4 +228,13 @@ static void	_map_add_players(t_B *back)
 		back->map[coord].val = back->players[i].team;
 		back->players[i].coord = coord;
 	}
+	cs_lock(back->proc, S_LOCK_GEN);
+	for (int i = 0; i != back->match->player_start_num; i++)
+		B_kart_danger_update(back, back->players[i].coord, false);
+	cs_unlock(back->proc, S_LOCK_GEN);
 }
+
+// void	gdb_test(t_B *back, int coord)
+// {
+	
+// }
