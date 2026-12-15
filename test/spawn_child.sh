@@ -7,7 +7,7 @@ readonly PATH_SCRIPT="test/spawn_child.sh"
 readonly PATH_SHM="/dev/shm/lem-ipc_shared_memory"
 readonly NAME="lem-ipc"
 readonly CHILD_MAX_VALGRIND="30"
-readonly CHILD_MAX="100"
+CHILD_MAX="100"
 
 CHILD_NUM="0"
 USE_VALGRIND="false"
@@ -125,7 +125,7 @@ main()
 			valgrind --show-leak-kinds=all --leak-check=yes --suppressions="$PATH_SUPP" ./"$NAME" $args_client --players="$CHILD_NUM" $ARGS &
 			sleep 0.1
 		else
-			./"$NAME" $args_client $ARGS &
+			./"$NAME"  $args_client --players="$CHILD_NUM" $ARGS &
 		fi
 		((++i))
 		sleep 0.01

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   msg.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 14:11:49 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 10:56:38 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,15 +92,15 @@ void	msg_sendId(t_proc *proc, int id, int msg_type, void *data)
  */
 void	msg_sendAll(t_proc *proc, int msg_type, void *data)
 {
-	int	n_client;
+	int	high_id;
 
 	if (!proc->shared || proc->msg_fd < 0 || !proc->id)
-		return ;
+		return (debug_log(proc, "$Mcannot send msg$Z"));
 	cs_lock(proc, S_LOCK_GEN);
-	n_client = proc->shared->id_highest;
+	high_id = proc->shared->id_highest;
 	cs_unlock(proc, S_LOCK_GEN);
-	debug_log_int(proc, "curr highId: %d", n_client);
-	for (int i = 1; i != n_client + 1; i++)
+	debug_log_int(proc, "high id: %d", high_id);
+	for (int i = 1; i != high_id + 1; i++)
 		msg_sendId(proc, i, msg_type, data);
 }
 

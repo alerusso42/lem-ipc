@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bfs.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:47:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 14:48:43 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 09:15:47 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,7 @@ static void	_bfs_get_map(t_B *back, int *start, int *target)
 			back->map_bfs[i].val = BFS_INVALID;
 			back->map_bfs[i].id = BFS_INVALID;
 		}
-		else if (back->bfs_distance < BFS_NEAR && back->map_bfs[i].id != -1)
+		else if (back->map_bfs[i].id != -1)
 		{
 			back->map_bfs[i].val = BFS_INVALID;
 			back->map_bfs[i].id = BFS_INVALID;

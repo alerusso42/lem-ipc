@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   id_management.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 17:12:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 14:19:32 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 11:16:34 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,9 +91,9 @@ void	B_id_ban(t_B *back)
 	if (back->proc->info.is_master == false)
 		return (debug_log(back->proc, "Client entered in B_id_ban"));
 	cs_lock(back->proc, S_LOCK_GEN);
-	n_cli = back->proc->shared->n_client;
+	n_cli = back->proc->shared->id_highest;
 	cs_unlock(back->proc, S_LOCK_GEN);
-	is_playing_arr = ft_calloc(n_cli, sizeof(bool));
+	is_playing_arr = ft_calloc(n_cli + 1, sizeof(bool));
 	if (!is_playing_arr)
 		 B_error(back, "B_id_ban alloc failure");
 	list = back->players_start_info;
@@ -143,7 +143,8 @@ void	B_id_wait(t_B *back)
 				back->timers[TIMB_ID_WAIT].freeze = true;
 				back->proc->id = *(int *)(msg->buff + 1);
 				back->proc->info.is_id_ok = true;
-				msg_sendAll(back->proc, MSGE_CLIENT_NEW, NULL);
+				msg_sendId(back->proc, MSGID_MASTER, MSGE_CLIENT_NEW, NULL);
+				msg_sendId(back->proc, MSGID_FRONT, MSGE_CLIENT_NEW, NULL);
 				lst_clear(&back->proc->msg_list, free);
 				debug_log(back->proc, "id received.");
 				return ;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:53:13 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/14 14:23:28 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 09:29:08 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,8 +81,6 @@ static void	shm_cleanup(t_proc *data, t_shared *shared)
 	if (data->info.is_master == true && shared->match.is_start == false)
 		msg_sendAll(data, MSGE_QUIT, NULL);
 	cs_lock(data, S_LOCK_GEN);
-	if (shared->n_client == 2)
-		msg_sendAll(data, MSGE_QUIT, NULL);
 	if (shared->n_client == 1)
 	{
 		usleep(1000);

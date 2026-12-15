@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_msg.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:49:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 14:52:20 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/15 10:58:55 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,13 +43,23 @@ void	B_game_msg(t_B *back)
 		msg = back->proc->msg_list->content;
 		if (msg_validEvent(msg, (void**)EVENTS_HANDLER) == true)
 			EVENTS_HANDLER[(int)msg->buff[0]](back, msg);
+		else
+			debug_log_int(back->proc, "Received invalid event %d", (int)msg->buff[0]);
 		lst_delone(&back->proc->msg_list, free);
 	}
 }
 
 static void	_event_client_del(t_B *back, t_msg *msg)
 {
-	debug_log_int(back->proc, "client %d left", *(int *)(msg->buff + 1));
+	bool	stop;
+
+	(void)back, (void)msg;
+	//debug_log_int(back->proc, "client %d left", *(int *)(msg->buff + 1));
+	cs_lock(back->proc, S_LOCK_GEN);
+	stop = back->proc->shared->n_client <= 2 && back->match->is_start == true;
+	cs_unlock(back->proc, S_LOCK_GEN);
+	if (stop)
+		B_stop(back);
 }
 
 static void	_event_client_quit(t_B *back, t_msg *msg)
@@ -72,7 +82,7 @@ static void	_event_kart_dead(t_B *back, t_msg *msg)
 
 	(void)msg;
 	id = *(int *)(msg->buff + 1);
-	debug_log_int(back->proc, "player %d dead", id);
+	// debug_log_int(back->proc, "player %d dead", id);
 	if (id == back->proc->id)
 	{
 		debug_log(back->proc, "goodbye, bros..");
