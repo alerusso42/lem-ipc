@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   backend.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 12:22:05 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/15 14:40:11 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:44:30 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,8 @@ void	B_kart_move(t_B *back);
 void	B_kart_pos_update(t_B *back, int coord1, int coord2);
 void	B_kart_death_check(t_B *back, int coord);
 void	B_kart_push(t_B *back, int coord);
-void	B_kart_danger_update(t_B *back, int coord, bool delete);
+void	B_kart_danger_update(t_B *back, t_player *player, bool delete);
 bool	B_ai_target(t_B *back);
 bool	B_pathfinding(t_B *back);
 void	debug_drawBfs(t_B *back);
+void	debug_drawDanger(t_B *back, int team);

@@ -14,6 +14,7 @@ USE_VALGRIND="false"
 USE_GDB="false"
 ARGS=""
 ARGS_CLIENTS="--ai=on"
+ARGS_MASTER=""
 
 #SECTION script setup
 
@@ -57,6 +58,7 @@ script_setup()
 		exit 1
 	fi
 	CHILD_NUM="$1"
+	ARGS_MASTER="--players=$CHILD_NUM"
 	if test "$2" = "--valgrind"; then
 		USE_VALGRIND="true"
 		shift 1
@@ -114,7 +116,7 @@ main()
 	if test "$2" = "--wait"; then
 		args_client="$ARGS_CLIENTS"
 	else
-		args_client=""
+		args_client="$ARGS_MASTER"
 	fi
 	set -u
 	log_info "args_client value: $args_client"
@@ -122,10 +124,10 @@ main()
 	i=0
 	while test "$i" -lt "$CHILD_NUM"; do
 		if test "$USE_VALGRIND" = "true"; then
-			valgrind --show-leak-kinds=all --leak-check=yes --suppressions="$PATH_SUPP" ./"$NAME" $args_client --players="$CHILD_NUM" $ARGS &
+			valgrind --show-leak-kinds=all --leak-check=yes --suppressions="$PATH_SUPP" ./"$NAME" $args_client $ARGS &
 			sleep 0.1
 		else
-			./"$NAME"  $args_client --players="$CHILD_NUM" $ARGS &
+			./"$NAME" $args_client $ARGS &
 		fi
 		((++i))
 		sleep 0.01

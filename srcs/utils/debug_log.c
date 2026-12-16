@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug_log.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:28:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 15:49:28 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:20:55 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,8 +135,10 @@ void	debug_drawTeams(t_proc *proc)
 			if (i == match->team_offset[id_team])
 				str_printf(str, "%s TEAM:\n", TEAMS_STR[id_team]);
 		}
-		str_printf(str, "ID[%d], CLI[%d], TEAM:[%s]", \
-		proc->players[i].id, proc->players[i].client_id, EMOJI_MAP[proc->players[i].team]);
+		if (proc->players[i].is_dead == true)
+			continue ;
+		str_printf(str, "ID[%d], CLI[%d], COORD[%d], TEAM:[%s]", \
+		proc->players[i].id, proc->players[i].client_id, proc->players[i].coord, EMOJI_MAP[proc->players[i].team]);
 		if (i != proc->shared->match.player_start_num - 1)
 			str_addr(str, '\n');
 	}

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   kart_death.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:21:22 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 17:08:36 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:14:32 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,17 +108,25 @@ static void	_kill_player(t_B *back, int coord)
 	t_player	*player;
 
 	player = &back->players[back->map[coord].id];
-	debug_log_char_int(back->proc, "goodbye, %s|%d", EMOJI_MAP[player->team], player->client_id);
-	debug_log_int(back->proc, "danger: %d", back->map[coord].danger);
+	if (player->coord == -1)
+	{
+		debug_log(back->proc, "wtf kill_player???");
+		raise(SIGSEGV);
+	}
+	if (back->proc->id == player->client_id)
+		debug_log(back->proc, "killing myself...");
+	else
+		debug_log_int_int(back->proc, "killing player %d(pos %d)...", player->id, coord);
+	debug_drawTeams(back->proc);
+	debug_drawMap(back->proc);
 	for (int i = 0; i != 4; i++)
 	{
 		debug_log_char_int(back->proc, "kart: %s|%d", EMOJI_MAP[i], back->map[coord].kart_near[i]);
-		
 	}
 	B_kart_pos_update(back, coord, -1);
 	if (player->client_id == back->proc->id)
 	{
-		debug_log(back->proc, "I am dead");
+		debug_log(back->proc, "suicide executed. Goodbye.");
 	}
 	else
 	{

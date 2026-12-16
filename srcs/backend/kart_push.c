@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   kart_push.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:58:01 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 12:01:25 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/16 11:34:47 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,11 +100,6 @@ static void	_move_karts(t_B *back, int coord_start, int coord_end, int chunk)
 	do
 	{
 		coord_end -= chunk;
-		// player = &back->players[back->map[coord_end].id];
-		// back->map[coord_end].val = SQ_FREE;
-		// back->map[coord_end].id = -1;
-		// back->map[coord_next].val = player->team;
-		// back->map[coord_next].id = player->id;
 		B_kart_pos_update(back, coord_end, coord_next);
 		coord_next = coord_end;
 	}

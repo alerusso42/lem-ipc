@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   kart_movement.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 14:46:57 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:52:28 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/backend.h"
 
 static bool	_get_data(t_B *back, int *new_coord);
-static void	_set_game_data(t_B *back, int p1, int p2, int coord);
+static void	_handle_collision(t_B *back, int p1, int p2, int coord);
 static void	_upd_map(t_B *back, int coord);
 static void	_get_dir(t_B *back);
 
@@ -27,7 +27,7 @@ void	B_kart_move(t_B *back)
 		return ;
 	if (grid_issquare_wall(back->proc, coord) == true)
 	{
-		_set_game_data(back, back->p_self->id, -1, coord);
+		_handle_collision(back, back->p_self->id, -1, coord);
 		return ;
 	}
 	_upd_map(back, coord);
@@ -60,7 +60,7 @@ void	B_kart_pos_update(t_B *back, int coord1, int coord2)
 	}
 	back->map[coord1].val = SQ_FREE;
 	back->map[coord1].id = -1;
-	B_kart_danger_update(back, coord1, true);
+	B_kart_danger_update(back, player, true);
 	if (coord2 == -1)
 		player->is_dead = true;
 	else
@@ -68,7 +68,7 @@ void	B_kart_pos_update(t_B *back, int coord1, int coord2)
 		back->map[coord2].val = player->team;
 		back->map[coord2].id = player->id;
 		player->coord = coord2;
-		B_kart_danger_update(back, coord2, false);
+		B_kart_danger_update(back, player, false);
 	}
 	//unlocks only if the two locks weren't already locking
 	cs_unlock(back->proc, ~(lock_mask) & (S_LOCK_MAP | S_LOCK_PLAYER));
@@ -99,7 +99,7 @@ static bool	_get_data(t_B *back, int *new_coord)
 }
 
 //update players/map data
-static void	_set_game_data(t_B *back, int p1, int p2, int coord)
+static void	_handle_collision(t_B *back, int p1, int p2, int coord)
 {
 	t_ids	ids;
 
@@ -135,14 +135,9 @@ static void	_upd_map(t_B *back, int coord)
 	id = back->map[coord].id;
 	if (failure == true)
 	{
-		_set_game_data(back, back->p_self->id, id, coord);
+		_handle_collision(back, back->p_self->id, id, coord);
 		return ;
 	}
-	// back->map[back->p_self->coord].id = -1;
-	// back->map[back->p_self->coord].val = SQ_FREE;
-	// back->map[coord].id = back->p_self->id;
-	// back->map[coord].val = back->p_self->team;
-	// back->p_self->coord = coord;
 	B_kart_pos_update(back, back->p_self->coord, coord);
 	B_kart_death_check(back, coord);
 	is_dead = back->p_self->is_dead;

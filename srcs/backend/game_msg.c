@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_msg.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:49:41 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 15:10:40 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:24:36 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,8 +84,7 @@ static void	_event_kart_dead(t_B *back, t_msg *msg)
 
 	(void)msg;
 	id = *(int *)(msg->buff + 1);
-	// debug_log_int(back->proc, "player %d dead", id);
-	if (id == back->proc->id)
+	if (id == back->id_player)
 	{
 		debug_log(back->proc, "goodbye, bros..");
 		B_stop(back);

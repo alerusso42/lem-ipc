@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grid.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:52:17 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 16:26:51 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:28:20 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,3 +121,8 @@ void	grid_get_corners(t_proc *proc, int corners[], int coord)
 			corners[i] = -1;
 	}
 }
+
+// int	grid_isDangerous(t_proc *proc, int team_mask)
+// {
+
+// }
