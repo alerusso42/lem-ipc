@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   frontend.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:16:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 16:20:41 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:16:55 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,6 +142,7 @@ void	F_events_queue(t_F *front);
 void	F_events_sdl(t_F *front);
 void	F_screen_resizer(t_F *front);
 void	F_render_reset(t_F *front);
+void	F_render_sentences(t_F *front);
 void	F_render_grid(t_F *front);
 void	F_sentenceCreate(t_F *front, int id, void *data);
 void	F_sentenceDestroy(void *ptr);

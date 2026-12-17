@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstadd.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:21:17 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 14:46:13 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:25:13 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,6 @@ t_list2	*lst2_push(t_list2 **lst, void *content1, void *content2)
 	node = ft_calloc(sizeof(t_list), 1);
 	if (!node)
 		return (free(content1), free(content2), NULL);
-	lst_back(lst, node);
+	lst2_back(lst, node);
 	return (node);
 }

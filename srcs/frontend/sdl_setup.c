@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sdl_setup.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 10:39:42 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:17:58 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,7 @@ void	F_stop(t_F *front)
 	_clean_arr((void **)front->sdl.sounds, F_CAST MIX_DestroyAudio, SOUND_MUSIC_NUM);
 	_clean_arr((void **)front->sdl.fonts, F_CAST TTF_CloseFont, FONTS_NUM);
 	front->sdl.text_font = NULL;
-	for (int i = 0; i != MAX_SENTENCE; i++)
-		_free_sentence(&front->sdl.sentence[i]);
+	lst_clear(&front->sdl.sentence_lst, F_sentenceDestroy);
 	lst_clear(&front->proc->msg_list, free);
 	MIX_Quit();
 	TTF_Quit();
@@ -145,12 +144,4 @@ static void	_clean_arr(void **arr, void(*f)(void *), int size)
 		_clean(arr, (void *)f);
 		arr++;
 	}		
-}
-
-//free a t_sentence
-static void	_free_sentence(t_sentence *sentence)
-{
-	SDL_DestroyTexture(sentence->ptr);
-	free(sentence->text);
-	*sentence = (t_sentence){0};
 }

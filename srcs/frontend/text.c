@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   text.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 19:54:05 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/17 17:17:26 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:08:48 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,11 +68,11 @@ void	F_sentenceCreate(t_F *front, int id, void *data)
 	{
 		str_printf(sentence->str, TEXT_CONTENT[id]);
 	}
-	sentence->coords.x = (sentence->coords.x / 100.0) * front->scaler_screen.x;
+	sentence->coords.x = ((int)sentence->coords.x % 100) * front->scaler_screen.x;
 	sentence->coords.y = (sentence->coords.y / 100.0) * front->scaler_screen.y;
 	sentence->coords.w = (sentence->coords.w / 100.0) * front->scaler_screen.x;
 	sentence->coords.h = (sentence->coords.h / 100.0) * front->scaler_screen.y;
-	surface = TTF_RenderText_LCD(front->sdl.text_font, sentence->str->buff, sentence->str->len, color, color2);
+	surface = TTF_RenderText_LCD_Wrapped(front->sdl.text_font, sentence->str->buff, sentence->str->len, color, color2, 0);
 	if (!surface)
 		_sentence_error(front, sentence, NULL);
 	sentence->ptr = SDL_CreateTextureFromSurface(front->sdl.renderer, surface);
@@ -101,8 +101,6 @@ void	F_sentenceDestroy(void *ptr)
 
 static void	_handle_content(t_F *front, t_sentence *sentence, void *data)
 {
-	t_list2	*pair;//sett_idx|sett_num
-
 	switch (sentence->id)
 	{
 		case (TEXT_TITLE_KART) : case (TEXT_GAME_KART) :
@@ -112,11 +110,9 @@ static void	_handle_content(t_F *front, t_sentence *sentence, void *data)
 			str_printf(sentence->str, "%s X %d", EMOJI_MAP[sentence->data.team], 0);
 			break ;
 		case (TEXT_SETT_LIST) :
-			if (!data)
-				_sentence_error(front, sentence, "handle_content: NULL data");
-			sentence->data.sett_size = *(int *)data;
-			pair = data;
-			str_printf(sentence->str, "%s: %s", (char *)pair->content1, (char *)pair->content2);
+			str_printf(sentence->str, "AI player: %s\n", front->proc->info.is_ai ? "TRUE" : "FALSE");
+			str_printf(sentence->str, "choosen team: %s\n", front->proc->info.is_team_lock ? "DEFAULT" : TEAMS_STR[front->proc->info.team]);
+			str_printf(sentence->str, "team num: %d\n", front->proc->info.num_team); 
 			break ;
 		default :
 			debug_log_int(front->proc, "handle_location: invalid id %d", sentence->id);
@@ -127,9 +123,6 @@ static void	_handle_content(t_F *front, t_sentence *sentence, void *data)
 
 static void	_handle_location(t_F *front, t_sentence *sentence, void *data)
 {
-	t_list2	*pair;//sett_idx|sett_num
-	int		quarter;
-
 	switch (sentence->id)
 	{
 		case (TEXT_TITLE_KART) : case (TEXT_GAME_KART) :
@@ -138,14 +131,6 @@ static void	_handle_location(t_F *front, t_sentence *sentence, void *data)
 			sentence->data.team = *(int *)data;
 			sentence->coords.x = 90.0;
 			sentence->coords.y = 10 + (20.0 * *(int *)data);
-			break ;
-		case (TEXT_SETT_LIST) :
-			pair = data;
-			if (!pair || !pair->content1)
-				_sentence_error(front, sentence, "handle_content: NULL data");
-			quarter = *((int *)(pair->content1)) % 4;
-			sentence->coords.x = 20.0 * quarter;
-			sentence->coords.y = sentence->coords.h * *(int *)(pair->content1);
 			break ;
 		default :
 			debug_log_int(front->proc, "handle_content: invalid id %d", sentence->id);
@@ -156,19 +141,12 @@ static void	_handle_location(t_F *front, t_sentence *sentence, void *data)
 
 static void	_handle_size(t_F *front, t_sentence *sentence, void *data)
 {
-	t_list2	*pair;
-
+	(void)data;
 	switch (sentence->id)
 	{
 		case (TEXT_SETT_LIST) :
-			pair = data;
-			if (!pair || !pair->content1 || !pair->content2)
-				_sentence_error(front, sentence, "handle_content: NULL data");
-			sentence->data.sett_size = *(int *)(pair->content2);
-			if (sentence->data.sett_size < 0)
-				sentence->data.sett_size = 1;
-			sentence->coords.w = 19.0;
-			sentence->coords.h = 50.0 / sentence->data.sett_size;
+			sentence->coords.w = 30.0;
+			sentence->coords.h = 30.0 / 3;
 			break ;
 		default :
 			debug_log_int(front->proc, "handle_size: invalid id %d", sentence->id);

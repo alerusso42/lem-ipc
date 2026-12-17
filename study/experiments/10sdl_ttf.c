@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/27 13:15:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/18 20:30:17 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 21:20:58 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ static void	loop(t_data *data)
 
 static void	update_txt(t_data *data, const char *input)
 {
-	const char	*msg = input ? input : "Write something plz";
+	const char	*msg = input ? input : "Write something\nplz";
 	SDL_Color	color1;
 	SDL_Color	color2;
 	SDL_FRect	rect;
@@ -130,7 +130,7 @@ static void	update_txt(t_data *data, const char *input)
 	color2.b = 0;
 	color2.g = 0;
 	rect = (SDL_FRect){120, -20, 600, 600};
-	data->txt_surface = TTF_RenderText_Solid(data->txt_font, msg, strlen(msg), color1);
+	data->txt_surface = TTF_RenderText_Solid_Wrapped(data->txt_font, msg, strlen(msg), color1, 0);
 	if (!data->txt_surface)
 		error(data, "cannot create txt surface");
 	data->txt_texture = SDL_CreateTextureFromSurface(data->renderer, data->txt_surface);

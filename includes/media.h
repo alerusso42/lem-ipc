@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   media.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 10:15:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 16:38:38 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:00:26 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -198,7 +198,7 @@ GRID_PERCENTAGE(px) + (GRID_PERCENTAGE(py) * MEDIA_GRID_SIZE)
 	[TEXT_TITLE_SETTINGS] = TEXT_GET_POS(50, 50),\
 	[TEXT_TITLE_MSG] = TEXT_GET_POS(50, 70),\
 	[TEXT_TITLE_KART] = TEXT_SPECIAL_CASE,\
-	[TEXT_SETT_LIST] = TEXT_SPECIAL_CASE,\
+	[TEXT_SETT_LIST] = TEXT_GET_POS(30, 20),\
 	[TEXT_SETT_SAVE] = TEXT_GET_POS(50, 50),\
 	[TEXT_SETT_RESUME] = TEXT_GET_POS(50, 70),\
 	[TEXT_GAME_SETTINGS] = TEXT_GET_POS(90, 5),\
@@ -206,7 +206,7 @@ GRID_PERCENTAGE(px) + (GRID_PERCENTAGE(py) * MEDIA_GRID_SIZE)
 	[TEXT_GAME_KART] = TEXT_SPECIAL_CASE,\
 	[TEXT_PAUSE_RESUME] = TEXT_GET_POS(50, 50),\
 	[TEXT_PAUSE_EXIT] = TEXT_GET_POS(50, 70),\
-	[TEXT_GLOBAL_FPS] = TEXT_SPECIAL_CASE,\
+	[TEXT_GLOBAL_FPS] = 0,\
 	[TEXT_END] = -1\
 }
 

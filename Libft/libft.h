@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 15:30:58 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 14:39:34 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 21:24:50 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,7 @@ void		lst2_front(t_list2 **lst, t_list2 *new);
 int			lst2_size(t_list2 *lst);
 t_list2		*lst2_last(t_list2 *lst);
 void		lst2_back(t_list2 **lst, t_list2 *new);
-t_list		*lst2_push(t_list **lst, void *content);
+t_list2		*lst2_push(t_list2 **lst, void *content1, void *content2);
 void		lst2_delone(t_list2 *lst, void (*del)(void *));
 void		lst2_clear(t_list2 **lst, void (*del)(void *));
 void		lst2_iter(t_list2 *lst, void (*f)(void *));

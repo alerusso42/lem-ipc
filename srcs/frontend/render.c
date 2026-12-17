@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/17 15:05:09 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:16:08 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,17 +20,23 @@ static bool	_choose_texture_explosion(t_F *front, int id, SDL_FRect *sprite, SDL
 //reset the rendering.
 void	F_render_reset(t_F *front)
 {
-	t_sentence	*sentence;
-
 	SDL_RenderClear(front->sdl.renderer);
+	F_render_sentences(front);
 	if (front->info.is_playing == true)
 		return (F_render_grid(front));
-	// for (t_list *node = front->sdl.sentence_lst; node != NULL; node = node->next)
-	// {
-	// 	sentence = node->content;
-	// 	if (sentence)
-	// 		F_txt_create(front, sentence);
-	// }
+}
+
+void	F_render_sentences(t_F *front)
+{
+	t_sentence	*sentence;
+
+	for (t_list *node = front->sdl.sentence_lst; node != NULL; node = node->next)
+	{
+		sentence = node->content;		
+		if (!sentence)
+			continue ;
+		SDL_RenderTexture(front->sdl.renderer, sentence->ptr, NULL, &sentence->coords);
+	}
 }
 
 //render the game grid.
@@ -40,8 +46,8 @@ void	F_render_grid(t_F *front)
 	SDL_FRect	sprite;
 	SDL_Texture	*texture;
 
-	rect.w = (float)front->sdl.win_x / front->match->map_x;
-	rect.h = (float)front->sdl.win_y / front->match->map_y;
+	rect.w = front->scaler_grid.x;
+	rect.h = front->scaler_grid.y;
 	grid_get_data(front->proc, front->map_copy, front->players_copy);
 	sprite.h = INFO_SPRITE_SIZE;
 	sprite.w = INFO_SPRITE_SIZE;
