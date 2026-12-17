@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:16:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 10:36:00 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:47:08 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@
 #define WINDOW_HEIGTH	1080
 #define FPS				(double)240
 #define FRAME_TIME		(int)((1000000.0 / FPS) + 0.5)
-#define MAX_SENTENCE	5//maximum number of text in screen
 //16 - 9 = 7(delay)
 //SECTION - data structures
 
@@ -89,7 +88,7 @@ struct s_sdl
 	t_textures		txt[TXT_NUM];
 	t_sounds		sounds[SOUND_MUSIC_NUM];
 	t_fonts			fonts[FONTS_NUM];
-	t_sentence		sentence[MAX_SENTENCE];
+	t_list			*sentence_lst;
 	SDL_Event		event;
 	SDL_Window		*window;
 	SDL_Renderer	*renderer;
@@ -116,7 +115,7 @@ struct s_frontend
 	int			anim;//counter used to update animations
 	float		scaler_x;//used to resize sprites to screen/map size
 	float		scaler_y;
-	t_info_F	info;		
+	t_info_F	info;	
 	bool		power_on;
 };
 
@@ -135,4 +134,4 @@ void	F_events_sdl(t_F *front);
 void	F_screen_resizer(t_F *front);
 void	F_render_reset(t_F *front);
 void	F_render_grid(t_F *front);
-void	F_txt_create(t_F *front, int id, const char *txt);
+void	F_txt_create(t_F *front, int id, void *data);

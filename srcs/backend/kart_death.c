@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 15:21:22 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/17 10:33:50 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:43:45 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static void	_kill_player(t_B *back, int coord)
 
 	player = &back->players[back->map[coord].id];
 	if (player->coord == -1)
-		B_error(back->proc, "Fatal: bad coord given to kill_player");
+		B_error(back, "Fatal: bad coord given to kill_player");
 	if (back->proc->id == player->client_id)
 		debug_log(back->proc, "killing myself...");
 	else

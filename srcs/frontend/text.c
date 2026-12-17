@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   text.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 19:54:05 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/19 11:59:29 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 12:46:53 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,11 @@ static void	_get_coord_by_id(t_F *front, int id, t_sentence *sentence);
  * @param id 
  * @param txt 
  */
-void	F_txt_create(t_F *front, int id, const char *txt)
+void	F_txt_create(t_F *front, int id, void *data)
 {
 	SDL_Color	color;
 	SDL_Color	color2;
 	SDL_Surface	*surface;
-	t_sentence	*sentence;
 
 	if (id < 0 || id >= MAX_SENTENCE)
 		debug_log_int(front->proc, "Bug: Received a sentence with id %d", id);

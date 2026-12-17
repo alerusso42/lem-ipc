@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   media.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 10:15:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/05 14:28:32 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 13:20:53 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ enum e_media
 	MEDIA_SOUND 	= 1 << 0,	
 	MEDIA_TEXTURE 	= 1 << 1,	
 	MEDIA_FONT	 	= 1 << 2,
+	MEDIA_GRID_SIZE	= 10,//used to place static text in the screen
 };
 
 #define EXT_ALLOWED \
@@ -125,12 +126,138 @@ enum e_fonts
 	[FONTS_NUM] = NULL \
 }
 
-#define TEXTS_MATCHMAKING \
-(char *[MAX_SENTENCE + 1])\
+//SECTION - text
+//TODO - management with json files
+
+enum e_text
+{
+	//title
+	TEXT_TITLE_NAME,
+	TEXT_TITLE_START,
+	TEXT_TITLE_SETTINGS,
+	TEXT_TITLE_MSG,
+	TEXT_TITLE_KART,
+	TEXT_TITLE_END,
+	//title settings
+	TEXT_SETT_LIST,
+	TEXT_SETT_SAVE,
+	TEXT_SETT_RESUME,
+	TEXT_SETT_END,
+	//game
+	TEXT_GAME_SETTINGS,
+	TEXT_GAME_MSG,
+	TEXT_GAME_KART,
+	TEXT_GAME_END,
+	//game pause
+	TEXT_PAUSE_EXIT,
+	TEXT_PAUSE_RESUME,
+	TEXT_PAUSE_END,
+	//global
+	TEXT_GLOBAL_FPS,
+	TEXT_END,
+	//special flags
+	TEXT_SPECIAL_KART_COL = 0,
+	TEXT_SPECIAL_KART_NUM,
+	TEXT_SPECIAL_INFO_LIST,
+	TEXT_SPECIAL_NUM,
+	TEXT_SPECIAL_MARK = -1,
+	//general flags
+	TEXT_FLAG_NONE =	0,
+	TEXT_FLAG_BOX =		1 << 0,
+	TEXT_FLAG_RED =		1 << 1,
+	TEXT_FLAG_GREEN =	1 << 2,
+	TEXT_FLAG_BLUE =	1 << 3,
+};
+
+#define TEXT_SPECIAL \
+(char *[])\
 {\
-	[0] = "lem-ipc",\
-	[1] = "To Esc: press [X], [esc], ctrl-c on terminal",\
-	[2] = "to start: press enter (game not implemented)",\
-	[3] = "placeholder",\
-	[4] = "I have to change this font"\
+	[TEXT_SPECIAL_KART_COL]		= "KART_COL",\
+	[TEXT_SPECIAL_KART_NUM]		= "KART_NUM",\
+	[TEXT_SPECIAL_INFO_LIST]	= "INFO_LIST",\
+}
+
+#define TEXT_CONTENT \
+(char *[])\
+{\
+	[TEXT_TITLE_NAME] = "lem-ipc",\
+	[TEXT_TITLE_START] = "START GAME",\
+	[TEXT_TITLE_SETTINGS] = "SETTINGS",\
+	[TEXT_TITLE_MSG] = "",\
+	[TEXT_TITLE_KART] = "{KART_COL} X {KART_NUM}",\
+	[TEXT_SETT_LIST] = "{INFO_LIST}",\
+	[TEXT_SETT_SAVE] = "SAVE",\
+	[TEXT_SETT_RESUME] = "RESUME",\
+	[TEXT_GAME_SETTINGS] = "⚙️",\
+	[TEXT_GAME_MSG] = "",\
+	[TEXT_GAME_KART] = "{KART_COL} X {KART_NUM}",\
+	[TEXT_PAUSE_RESUME] = "RESUME",\
+	[TEXT_PAUSE_EXIT] = "EXIT",\
+	[TEXT_GLOBAL_FPS] = "FPS: ",\
+	[TEXT_END] = NULL\
+}
+
+#define GRID_PERCENTAGE(p)	(int)(((100.0 / (p == 0 ? 1 : p)) * (float)MEDIA_GRID_SIZE) + 0.5)	
+
+#define TEXT_GET_POS(px, py) \
+GRID_PERCENTAGE(px) + (GRID_PERCENTAGE(py) * MEDIA_GRID_SIZE)
+
+#define TEXT_LOCATION \
+(int [])\
+{\
+	[TEXT_TITLE_NAME] = TEXT_GET_POS(50, 10),\
+	[TEXT_TITLE_START] = TEXT_GET_POS(50, 30),\
+	[TEXT_TITLE_SETTINGS] = TEXT_GET_POS(50, 50),\
+	[TEXT_TITLE_MSG] = TEXT_GET_POS(50, 70),\
+	[TEXT_TITLE_KART] = TEXT_SPECIAL_MARK,\
+	[TEXT_SETT_LIST] = TEXT_SPECIAL_MARK,\
+	[TEXT_SETT_SAVE] = TEXT_GET_POS(50, 50),\
+	[TEXT_SETT_RESUME] = TEXT_GET_POS(50, 70),\
+	[TEXT_GAME_SETTINGS] = TEXT_GET_POS(90, 5),\
+	[TEXT_GAME_MSG] = TEXT_SPECIAL_MARK,\
+	[TEXT_GAME_KART] = TEXT_SPECIAL_MARK,\
+	[TEXT_PAUSE_RESUME] = TEXT_GET_POS(50, 50),\
+	[TEXT_PAUSE_EXIT] = TEXT_GET_POS(50, 70),\
+	[TEXT_GLOBAL_FPS] = TEXT_SPECIAL_MARK,\
+	[TEXT_END] = -1\
+}
+
+#define TEXT_SIZE \
+(int [])\
+{\
+	[TEXT_TITLE_NAME] = 20,\
+	[TEXT_TITLE_START] = 20,\
+	[TEXT_TITLE_SETTINGS] = 10,\
+	[TEXT_TITLE_MSG] = 10,\
+	[TEXT_TITLE_KART] = 10,\
+	[TEXT_SETT_LIST] = TEXT_SPECIAL_MARK,\
+	[TEXT_SETT_SAVE] = 20,\
+	[TEXT_SETT_RESUME] = 20,\
+	[TEXT_GAME_SETTINGS] = 5,\
+	[TEXT_GAME_MSG] = 10,\
+	[TEXT_GAME_KART] = 10,\
+	[TEXT_PAUSE_RESUME] = 20,\
+	[TEXT_PAUSE_EXIT] = 20,\
+	[TEXT_GLOBAL_FPS] = 5,\
+	[TEXT_END] = -1\
+}
+
+#define TEXT_FLAG \
+(int [])\
+{\
+	[TEXT_TITLE_NAME] = TEXT_FLAG_BOX,\
+	[TEXT_TITLE_START] = TEXT_FLAG_BOX,\
+	[TEXT_TITLE_SETTINGS] = TEXT_FLAG_BOX,\
+	[TEXT_TITLE_MSG] = TEXT_FLAG_BOX | TEXT_FLAG_GREEN | TEXT_FLAG_RED,\
+	[TEXT_TITLE_KART] = 0,\
+	[TEXT_SETT_LIST] = 0,\
+	[TEXT_SETT_SAVE] = TEXT_FLAG_BOX,\
+	[TEXT_SETT_RESUME] = TEXT_FLAG_BOX,\
+	[TEXT_GAME_SETTINGS] = TEXT_FLAG_BOX,\
+	[TEXT_GAME_MSG] = TEXT_FLAG_BOX | TEXT_FLAG_GREEN | TEXT_FLAG_RED,\
+	[TEXT_GAME_KART] = 0,\
+	[TEXT_PAUSE_RESUME] = TEXT_FLAG_BOX,\
+	[TEXT_PAUSE_EXIT] = TEXT_FLAG_BOX,\
+	[TEXT_GLOBAL_FPS] = TEXT_FLAG_BOX,\
+	[TEXT_END] = -1\
 }

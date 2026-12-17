@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 12:13:59 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:03:14 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ static void	_event_start(t_F *front, t_msg *msg)
 	debug_log(front->proc, "start game ok");
 	debug_drawMap(front->proc);
 	debug_drawTeams(front->proc);
+	lst_clear(&front->sdl.sentence_lst, free);
 	for (int i = 0; i != MAX_SENTENCE; i++)
 		F_txt_create(front, i, "WORKING IN PROGRESS!");
 	F_screen_resizer(front);
