@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:47:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 09:15:47 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:30:25 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,9 +55,24 @@ static int	_get_distance(t_B *back, int coord, int move_mask);
 			-	direction[DIR_WEST] = coord_west->distance
 			-	set curr_coord to grid_mv_coord(curr_coord, (1 << ft_array_cmp(direction, DIRS, NULL)))
 */
+//
 
 /**
  * @brief populates the t_backend::map_bfs with the best path to reach target.
+ * 
+ * Steps:
+ * ```md
+ * 1)	data safe check, first allocation of a copy of the shared map;
+ * 2)	private map population. Squares values be:
+ * 		-	BFS_VALID:		a regular square;
+ * 		-	BFS_INVALID: 	dangerous, wall or other karts squares;
+ * 		-	BFS_TARGET:		the target to reach;
+ * 		-	BFS_START:		the start square.
+ * 2.1)	if start is not found: player is dead.
+ * 2.2)	if target is not found: target is dead, another one is choosen.
+ * 3)	the bfs algorythm is applied to find the best path to the target.
+ * 4)	the path is normalized with boolean values.
+ * ```
  * 
  * @param back t_backend::p_target must be populated
  * @return true if the pathfinding succeed, 
@@ -112,7 +127,8 @@ static void	_bfs_get_map(t_B *back, int *start, int *target)
 			back->map_bfs[i].val = BFS_INVALID;
 			back->map_bfs[i].id = BFS_INVALID;
 		}
-		else if (back->map_bfs[i].id != -1)
+		else if (back->map_bfs[i].id != -1 || \
+		grid_isDangerous(back->proc, i, back->p_self->team, back->map_bfs) != 0)
 		{
 			back->map_bfs[i].val = BFS_INVALID;
 			back->map_bfs[i].id = BFS_INVALID;
@@ -123,6 +139,7 @@ static void	_bfs_get_map(t_B *back, int *start, int *target)
 	}
 }
 
+//bfs algorythm. It ends when target is found, or all map is explored.
 static bool	_bfs_search(t_B *back, int start)
 {
 	t_list	*list_search;
@@ -146,6 +163,7 @@ static bool	_bfs_search(t_B *back, int start)
 	return (true);
 }
 
+//the coord of the next coord is added to the list.
 static void	_add_coords(t_B *back, t_list **list, int coord, int distance)
 {
 	int		*data;
@@ -173,6 +191,7 @@ static void	_add_coords(t_B *back, t_list **list, int coord, int distance)
 	}
 }
 
+//function that normalize the path.
 static bool	_bfs_normalize(t_B *back, int target)
 {
 	int	curr;
@@ -196,6 +215,7 @@ static bool	_bfs_normalize(t_B *back, int target)
 	return (true);
 }
 
+//returns the distance to the coord, given the movement.
 static int	_get_distance(t_B *back, int coord, int move_mask)
 {
 	int	upd_coord;
@@ -211,6 +231,7 @@ static int	_get_distance(t_B *back, int coord, int move_mask)
 
 //SECTION - debug
 
+//representation of the bfs algorythm result.
 void	debug_drawBfs(t_B *back)
 {
 	t_str	*str;
@@ -236,6 +257,7 @@ void	debug_drawBfs(t_B *back)
 	str_delete(str);
 }
 
+//representation of the bfs list current nodes.
 void	debug_lstPrint(t_B *back, t_list *list)
 {
 	t_str	*str;

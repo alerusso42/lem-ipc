@@ -47,6 +47,7 @@ void	F_timeHandler_test(t_F *front);
 
 //SECTION - init
 
+//initialize frontend timers, using TIMERS_HANDLER table.
 void	F_timeStart(t_F *front)
 {
 	for (int i = 0; i != TIM_NUM; i++)

@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:16:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/03 16:15:05 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:36:00 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,10 +128,8 @@ void	F_error(t_F *front, const char *err);
 void	F_stop(t_F *front);
 void	F_timeStart(t_F *front);
 void	F_modeGame(t_F *front);
-int		F_thread_mqueue(void *data);
 void	F_load_media(t_F *front, int type, int size);
 void	F_loop(t_F *front);
-void	F_loop_matchmaking(t_F *front);
 void	F_events_queue(t_F *front);
 void	F_events_sdl(t_F *front);
 void	F_screen_resizer(t_F *front);

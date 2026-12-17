@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:58:01 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/17 09:57:41 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:03:31 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ static bool	_opposite_dir_check(t_B *back, int coord)
 	return (false);
 }
 
+//stun all karts in the chain
 static void	_stun_karts(t_B *back, int coord_start, int coord_end, int chunk)
 {
 	t_ids	ids;
@@ -112,6 +113,7 @@ static void	_stun_karts(t_B *back, int coord_start, int coord_end, int chunk)
 	while (coord_end != coord_start);
 }
 
+//move all karts in the chain
 static void	_move_karts(t_B *back, int coord_start, int coord_end, int chunk)
 {
 	int			coord_next;

@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/15 12:11:44 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:39:42 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,6 +103,7 @@ void	F_stop(t_F *front)
 	exit(front->proc->info.error || front->proc->info.warning);
 }
 
+//switches the frontend state between matchmaking to game.
 void	F_modeGame(t_F *front)
 {
 	char	*heap;

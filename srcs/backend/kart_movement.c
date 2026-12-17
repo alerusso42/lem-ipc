@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   kart_movement.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:34:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/16 15:52:28 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 10:31:34 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@ static void	_handle_collision(t_B *back, int p1, int p2, int coord);
 static void	_upd_map(t_B *back, int coord);
 static void	_get_dir(t_B *back);
 
+/**
+ * @brief moves a kart, if possible, handling collisions.
+ * 
+ * @param back 
+ */
 void	B_kart_move(t_B *back)
 {
 	int	coord;

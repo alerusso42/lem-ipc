@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 16:14:36 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 10:40:47 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@ static void	_choose_texture_map(t_F *front, int coord, SDL_FRect *sprite, SDL_Te
 static bool	_choose_texture_player(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture);
 static bool	_choose_texture_explosion(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture);
 
+//reset the rendering.
 void	F_render_reset(t_F *front)
 {
 	char	*txt;
@@ -33,6 +34,7 @@ void	F_render_reset(t_F *front)
 	}
 }
 
+//render the game grid.
 void	F_render_grid(t_F *front)
 {
 	SDL_FRect	rect;

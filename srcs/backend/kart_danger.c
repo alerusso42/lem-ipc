@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 14:06:48 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 09:28:13 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:12:09 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,18 +45,8 @@ void	B_kart_danger_update(t_B *back, t_player *player, bool delete)
 			continue ;
 		inc = delete ? -1 : +1;
 		back->map[corners[i]].kart_near[player->team] += inc;
-		if (back->map[corners[i]].kart_near[player->team] < 0)
-		{
-			debug_log_char_int(back->proc, "info from %s::%d", EMOJI_MAP[back->p_self->team], back->id_player);
-			debug_log_char_int(back->proc, "to %s::%d", EMOJI_MAP[player->team], player->id);
-			debug_log_int_int(back->proc, "coord %d, corner %d: $Mkart near fatal corruption$Z", player->coord, corners[i]);
-			ft_printf("corners: ");
-			for (int j = 0; j != 8; j++)
-				ft_printf("%d|", corners[j]);
-			ft_printf("\n");
-			TEST(back, player->team);
-			B_warning(back, "kart near fatal corruption");
-		}
+		if (back->map[corners[i]].kart_near[player->team] == UINT8_MAX)
+			B_error(back, "fatal corruption: kart metadata in map");
 	}
 	for (int i = 0; i != 8; i++)
 	{

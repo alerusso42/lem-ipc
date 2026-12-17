@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   setup_backend.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:33:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/16 14:03:50 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 10:14:37 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,11 @@
 
 static void	_clean(t_B *back);
 
+/**
+ * @brief free private and shared data. Ends the process.
+ * 
+ * @param back 
+ */
 void	B_stop(t_B *back)
 {
 	_clean(back);
@@ -26,6 +31,12 @@ void	B_stop(t_B *back)
 	exit(back->proc->info.error || back->proc->info.warning);
 }
 
+/**
+ * @brief used for fatal error/bugs. Quits ALL lem-ipc processes.
+ * 
+ * @param back 
+ * @param err {const char*} the error to display
+ */
 void	B_error(t_B *back, const char *err)
 {
 	back->proc->info.error = true;
@@ -34,6 +45,18 @@ void	B_error(t_B *back, const char *err)
 	error(back->proc, NULL);
 }
 
+/**
+ * @brief used for fatal events. Quit THIS lem-ipc process.
+ * Used when:
+ * 
+ * ```md
+ * - The client does not receive its ID from the master in time;
+ * - The matchmaking timer ends.
+ * ```
+ * 
+ * @param back 
+ * @param err {const char*} the error to display
+ */
 void	B_warning(t_B *back, const char *err)
 {
 	back->proc->info.warning = true;
@@ -48,6 +71,7 @@ void	B_sigint(int sig)
 	global_sigint = true;	
 }
 
+//segfault, for some reason, isn't always notified. So I notify it manually.
 void	B_sigsegv(int sig)
 {
 	(void)sig;
