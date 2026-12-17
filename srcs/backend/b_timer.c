@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   b_timer.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 20:03:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 17:04:39 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 09:36:00 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,11 @@ static void	B_timeHandler_test(t_B *back);
 
 //SECTION - init
 
+/**
+ * @brief initialize backend timers, using TIMERS_B_HANDLER table in b_timer.c
+ * 
+ * @param back 
+ */
 void	B_timer_start(t_B *back)
 {
 	for (int i = 0; i != TIMB_NUM; i++)
@@ -81,20 +86,6 @@ static void	B_timeHandler_bfs(t_B *back)
 {
 	(void)back;
 	return ;
-	if (!back->p_target)
-	{
-		if (B_ai_target(back) == false)
-			B_stop(back);
-		else
-			return ;
-	}
-	//debug_log(back->proc, "bfs update");
-	if (B_pathfinding(back) == true)
-	{
-		cs_lock(back->proc, S_LOCK_PLAYER);
-		back->p_self->is_stop = false;
-		cs_unlock(back->proc, S_LOCK_PLAYER);
-	}
 }
 
 static void	B_timeHandler_move(t_B *back)
@@ -104,7 +95,6 @@ static void	B_timeHandler_move(t_B *back)
 
 static void	B_timeHandler_move_stun(t_B *back)
 {
-	//back->timers[TIMB_MOVE_STUN].freeze = true;
 	cs_lock(back->proc, S_LOCK_PLAYER);
 	back->p_self->is_stun = false;
 	back->p_self->is_stop = false;

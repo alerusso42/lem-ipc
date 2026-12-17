@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   grid.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 10:52:17 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/16 16:28:20 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 09:31:30 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,7 +122,26 @@ void	grid_get_corners(t_proc *proc, int corners[], int coord)
 	}
 }
 
-// int	grid_isDangerous(t_proc *proc, int team_mask)
-// {
+/**
+ * @brief checks if a coord is in danger. Filters by team.
+ * 
+ * @param proc 
+ * @param coord {int} the coord to check
+ * @param team {int} the index of the team
+ * @param grid {t_grid* | NULL} map copy to use. If NULL, the shared one is used
+ * @return int 0 if danger is not detected, else a non-zero mask with the danger
+ */
+int	grid_isDangerous(t_proc *proc, int coord, int team, t_grid *grid)
+{
+	int	lock_mask;
+	int	danger_mask;
 
-// }
+	team = 1 << team;
+	if (grid != NULL)
+		return (grid[coord].danger & ~(team));
+	lock_mask = proc->sem_state;
+	cs_lock(proc, S_LOCK_MAP);
+	danger_mask = proc->map[coord].danger & ~(team);
+	cs_unlock(proc, ~(lock_mask) & (S_LOCK_MAP));
+	return (danger_mask);
+}

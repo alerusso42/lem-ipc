@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   kart_push.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:58:01 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/16 11:34:47 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 09:57:41 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,28 @@ static bool	_opposite_dir_check(t_B *back, int coord);
 static void	_stun_karts(t_B *back, int coord_start, int coord_end, int chunk);
 static void	_move_karts(t_B *back, int coord_start, int coord_end, int chunk);
 
+/**
+ * @brief manages the push chain.
+ * 			->[R][R][G][B][][]...	=	[][R][R][G][B][]...
+ *	
+ * When a kart push another, all kart on the same line are pushed istantly.
+ * What happens when a kart push another depends on what the last kart hits.
+ * Here's all possible scenarios:
+ * ```md
+ * | Last kart hits..  | Representation           | Effect                     |
+ * | ----------------- | ------------------------ | -------------------------- |
+ * | FREE SQUARE       | ->[R][G][ ]  =[ ][R][G]  | karts moves 1 unit forward |
+ * | A TRAP //TODO     | ->[R][G][X]  =[ ][R][X]  | Same, but last kart dies   |
+ * | A WALL            | ->[R][G][W]  ={R}{G}{W}  | Karts became stunned       |
+ * |*OPPOSITE DIR KART | ->[R][G][B]<-={R}{G}{B}  | Same                       |
+ * ```
+ * *: a kart going to the opposite direction STOPS the push chain.
+ * Every kart in the chain which team is different than the first one, 
+ * skip the turn //TODO
+ * 
+ * @param back 
+ * @param curr_coord the coord where the push chain starts.
+ */
 void	B_kart_push(t_B *back, int curr_coord)
 {
 	int		last_coord;
