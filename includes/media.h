@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 10:15:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 13:20:53 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:38:38 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,11 +156,7 @@ enum e_text
 	TEXT_GLOBAL_FPS,
 	TEXT_END,
 	//special flags
-	TEXT_SPECIAL_KART_COL = 0,
-	TEXT_SPECIAL_KART_NUM,
-	TEXT_SPECIAL_INFO_LIST,
-	TEXT_SPECIAL_NUM,
-	TEXT_SPECIAL_MARK = -1,
+	TEXT_SPECIAL_CASE = -1,
 	//general flags
 	TEXT_FLAG_NONE =	0,
 	TEXT_FLAG_BOX =		1 << 0,
@@ -169,14 +165,6 @@ enum e_text
 	TEXT_FLAG_BLUE =	1 << 3,
 };
 
-#define TEXT_SPECIAL \
-(char *[])\
-{\
-	[TEXT_SPECIAL_KART_COL]		= "KART_COL",\
-	[TEXT_SPECIAL_KART_NUM]		= "KART_NUM",\
-	[TEXT_SPECIAL_INFO_LIST]	= "INFO_LIST",\
-}
-
 #define TEXT_CONTENT \
 (char *[])\
 {\
@@ -184,13 +172,13 @@ enum e_text
 	[TEXT_TITLE_START] = "START GAME",\
 	[TEXT_TITLE_SETTINGS] = "SETTINGS",\
 	[TEXT_TITLE_MSG] = "",\
-	[TEXT_TITLE_KART] = "{KART_COL} X {KART_NUM}",\
-	[TEXT_SETT_LIST] = "{INFO_LIST}",\
+	[TEXT_TITLE_KART] = NULL,\
+	[TEXT_SETT_LIST] = NULL,\
 	[TEXT_SETT_SAVE] = "SAVE",\
 	[TEXT_SETT_RESUME] = "RESUME",\
 	[TEXT_GAME_SETTINGS] = "⚙️",\
 	[TEXT_GAME_MSG] = "",\
-	[TEXT_GAME_KART] = "{KART_COL} X {KART_NUM}",\
+	[TEXT_GAME_KART] = NULL,\
 	[TEXT_PAUSE_RESUME] = "RESUME",\
 	[TEXT_PAUSE_EXIT] = "EXIT",\
 	[TEXT_GLOBAL_FPS] = "FPS: ",\
@@ -209,16 +197,16 @@ GRID_PERCENTAGE(px) + (GRID_PERCENTAGE(py) * MEDIA_GRID_SIZE)
 	[TEXT_TITLE_START] = TEXT_GET_POS(50, 30),\
 	[TEXT_TITLE_SETTINGS] = TEXT_GET_POS(50, 50),\
 	[TEXT_TITLE_MSG] = TEXT_GET_POS(50, 70),\
-	[TEXT_TITLE_KART] = TEXT_SPECIAL_MARK,\
-	[TEXT_SETT_LIST] = TEXT_SPECIAL_MARK,\
+	[TEXT_TITLE_KART] = TEXT_SPECIAL_CASE,\
+	[TEXT_SETT_LIST] = TEXT_SPECIAL_CASE,\
 	[TEXT_SETT_SAVE] = TEXT_GET_POS(50, 50),\
 	[TEXT_SETT_RESUME] = TEXT_GET_POS(50, 70),\
 	[TEXT_GAME_SETTINGS] = TEXT_GET_POS(90, 5),\
-	[TEXT_GAME_MSG] = TEXT_SPECIAL_MARK,\
-	[TEXT_GAME_KART] = TEXT_SPECIAL_MARK,\
+	[TEXT_GAME_MSG] = TEXT_GET_POS(90, 90),\
+	[TEXT_GAME_KART] = TEXT_SPECIAL_CASE,\
 	[TEXT_PAUSE_RESUME] = TEXT_GET_POS(50, 50),\
 	[TEXT_PAUSE_EXIT] = TEXT_GET_POS(50, 70),\
-	[TEXT_GLOBAL_FPS] = TEXT_SPECIAL_MARK,\
+	[TEXT_GLOBAL_FPS] = TEXT_SPECIAL_CASE,\
 	[TEXT_END] = -1\
 }
 
@@ -230,7 +218,7 @@ GRID_PERCENTAGE(px) + (GRID_PERCENTAGE(py) * MEDIA_GRID_SIZE)
 	[TEXT_TITLE_SETTINGS] = 10,\
 	[TEXT_TITLE_MSG] = 10,\
 	[TEXT_TITLE_KART] = 10,\
-	[TEXT_SETT_LIST] = TEXT_SPECIAL_MARK,\
+	[TEXT_SETT_LIST] = TEXT_SPECIAL_CASE,\
 	[TEXT_SETT_SAVE] = 20,\
 	[TEXT_SETT_RESUME] = 20,\
 	[TEXT_GAME_SETTINGS] = 5,\

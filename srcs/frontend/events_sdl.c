@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:34:57 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 15:16:37 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:11:57 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,8 +92,10 @@ void	F_screen_resizer(t_F *front)
 	SDL_GetWindowSize(front->sdl.window, &front->sdl.win_x, &front->sdl.win_y);
 	if (front->info.is_playing && front->match)
 	{
-		front->scaler_x = (float)front->sdl.win_x / (float)front->match->map_x;
-		front->scaler_y = (float)front->sdl.win_y / (float)front->match->map_y;
+		front->scaler_grid.x = (float)front->sdl.win_x / (float)front->match->map_x;
+		front->scaler_grid.y = (float)front->sdl.win_y / (float)front->match->map_y;
+		front->scaler_screen.x = (float)front->sdl.win_x / 100.0;
+		front->scaler_screen.y = (float)front->sdl.win_y / 100.0;
 	}
 	debug_log(front->proc, "Resizing screen...");
 	F_render_reset(front);

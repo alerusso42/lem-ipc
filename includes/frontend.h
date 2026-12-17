@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:16:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 12:47:08 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:20:41 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,10 +60,19 @@ struct s_fonts
 
 struct s_sentence
 {
-	SDL_Texture	*ptr;
-	char		*text;
 	SDL_FRect	coords;
-	int			timeout;
+	SDL_Texture	*ptr;
+	t_str		*str;
+	t_timer		*timer;
+	SDL_Color	color;
+	SDL_Color	box_color;
+	int			id;
+	union		t_sentence_data
+	{
+		int	team;
+		int	sett_size;
+	}			data;
+	bool		box_enable;
 };
 
 typedef struct s_info_F
@@ -113,8 +122,8 @@ struct s_frontend
 	int			fps;
 	int			fps_count;//counter used to count frames; reset by TIM_SECOND
 	int			anim;//counter used to update animations
-	float		scaler_x;//used to resize sprites to screen/map size
-	float		scaler_y;
+	t_fcoord	scaler_screen;//used to resize sprites to screen size
+	t_fcoord	scaler_grid;//used to resize sprites to grid size
 	t_info_F	info;	
 	bool		power_on;
 };
@@ -134,4 +143,5 @@ void	F_events_sdl(t_F *front);
 void	F_screen_resizer(t_F *front);
 void	F_render_reset(t_F *front);
 void	F_render_grid(t_F *front);
-void	F_txt_create(t_F *front, int id, void *data);
+void	F_sentenceCreate(t_F *front, int id, void *data);
+void	F_sentenceDestroy(void *ptr);

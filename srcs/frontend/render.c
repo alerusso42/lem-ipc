@@ -6,7 +6,7 @@
 /*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/17 11:05:31 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:05:09 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,8 +74,8 @@ static void	_choose_coords(t_F *front, SDL_FRect *rect, int coord)
 
 	x = coord % front->match->map_x;
 	y = coord / front->match->map_x;
-	rect->x = x * front->scaler_x;
-	rect->y = y * front->scaler_y;
+	rect->x = x * front->scaler_grid.x;
+	rect->y = y * front->scaler_grid.y;
 }
 
 static void	_choose_texture_map(t_F *front, int coord, SDL_FRect *sprite, SDL_Texture **texture)

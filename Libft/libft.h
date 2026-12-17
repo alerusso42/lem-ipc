@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 15:30:58 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/05 16:51:43 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/17 14:39:34 by alerusso         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,7 @@ int			ft_memcmp(const void *s1, const void *s2, size_t n);
 void		*ft_memcpy(void *dest, const void *src, size_t n);
 void		*ft_memmove(void *dest, const void *src, size_t n);
 void		*ft_memset(void *s, int c, size_t n);
+void		*ft_deep_copy(void *src, int nmemb, int size);
 char		**ft_split(char const *s, char c);
 char		*ft_strchr(const char *s, int c);
 char		*ft_strrchr(const char *s, int c);
@@ -107,6 +108,7 @@ t_list		*lst_new(void *content);
 void		lst_front(t_list **lst, t_list *new);
 int			lst_size(t_list *lst);
 t_list		*lst_last(t_list *lst);
+t_list		*lst_push(t_list **lst, void *content);
 void		lst_back(t_list **lst, t_list *new);
 void		lst_delone(t_list **lst, void (*del)(void *));
 void		lst_clear(t_list **lst, void (*del)(void *));
@@ -117,6 +119,7 @@ void		lst2_front(t_list2 **lst, t_list2 *new);
 int			lst2_size(t_list2 *lst);
 t_list2		*lst2_last(t_list2 *lst);
 void		lst2_back(t_list2 **lst, t_list2 *new);
+t_list		*lst2_push(t_list **lst, void *content);
 void		lst2_delone(t_list2 *lst, void (*del)(void *));
 void		lst2_clear(t_list2 **lst, void (*del)(void *));
 void		lst2_iter(t_list2 *lst, void (*f)(void *));
