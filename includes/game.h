@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/18 20:15:11 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 21:04:47 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,7 @@ typedef struct s_player
 	int			anim_boom;//[⚠️FRONTEND ONLY] - used for explosion animation
 	uint8_t		move_dir:5;//⚠️NEEDS s_player sem. see MOVE_* in enum e_game
 	uint8_t		team:2;
+	uint8_t		is_deleted:1;//[FRONTEND ONLY] - used to update team num once
 	uint8_t		is_team_lock:1;
 	uint8_t		is_stun:1;//⚠️NEEDS s_player sem. true if player is stunned
 	uint8_t		is_dead:1;//⚠️NEEDS s_player sem. true if player is dead

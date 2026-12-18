@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/18 20:55:16 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 21:05:10 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,8 +128,12 @@ static void	_event_kart_dead(t_F *front, t_msg *msg)
 	debug_log_int(front->proc, "I am really sorry, client %d. Your race ends HERE", cli_id);
 	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_DEATH].ptr);
 	front->players[id].anim_boom = front->anim;
-	front->team_size[team] -= 1;
-	F_sentenceUpdate(front, TEXT_GAME_KART, NULL);
+	if (front->players[id].is_deleted == false)
+	{
+		front->team_size[team] -= 1;
+		F_sentenceUpdate(front, TEXT_GAME_KART, NULL);
+		front->players[id].is_deleted = true;
+	}
 }
 
 static void	_event_kart_crash(t_F *front, t_msg *msg)
