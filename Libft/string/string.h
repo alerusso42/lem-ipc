@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:24:29 by alerusso          #+#    #+#             */
-/*   Updated: 2026/10/01 17:30:01 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 13:46:37 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,7 @@ t_str	_str_constructor(t_str *str, const char *init);
 
 bool			str_new(t_str **str, const char *buff);
 t_str			*str_delete(t_str *this);
+void			str_clear(t_str *this);
 void			str_terminate(void);
 t_str			*str_print(t_str *this);
 t_str_iterator	str_get_iterator(t_str *this);

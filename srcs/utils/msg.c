@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   msg.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:27:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 15:12:05 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:58:59 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,6 @@ void	msg_sendAll(t_proc *proc, int msg_type, void *data)
 	cs_lock(proc, S_LOCK_GEN);
 	high_id = proc->shared->id_highest;
 	cs_unlock(proc, S_LOCK_GEN);
-	debug_log_int(proc, "high id: %d", high_id);
 	for (int i = 1; i != high_id + 1; i++)
 		msg_sendId(proc, i, msg_type, data);
 }

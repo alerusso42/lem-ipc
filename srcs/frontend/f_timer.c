@@ -20,7 +20,7 @@
 	[TIM_FPS] = FRAME_TIME, \
 	[TIM_SECOND] = 1e6, \
 	[TIM_END] = 2e6, \
-	[TIM_RENDER] = 100e3, \
+	[TIM_RENDER] = 1e1, \
 	[TIM_ANIMATION] = GAME_SPEED,\
 	[TIM_TEST] = 5000e3, \
 	[TIM_NUM] = 0 \
@@ -74,7 +74,7 @@ void	F_timeHandler_second(t_F *front)
 {
 	front->fps = front->fps_count;
 	front->fps_count = 0;
-	// debug_log_int(front->proc, "$YFPS$Z: %d", front->fps);
+	F_sentenceUpdate(front, TEXT_GLOBAL_FPS, NULL);
 }
 
 void	F_timeHandler_endCheck(t_F *front)
@@ -91,8 +91,10 @@ void	F_timeHandler_endCheck(t_F *front)
 //one time handler to delay rendering
 void	F_timeHandler_firstRender(t_F *front)
 {
-	F_render_reset(front);
-	front->timers[TIM_RENDER].handler = NULL;
+	F_screen_resizer(front);
+	SDL_RenderClear(front->sdl.renderer);
+	F_render_all(front);
+	front->timers[TIM_RENDER].freeze = true;
 }
 
 //update animations

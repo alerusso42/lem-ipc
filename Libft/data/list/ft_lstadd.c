@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 14:21:17 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 21:25:13 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 12:18:26 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,18 +25,19 @@ t_list	*lst_push(t_list **lst, void *content)
 	t_list	*node;
 
 	if (!lst)
-		return (free(content), NULL);
+		return (NULL);
 	if (!*lst)
 	{
-		lst = ft_calloc(sizeof(t_list), 1);
+		*lst = ft_calloc(sizeof(t_list), 1);
 		if (!*lst)
-			return (free(content), NULL);
+			return (NULL);
 		(*lst)->content = content;
 		return (*lst);
 	}
 	node = ft_calloc(sizeof(t_list), 1);
 	if (!node)
-		return (free(content), NULL);
+		return (NULL);
+	node->content = content;
 	lst_back(lst, node);
 	return (node);
 }
@@ -55,19 +56,21 @@ t_list2	*lst2_push(t_list2 **lst, void *content1, void *content2)
 	t_list2	*node;
 
 	if (!lst)
-		return (free(content1), free(content2), NULL);
+		return (NULL);
 	if (!*lst)
 	{
-		lst = ft_calloc(sizeof(t_list), 1);
+		*lst = ft_calloc(sizeof(t_list), 1);
 		if (!*lst)
-			return (free(content1), free(content2), NULL);
+			return (NULL);
 		(*lst)->content1 = content1;
 		(*lst)->content2 = content2;
 		return (*lst);
 	}
 	node = ft_calloc(sizeof(t_list), 1);
 	if (!node)
-		return (free(content1), free(content2), NULL);
+		return (NULL);
+	node->content1 = content1;
+	node->content2 = content2;
 	lst2_back(lst, node);
 	return (node);
 }

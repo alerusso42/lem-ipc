@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:16:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 22:16:55 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 17:12:18 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 //SECTION - defines
 #define WINDOW_WIDTH	1920
 #define WINDOW_HEIGTH	1080
-#define FPS				(double)240
+#define FPS				(double)180
 #define FRAME_TIME		(int)((1000000.0 / FPS) + 0.5)
 //16 - 9 = 7(delay)
 //SECTION - data structures
@@ -61,17 +61,14 @@ struct s_fonts
 struct s_sentence
 {
 	SDL_FRect	coords;
+	SDL_FRect	coords_offset;
 	SDL_Texture	*ptr;
+	t_list		*node;
 	t_str		*str;
-	t_timer		*timer;
+	void		(*event)(t_F*, t_sentence *);
+	int			id;
 	SDL_Color	color;
 	SDL_Color	box_color;
-	int			id;
-	union		t_sentence_data
-	{
-		int	team;
-		int	sett_size;
-	}			data;
 	bool		box_enable;
 };
 
@@ -128,6 +125,15 @@ struct s_frontend
 	bool		power_on;
 };
 
+#define TEAMS_STR_RENDER \
+(const char *[])\
+{\
+	[INFO_TEAM_RED] 	= "Red   ",\
+	[INFO_TEAM_YELLOW]	= "Yellow",\
+	[INFO_TEAM_GREEN]	= "Green ",\
+	[INFO_TEAM_BLUE]	= "Blue  ",\
+}
+
 //SECTION - functions
 
 void	F_create(t_proc *data);
@@ -141,8 +147,11 @@ void	F_loop(t_F *front);
 void	F_events_queue(t_F *front);
 void	F_events_sdl(t_F *front);
 void	F_screen_resizer(t_F *front);
-void	F_render_reset(t_F *front);
+void	F_render_all(t_F *front);
 void	F_render_sentences(t_F *front);
 void	F_render_grid(t_F *front);
-void	F_sentenceCreate(t_F *front, int id, void *data);
+void	F_sentenceCreate(t_F *front, int id);
+void	F_sentenceSetEvent(t_sentence *sentence);
+void	F_sentenceUpdate(t_F *front, int id, const char *s);
+void	F_sentenceResizeAll(t_F *front);
 void	F_sentenceDestroy(void *ptr);

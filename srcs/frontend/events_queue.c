@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   events_queue.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/17 11:03:14 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:19:33 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,9 +89,9 @@ static void	_event_start(t_F *front, t_msg *msg)
 	debug_log(front->proc, "start game ok");
 	debug_drawMap(front->proc);
 	debug_drawTeams(front->proc);
-	lst_clear(&front->sdl.sentence_lst, free);
-	for (int i = 0; i != MAX_SENTENCE; i++)
-		F_txt_create(front, i, "WORKING IN PROGRESS!");
+	lst_clear(&front->sdl.sentence_lst, F_sentenceDestroy);
+	for (int i = TEXT_SETT_END + 1; i != TEXT_GAME_END; i++)
+		F_sentenceCreate(front, i);
 	F_screen_resizer(front);
 }
 
@@ -99,7 +99,7 @@ static void	_event_error(t_F *front, t_msg *msg)
 {
 	(void)front;
 	debug_log_int_char(front->proc, "error from %d: \"%s\"", _get_id(msg), msg->buff + 1 + sizeof(int));
-	F_txt_create(front, 4, msg->buff + 1 + sizeof(int));
+	F_sentenceUpdate(front, TEXT_TITLE_MSG, msg->buff + 1 + sizeof(int));
 }
 
 static void	_event_kart_dead(t_F *front, t_msg *msg)

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/17 22:16:08 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 14:56:26 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,12 @@ static void	_choose_texture_map(t_F *front, int coord, SDL_FRect *sprite, SDL_Te
 static bool	_choose_texture_player(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture);
 static bool	_choose_texture_explosion(t_F *front, int id, SDL_FRect *sprite, SDL_Texture **texture);
 
-//reset the rendering.
-void	F_render_reset(t_F *front)
+void	F_render_all(t_F *front)
 {
-	SDL_RenderClear(front->sdl.renderer);
 	F_render_sentences(front);
 	if (front->info.is_playing == true)
-		return (F_render_grid(front));
+		F_render_grid(front);
+	SDL_RenderPresent(front->sdl.renderer);
 }
 
 void	F_render_sentences(t_F *front)
@@ -32,10 +31,11 @@ void	F_render_sentences(t_F *front)
 
 	for (t_list *node = front->sdl.sentence_lst; node != NULL; node = node->next)
 	{
-		sentence = node->content;		
-		if (!sentence)
+		sentence = node->content;
+		if (!sentence || !sentence->ptr)
 			continue ;
-		SDL_RenderTexture(front->sdl.renderer, sentence->ptr, NULL, &sentence->coords);
+		if (SDL_RenderTexture(front->sdl.renderer, sentence->ptr, NULL, &sentence->coords) == false)
+			F_error(front, "render error");
 	}
 }
 

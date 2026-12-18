@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   timer.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:10:52 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/11/26 13:21:51 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:55:07 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,7 +134,7 @@ int	timer_check(t_timer *timer)
 		return (0);
 	}
 	timer->_curr = (timer->start + timer->_curr);
-	if (timer->_curr < 0)
+	if (timer->_curr < 0 && timer->start != 0)
 		timer->_curr = (timer->_curr % timer->start) * -1;
 	if (timer->reverse_activation == false && timer->handler)
 		timer->handler(timer->data);

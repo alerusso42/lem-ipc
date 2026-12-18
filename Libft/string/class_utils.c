@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 09:46:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/18 11:40:04 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 13:49:35 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,11 +46,21 @@ t_str	*_str_reset(t_str *this, int i)
 	return (this);
 }
 
-
 void	_str_set(t_str *this)
 {
 	this->err = 0;
 	this->i = 0;
+}
+
+void	str_clear(t_str *this)
+{
+	if (!this)
+		return ;
+	if (this->len > 0)
+		this->buff[0] = '\0';
+	this->len = 0;
+	this->i = 0;
+	this->err = 0;
 }
 
 t_str_iterator	str_get_iterator(t_str *this)

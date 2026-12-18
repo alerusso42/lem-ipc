@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 22:17:58 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 17:03:53 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 
 static void	_clean(void **ptr, void(*f)(void *));
 static void	_clean_arr(void **arr, void(*f)(void *), int size);
-static void	_free_sentence(t_sentence *sentence);
 
 //create the frontend process using fork. Manages its cleanup
 void	F_create(t_proc *data)
@@ -56,8 +55,7 @@ void	F_start(t_F *front, t_proc *data)
 	if (!SDL_CreateWindowAndRenderer("test", WINDOW_WIDTH, WINDOW_HEIGTH, \
 	SDL_WINDOW_RESIZABLE | SDL_WINDOW_MAXIMIZED, &front->sdl.window, &front->sdl.renderer)) 
 		F_error(front, "window or renderer failed");
-	if (!SDL_GetWindowSize(front->sdl.window, &front->sdl.win_x, &front->sdl.win_y))
-		F_error(front, "cannot get window size");
+	F_screen_resizer(front);
 	front->sdl.mixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, NULL);
 	if (!front->sdl.mixer)
 		F_error(front, "mixer creation failed");
@@ -68,6 +66,9 @@ void	F_start(t_F *front, t_proc *data)
 	F_load_media(front, MEDIA_SOUND, SOUND_MUSIC_NUM);
 	F_load_media(front, MEDIA_FONT, FONTS_NUM);
 	front->sdl.text_font = front->sdl.fonts[0].ptr;
+	for (int i = 0; i != TEXT_TITLE_END; i++)
+		F_sentenceCreate(front, i);
+	F_sentenceCreate(front, TEXT_GLOBAL_FPS);
 	F_timeStart(front);
 }
 

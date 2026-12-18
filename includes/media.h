@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 10:15:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/17 22:00:26 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 17:05:47 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -160,89 +160,86 @@ enum e_text
 	//general flags
 	TEXT_FLAG_NONE =	0,
 	TEXT_FLAG_BOX =		1 << 0,
-	TEXT_FLAG_RED =		1 << 1,
-	TEXT_FLAG_GREEN =	1 << 2,
-	TEXT_FLAG_BLUE =	1 << 3,
+	TEXT_FLAG_RED =		1 << 1,//erase red
+	TEXT_FLAG_GREEN =	1 << 2,//erase green
+	TEXT_FLAG_BLUE =	1 << 3,//erase blue
+	//other
+	TEXT_N_SETTINGS = 3
 };
 
 #define TEXT_CONTENT \
 (char *[])\
 {\
 	[TEXT_TITLE_NAME] = "lem-ipc",\
-	[TEXT_TITLE_START] = "START GAME",\
-	[TEXT_TITLE_SETTINGS] = "SETTINGS",\
+	[TEXT_TITLE_START] = "Start game",\
+	[TEXT_TITLE_SETTINGS] = "Settings",\
 	[TEXT_TITLE_MSG] = "",\
 	[TEXT_TITLE_KART] = NULL,\
 	[TEXT_SETT_LIST] = NULL,\
-	[TEXT_SETT_SAVE] = "SAVE",\
-	[TEXT_SETT_RESUME] = "RESUME",\
+	[TEXT_SETT_SAVE] = "Save",\
+	[TEXT_SETT_RESUME] = "Resume",\
 	[TEXT_GAME_SETTINGS] = "⚙️",\
 	[TEXT_GAME_MSG] = "",\
 	[TEXT_GAME_KART] = NULL,\
-	[TEXT_PAUSE_RESUME] = "RESUME",\
-	[TEXT_PAUSE_EXIT] = "EXIT",\
-	[TEXT_GLOBAL_FPS] = "FPS: ",\
+	[TEXT_PAUSE_RESUME] = "Resume",\
+	[TEXT_PAUSE_EXIT] = "Exit",\
+	[TEXT_GLOBAL_FPS] = NULL,\
 	[TEXT_END] = NULL\
 }
 
-#define GRID_PERCENTAGE(p)	(int)(((100.0 / (p == 0 ? 1 : p)) * (float)MEDIA_GRID_SIZE) + 0.5)	
-
-#define TEXT_GET_POS(px, py) \
-GRID_PERCENTAGE(px) + (GRID_PERCENTAGE(py) * MEDIA_GRID_SIZE)
-
 #define TEXT_LOCATION \
-(int [])\
+(t_fcoord [])\
 {\
-	[TEXT_TITLE_NAME] = TEXT_GET_POS(50, 10),\
-	[TEXT_TITLE_START] = TEXT_GET_POS(50, 30),\
-	[TEXT_TITLE_SETTINGS] = TEXT_GET_POS(50, 50),\
-	[TEXT_TITLE_MSG] = TEXT_GET_POS(50, 70),\
-	[TEXT_TITLE_KART] = TEXT_SPECIAL_CASE,\
-	[TEXT_SETT_LIST] = TEXT_GET_POS(30, 20),\
-	[TEXT_SETT_SAVE] = TEXT_GET_POS(50, 50),\
-	[TEXT_SETT_RESUME] = TEXT_GET_POS(50, 70),\
-	[TEXT_GAME_SETTINGS] = TEXT_GET_POS(90, 5),\
-	[TEXT_GAME_MSG] = TEXT_GET_POS(90, 90),\
-	[TEXT_GAME_KART] = TEXT_SPECIAL_CASE,\
-	[TEXT_PAUSE_RESUME] = TEXT_GET_POS(50, 50),\
-	[TEXT_PAUSE_EXIT] = TEXT_GET_POS(50, 70),\
-	[TEXT_GLOBAL_FPS] = 0,\
-	[TEXT_END] = -1\
+	[TEXT_TITLE_NAME] = {50, 10},\
+	[TEXT_TITLE_START] = {50, 30},\
+	[TEXT_TITLE_SETTINGS] = {50, 50},\
+	[TEXT_TITLE_MSG] = {50, 70},\
+	[TEXT_TITLE_KART] = {10, 10},\
+	[TEXT_SETT_LIST] = {30, 20},\
+	[TEXT_SETT_SAVE] = {50, 50},\
+	[TEXT_SETT_RESUME] = {50, 70},\
+	[TEXT_GAME_SETTINGS] = {90, 5},\
+	[TEXT_GAME_MSG] = {90, 90},\
+	[TEXT_GAME_KART] = {90, 10},\
+	[TEXT_PAUSE_RESUME] = {50, 50},\
+	[TEXT_PAUSE_EXIT] = {50, 70},\
+	[TEXT_GLOBAL_FPS] = {0, 0},\
+	[TEXT_END] = {-1, -1}\
 }
 
 #define TEXT_SIZE \
-(int [])\
+(t_fcoord [])\
 {\
-	[TEXT_TITLE_NAME] = 20,\
-	[TEXT_TITLE_START] = 20,\
-	[TEXT_TITLE_SETTINGS] = 10,\
-	[TEXT_TITLE_MSG] = 10,\
-	[TEXT_TITLE_KART] = 10,\
-	[TEXT_SETT_LIST] = TEXT_SPECIAL_CASE,\
-	[TEXT_SETT_SAVE] = 20,\
-	[TEXT_SETT_RESUME] = 20,\
-	[TEXT_GAME_SETTINGS] = 5,\
-	[TEXT_GAME_MSG] = 10,\
-	[TEXT_GAME_KART] = 10,\
-	[TEXT_PAUSE_RESUME] = 20,\
-	[TEXT_PAUSE_EXIT] = 20,\
-	[TEXT_GLOBAL_FPS] = 5,\
-	[TEXT_END] = -1\
+	[TEXT_TITLE_NAME] = {20, 5},\
+	[TEXT_TITLE_START] = {20, 5},\
+	[TEXT_TITLE_SETTINGS] = {10, 3},\
+	[TEXT_TITLE_MSG] = {10, 3},\
+	[TEXT_TITLE_KART] = {10, 30},\
+	[TEXT_SETT_LIST] = {30, 30.0 / TEXT_N_SETTINGS},\
+	[TEXT_SETT_SAVE] = {20, 5},\
+	[TEXT_SETT_RESUME] = {20, 5},\
+	[TEXT_GAME_SETTINGS] = {5, 5},\
+	[TEXT_GAME_MSG] = {10, 3},\
+	[TEXT_GAME_KART] = {10, 30},\
+	[TEXT_PAUSE_RESUME] = {20, 5},\
+	[TEXT_PAUSE_EXIT] = {20, 5},\
+	[TEXT_GLOBAL_FPS] = {5, 5},\
+	[TEXT_END] = {-1, -1}\
 }
 
 #define TEXT_FLAG \
 (int [])\
 {\
-	[TEXT_TITLE_NAME] = TEXT_FLAG_BOX,\
+	[TEXT_TITLE_NAME] = TEXT_FLAG_BOX | TEXT_FLAG_BLUE,\
 	[TEXT_TITLE_START] = TEXT_FLAG_BOX,\
 	[TEXT_TITLE_SETTINGS] = TEXT_FLAG_BOX,\
-	[TEXT_TITLE_MSG] = TEXT_FLAG_BOX | TEXT_FLAG_GREEN | TEXT_FLAG_RED,\
+	[TEXT_TITLE_MSG] = TEXT_FLAG_BOX | TEXT_FLAG_BLUE,\
 	[TEXT_TITLE_KART] = 0,\
 	[TEXT_SETT_LIST] = 0,\
 	[TEXT_SETT_SAVE] = TEXT_FLAG_BOX,\
 	[TEXT_SETT_RESUME] = TEXT_FLAG_BOX,\
 	[TEXT_GAME_SETTINGS] = TEXT_FLAG_BOX,\
-	[TEXT_GAME_MSG] = TEXT_FLAG_BOX | TEXT_FLAG_GREEN | TEXT_FLAG_RED,\
+	[TEXT_GAME_MSG] = TEXT_FLAG_BOX | TEXT_FLAG_BLUE,\
 	[TEXT_GAME_KART] = 0,\
 	[TEXT_PAUSE_RESUME] = TEXT_FLAG_BOX,\
 	[TEXT_PAUSE_EXIT] = TEXT_FLAG_BOX,\
