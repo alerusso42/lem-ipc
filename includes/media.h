@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 10:15:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/18 17:05:47 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:56:38 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -234,7 +234,7 @@ enum e_text
 	[TEXT_TITLE_START] = TEXT_FLAG_BOX,\
 	[TEXT_TITLE_SETTINGS] = TEXT_FLAG_BOX,\
 	[TEXT_TITLE_MSG] = TEXT_FLAG_BOX | TEXT_FLAG_BLUE,\
-	[TEXT_TITLE_KART] = 0,\
+	[TEXT_TITLE_KART] = TEXT_FLAG_BOX,\
 	[TEXT_SETT_LIST] = 0,\
 	[TEXT_SETT_SAVE] = TEXT_FLAG_BOX,\
 	[TEXT_SETT_RESUME] = TEXT_FLAG_BOX,\

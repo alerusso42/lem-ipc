@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:05:59 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/14 11:58:01 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:50:26 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ static void	_matchmaking_init(t_B *back, t_matchmaking *matchmaking);
 static void	_add_player(t_B *back, t_matchmaking *matchmaking, int id, t_info *info);
 static int	_check_match_conditions(t_B *back, t_matchmaking *matchmaking);
 static void	_sort_teams(t_B *back, t_matchmaking *matchmaking);
+static void	_notify_frontend(t_B *back, t_matchmaking *matchmaking);
 static int	_find_littlest_team(t_B *back, t_matchmaking *matchmaking);
 static void	_event_client_new(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
 static void	_event_client_del(t_B *back, t_matchmaking *matchmaking, t_msg *msg);
@@ -121,6 +122,7 @@ static void	_add_player(t_B *back, t_matchmaking *matchmaking, int id, t_info *i
 	((t_player *)node->content)->team = info->team;
 	((t_player *)node->content)->is_team_lock = info->is_team_lock;
 	matchmaking->teams_size[info->team] += 1;
+	_notify_frontend(back, matchmaking);
 	if (back->proc->info.is_ai == true)
 		matchmaking->start = _check_match_conditions(back, matchmaking);
 }
@@ -176,6 +178,7 @@ static void	_sort_teams(t_B *back, t_matchmaking *matchmaking)
 		}
 		node = node->next;
 	}
+	_notify_frontend(back, matchmaking);
 }
 
 //Returns the id of the least populated team
@@ -190,6 +193,11 @@ static int	_find_littlest_team(t_B *back, t_matchmaking *matchmaking)
 			littlest = i;
 	}
 	return (littlest);
+}
+
+static void	_notify_frontend(t_B *back, t_matchmaking *matchmaking)
+{
+	msg_sendId(back->proc, MSGID_FRONT, MSGE_MATCHMAKING, matchmaking->teams_size);
 }
 
 //[MASTER] - Add client to players list

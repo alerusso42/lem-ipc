@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 18:29:15 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/18 17:19:33 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:55:16 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ static void	_event_client_new(t_F *front, t_msg *msg);
 static void	_event_client_del(t_F *front, t_msg *msg);
 static void	_event_quit(t_F *front, t_msg *msg);
 static void	_event_start(t_F *front, t_msg *msg);
+static void	_event_matchmakingData(t_F *front, t_msg *msg);
 static void	_event_error(t_F *front, t_msg *msg);
 static void	_event_kart_dead(t_F *front, t_msg *msg);
 static void	_event_kart_crash(t_F *front, t_msg *msg);
@@ -30,6 +31,7 @@ static int	_get_id(t_msg *msg);
 	[MSGE_CLIENT_DEL] = _event_client_del,\
 	[MSGE_QUIT] = _event_quit,\
 	[MSGE_START] = _event_start,\
+	[MSGE_MATCHMAKING] = _event_matchmakingData,\
 	[MSGE_ERROR] = _event_error,\
 	[MSGE_KART_CRASH] = _event_kart_crash,\
 	[MSGE_KART_WALL] = _event_kart_wall,\
@@ -95,6 +97,16 @@ static void	_event_start(t_F *front, t_msg *msg)
 	F_screen_resizer(front);
 }
 
+static void	_event_matchmakingData(t_F *front, t_msg *msg)
+{
+	if (front->info.is_playing == true)
+		F_error(front, "Received event matchmakingData when playing");
+	for (int i = 0; i != INFO_TEAM_NUM; i++)
+		front->team_size[i] = *(int *)(msg->buff + 1 + (i * sizeof(int)));
+	if (front->info.is_paused == false)
+		F_sentenceUpdate(front, TEXT_TITLE_KART, NULL);
+}
+
 static void	_event_error(t_F *front, t_msg *msg)
 {
 	(void)front;
@@ -106,14 +118,18 @@ static void	_event_kart_dead(t_F *front, t_msg *msg)
 {
 	int	cli_id;
 	int	id;
+	int	team;
 
 	if (!front->players || !front->map)
 		return ;
 	id = _get_id(msg);
 	cli_id = front->players[id].client_id;
+	team = front->players[id].team;
 	debug_log_int(front->proc, "I am really sorry, client %d. Your race ends HERE", cli_id);
 	MIX_PlayAudio(front->sdl.mixer, front->sdl.sounds[S_DEATH].ptr);
 	front->players[id].anim_boom = front->anim;
+	front->team_size[team] -= 1;
+	F_sentenceUpdate(front, TEXT_GAME_KART, NULL);
 }
 
 static void	_event_kart_crash(t_F *front, t_msg *msg)

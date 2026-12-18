@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 21:10:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/18 14:56:26 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:17:01 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@ static bool	_choose_texture_explosion(t_F *front, int id, SDL_FRect *sprite, SDL
 
 void	F_render_all(t_F *front)
 {
-	F_render_sentences(front);
 	if (front->info.is_playing == true)
 		F_render_grid(front);
+	F_render_sentences(front);
 	SDL_RenderPresent(front->sdl.renderer);
 }
 

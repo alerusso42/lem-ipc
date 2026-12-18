@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 12:16:42 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/18 17:12:18 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:41:25 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,7 @@ struct s_frontend
 {
 	t_sdl		sdl;
 	t_timer		timers[TIM_NUM];//used to manage time events
+	int			team_size[INFO_TEAM_NUM];
 	t_grid		*map_copy;//frontend game map
 	t_player	*players_copy;//frontend game map
 	t_match		*match;//ptr to shared memory
@@ -121,7 +122,7 @@ struct s_frontend
 	int			anim;//counter used to update animations
 	t_fcoord	scaler_screen;//used to resize sprites to screen size
 	t_fcoord	scaler_grid;//used to resize sprites to grid size
-	t_info_F	info;	
+	t_info_F	info;
 	bool		power_on;
 };
 

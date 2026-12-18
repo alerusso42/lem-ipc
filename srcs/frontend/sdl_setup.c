@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 09:23:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/18 17:03:53 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:50:47 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,6 +123,7 @@ void	F_modeGame(t_F *front)
 	if (!front->players_copy)
 		F_error(front, "malloc failed for players copy");
 	front->info.is_playing = true;
+	F_screen_resizer(front);
 }
 
 //free sdl data, checking NULL and set to NULL

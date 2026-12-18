@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 20:34:57 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/18 16:50:51 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:14:30 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,7 @@ void	F_screen_resizer(t_F *front)
 	if (front->info.is_playing && front->match)
 	{
 		front->scaler_grid.x = (float)front->sdl.win_x / (float)front->match->map_x;
+		front->scaler_grid.x *= 0.9;
 		front->scaler_grid.y = (float)front->sdl.win_y / (float)front->match->map_y;
 	}
 	F_sentenceResizeAll(front);

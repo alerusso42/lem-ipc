@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 19:54:05 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/18 17:15:10 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:52:08 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,16 +147,15 @@ static void	_handle_content(t_F *front, t_sentence *sentence)
 {
 	int	n_player;
 
-	(void)n_player;
 	switch (sentence->id)
 	{
 		case (TEXT_TITLE_KART) : case (TEXT_GAME_KART) :
-			str_printf(sentence->str, "todo:\nteam counter");
-			// for (int i = 0; i != INFO_TEAM_NUM; i++)
-			// {
-			// 	n_player = 0;//TODO - msg event
-			// 	// str_printf(sentence->str, "%s x %d\n", TEAMS_STR_RENDER[i], n_player);
-			// }
+			// str_printf(sentence->str, "todo:\nteam counter");
+			for (int i = 0; i != INFO_TEAM_NUM; i++)
+			{
+				n_player = front->team_size[i];//TODO - msg event
+				str_printf(sentence->str, "%s x %d\n", TEAMS_STR_RENDER[i], n_player);
+			}
 			break ;
 		case (TEXT_SETT_LIST) :
 			str_printf(sentence->str, "AI player: %s\n", front->proc->info.is_ai ? "TRUE" : "FALSE");

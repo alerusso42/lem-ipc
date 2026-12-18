@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 12:31:06 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/18 15:44:25 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/18 20:15:11 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "lem-ipc.h"
 
 //SECTION - defines
-#define GAME_SPEED 1e6f / 4//micro seconds needed by a kart to go to a new coord
+#define GAME_SPEED 1e6f / 2//micro seconds needed by a kart to go to a new coord
 
 enum e_game
 {

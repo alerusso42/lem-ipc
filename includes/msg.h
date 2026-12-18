@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   msg.h                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 16:40:36 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/15 15:08:34 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/18 20:35:15 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ enum e_msg
 	MSGE_CLIENT_DEL,//  client deleted	|	{1TYPE, 4_ID}
 	MSGE_QUIT,//		quit everything	|	{1TYPE, 4_ID}
 	MSGE_BAN,//			quit silently	|	{1TYPE, 4_ID}
+	MSGE_MATCHMAKING,//	info about teams|	{1TYPE, 16_R/Y/G/B team size}
 	MSGE_START,//		matchmaking end	|	{1TYPE, 4_ID}
 	MSGE_ERROR,//		general error	|	{1TYPE, n_string, \0}
 	MSGE_ID_ASK,//		client asks id	|	{1TYPE, 4_tmpID}
