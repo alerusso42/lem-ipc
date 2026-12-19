@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:24:29 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/18 13:46:37 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/19 14:13:55 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,6 @@ struct s_str_iterator
 
 //SECTION - constructor
 
-t_str	_str_constructor(t_str *str, const char *init);
 //	the function given to cleanup is called when the variable exits from its
 //	scope
 # define clean(base) __attribute__((cleanup(_ ## base ## _destructor)))
@@ -70,25 +69,33 @@ t_str	_str_constructor(t_str *str, const char *init);
 /*### CONSTRUCTOR CALL	
 	#### OPTION 1: stack
 	```c
-	STR(variable_name, "initial buffer")
-	STR(other_variable, NULL)
+	STR(s1, "initial buffer")
+	STR(s2, 64)//initial capacity of the string
+	STR(s3, NULL)
 	```
 	#### OPTION 2: heap
 	```c
-	t_str	*s;
-	str_new(&s, "initial buffer");
+	t_str	*s1;
+	t_str	*s2;
+	t_str	*s3;
+	str_new(&s1, "initial buffer");
+	str_new(&s2, 64);
+	str_new(&s3, NULL);
 	```
-	in the first case, the object t_str is allocated on the stack (t_str);
-	in the second case, is allocated on the heap (t_str *).
-
-	first should be used as: 	string.print(&string);
-	second should be used as: 	string->print(string);
+	```md
+ * | Option | Usage         | Init success check             | Cleanup method
+ * | ------ | ------------- | ------------------------------ | ----------------
+ * | Stack  | str_print(&s) | if (s.err != 0){...}           | Automatic(scope)
+ * | Heap   | str_print(s)  | if (str_new(&s, 42) != 0){...} | str_delete
+	```
 */
-# define STR(name, init) t_str clean(str) name = _str_constructor(&name, init)
+# define STR(name, init) t_str clean(str) name = \
+STR_OVERLOAD_INIT(str_constructor, init)(&name, init)
+# define str_new(name, init)\
+STR_OVERLOAD_INIT(str_new, init)(name, init)
 
 //SECTION - functions available
 
-bool			str_new(t_str **str, const char *buff);
 t_str			*str_delete(t_str *this);
 void			str_clear(t_str *this);
 void			str_terminate(void);

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 12:50:27 by alerusso          #+#    #+#             */
-/*   Updated: 2026/10/01 17:43:41 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/19 14:11:28 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,12 +71,17 @@ typedef int32_t					err;
 	const char*:		_ ## f ## _ ## T1type ## _char,\
 	char*:				_ ## f ## _ ## T1type ## _char)
 
+#define STR_OVERLOAD_INIT(f, T) _Generic((T), \
+	int64_t:			_ ## f ## _size,\
+	void*:				_ ## f ## _buffer,\
+	const char*:		_ ## f ## _buffer,\
+	char*:				_ ## f ## _buffer)
+
 #define STR_OVERLOAD1(f, T) _Generic((T), \
 	const t_str*:		_ ## f ##_str,\
 	t_str*:				_ ## f ## _str,\
 	const char*:		_ ## f ## _char,\
 	char*:				_ ## f ## _char)
-
 
 #define STR_OVERLOAD1_CHR(f, T) _Generic((T), \
 	const t_str*:		_ ## f ##_str,\
@@ -94,6 +99,10 @@ typedef int32_t					err;
 
 //SECTION - private functions
 
+t_str	_str_constructor_buffer(t_str *str, const char *buff);
+t_str	_str_constructor_size(t_str *str, int64_t size);
+int		_str_new_buffer(t_str **str, const char *buff);
+int		_str_new_size(t_str **str, int64_t size);
 # define str_check(name, other)	STR_OVERLOAD_CHECK(str_check, name, other)
 t_str	*_str_scpy(t_str *this, const char *other, const char *set, int m);
 bool	_str_check_char(t_str *this, const char *other);

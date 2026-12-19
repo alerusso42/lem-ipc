@@ -6,57 +6,95 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:55:45 by alerusso          #+#    #+#             */
-/*   Updated: 2026/11/18 12:51:13 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/19 14:11:48 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "string.h"
 #include "string_private.h"
 
-//ANCHOR - _Str_constructor
-/*
-	!!!This function is private! It shouldn't be used!
-	To init a string stack object:
-	@usage:	*-------------------------------*	
-			|	STR(name, "BUFFER");		|
-			|	//code ...					|
-			*-------------------------------*
-//REVIEW - Initialize a stack string object.
-*/
-t_str	_str_constructor(t_str *str, const char *buff)
+static t_str	_str_constructor(t_str *str, const char *buff, int64_t size);
+static int		_str_new(t_str **str, const char *buff, int64_t size);
+
+/**
+ * @brief initialize a string, using the stack.
+ * 
+ * @param str {t_str*} address of a t_str object
+ * @param buff {const char* | NULL} buffer to copy
+ * @return t_str str.err is set to indicate errors, using e_str_error enum
+ */
+t_str	_str_constructor_buffer(t_str *str, const char *buff)
+{
+	return (_str_constructor(str, buff, 0));
+}
+
+/**
+ * @brief initialize a string, using the stack.
+ * 
+ * @param str {t_str*} address of a t_str object
+ * @param size {int64_t} initial capacity. MUST be >= 0 && < INT64_MAX
+ * @return t_str str.err is set to indicate errors, using e_str_error enum
+ */
+t_str	_str_constructor_size(t_str *str, int64_t size)
+{
+	return (_str_constructor(str, NULL, size));
+}
+
+/**
+ * @brief initialize a string, using the heap.
+ * 
+ * @param str {t_str**} address of a t_str ptr
+ * @param buff {const char* | NULL} buffer to copy
+ * @return int zero if succeed, else a non-zero integer from e_str_error enum
+ */
+int	_str_new_buffer(t_str **str, const char *buff)
+{
+	return (_str_new(str, buff, 0));
+}
+
+/**
+ * @brief initialize a string, using the heap.
+ * 
+ * @param str {t_str**} address of a t_str ptr
+ * @param size {int64_t} initial capacity. MUST be >= 0 && < INT64_MAX
+ * @return int zero if succeed, else a non-zero integer from e_str_error enum
+ */
+int	_str_new_size(t_str **str, int64_t size)
+{
+	return (_str_new(str, NULL, size));
+}
+
+//Initialize a stack string object.
+static t_str	_str_constructor(t_str *str, const char *buff, int64_t size)
 {
 	STR_LOG("%s\tconstructor\n", buff);
 	*str = (t_str){0};
 	str->capacity = -1;
-	if (str_sdup(str, buff)->err != 0)
-		return (*str);
+	if (buff != NULL)
+	{
+		if (str_sdup(str, buff)->err != 0)
+			return (*str);
+	}
+	else
+	{
+		if (size < 0 || size + 1 < 0)
+			return (*_str_set_error(str, E_PARAM, "_str_constructor"));
+		str->buff = malloc(size + 1);
+		if (str->buff == NULL)
+			return (*_str_set_error(str, E_ALLOC, "_str_constructor"));
+		str->capacity = size + 1;
+	}
 	_str_set(str);
 	return (*str);
 }
 
-//ANCHOR - str_new
-/*
 //	Initialize a heap string object.
-
-	@input:		[t_str **str]----->	pointer to string object
-				[const char *buff]->initial buffer content
-	@return:	[bool]----------->	success or failure
-	@variables:	none
-	@usage:	*-------------------------------*	
-			|	t_str *str;					|
-			|	str_new(&str, "BUFFER");	|
-			|	//code ...					|
-			|	str_delete(&str);			|
-			|	//OR, global delete needed:	|
-			|	str_terminate();			|
-			*-------------------------------*
-*/
-bool	str_new(t_str **str, const char *buff)
+static int	_str_new(t_str **str, const char *buff, int64_t size)
 {
 	*str = CALLOC(1, sizeof(t_str));
 	if (!*str)
 		return (EXIT_FAILURE);
-	_str_constructor(*str, buff);
+	_str_constructor(*str, buff, size);
 	_str_garbage_collector(*str, false);
 	return (EXIT_SUCCESS);
 }
