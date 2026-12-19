@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bfs.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 15:47:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/17 10:30:25 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:34:39 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -238,8 +238,9 @@ void	debug_drawBfs(t_B *back)
 
 	if (!back->map_bfs)
 		return ;
-	if (str_new(&str, "\n") != 0)
+	if (str_new(&str, 16 + back->match->map_area) != 0)
 		return ;
+	str_addr(str, '\n');
 	for (int i = back->match->map_topl; i != back->match->map_area; i++)
 	{
 		if (i != 0 && i % back->match->map_x == 0)

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 19:54:05 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/18 20:52:08 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/19 14:35:48 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	F_sentenceCreate(t_F *front, int id)
 	sentence->box_color.b = (TEXT_FLAG[id] & TEXT_FLAG_BLUE) ? 255 : 0;
 	sentence->box_enable = (TEXT_FLAG[id] & TEXT_FLAG_BOX) ? true : false;
 	str_delete(sentence->str);
-	if (str_new(&sentence->str, "") == 1)
+	if (str_new(&sentence->str, 16) == 1)
 		_sentence_error(front, sentence, NULL);
 	sentence->coords_offset.w = TEXT_SIZE[id].x / 100.0;
 	sentence->coords_offset.h = TEXT_SIZE[id].y / 100.0;

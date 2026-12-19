@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 09:28:04 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/16 16:20:55 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/19 14:32:41 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,7 +155,7 @@ static bool	_print_start(t_proc *proc, const char *msg, t_str **ptr)
 	char	*reset;
 	bool	is_match_start;
 
-	if (str_new(ptr, "") != 0)
+	if (str_new(ptr, 32) != 0)
 		return (false);
 	color = EMPTY;
 	reset = EMPTY;

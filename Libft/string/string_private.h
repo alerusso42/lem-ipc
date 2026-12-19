@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 12:50:27 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/19 14:11:28 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/19 14:32:12 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,13 @@ typedef int32_t					err;
 
 #define STR_OVERLOAD_INIT(f, T) _Generic((T), \
 	int64_t:			_ ## f ## _size,\
+	int32_t:			_ ## f ## _size,\
+	int16_t:			_ ## f ## _size,\
+	int8_t:				_ ## f ## _size,\
+	uint64_t:			_ ## f ## _size,\
+	uint32_t:			_ ## f ## _size,\
+	uint16_t:			_ ## f ## _size,\
+	uint8_t:			_ ## f ## _size,\
 	void*:				_ ## f ## _buffer,\
 	const char*:		_ ## f ## _buffer,\
 	char*:				_ ## f ## _buffer)
