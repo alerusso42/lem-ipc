@@ -3,18 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/23 12:31:27 by alerusso          #+#    #+#             */
-/*   Updated: 2026/04/23 12:23:35 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/20 14:16:15 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "matrix.h"
+#include "../../libft.h"
 
 static int	ft_alloc(char ***strings, const char *s, char c, int s_num);
 static int	how_many_strings(const char *str, char c, int *s_n, int *i);
 static void	ft_copy(char **strings, const char *str, char c, int str_num);
+void		*free_matrix(void **matrix);
+void		*free_three_d_matrix(void ***matrix);
 
 /*
 int main(int argc, char *argv[])
