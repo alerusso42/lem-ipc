@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 11:15:31 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/20 17:01:21 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/23 17:17:19 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@
  * 
  * @return {t_arr_head *} ptr to the array data header	
  */
-#define array_getHeader(arr)	((t_arr_head *)(((void *)arr) - sizeof(t_arr_head)))
+#define array_getHeader(arr)	\
+(arr == NULL ? NULL : ((t_arr_head *)(((void *)arr) - sizeof(t_arr_head))))
 
 /**
  * @brief initialize the array with nmemb initial capacity.
@@ -78,7 +79,7 @@
  * @param arr {arr<T>}
  * @return {int64_t} - the length
  */
-#define array_getLen(arr)	array_getHeader(arr)->len
+#define array_getLen(arr)	arr == NULL ? 0 : array_getHeader(arr)->len
 
 /**
  * @brief Get the capacity of the array.
@@ -86,16 +87,32 @@
  * @param arr {arr<T>}
  * @return {int64_t} - the capacity
  */
-#define array_getCapacity(arr)	array_getHeader(arr)->capacity
+#define array_getCapacity(arr)	arr == NULL ? 0 : array_getHeader(arr)->capacity
 
 /**
- * @brief Get the destructor used when an element is removed from the array.
+ * @brief Set the destructor used when an element is removed from the array.
  * 			By default, this destructor is NULL.
  * 
  * @param arr {arr<T>}
  * @param des {* (*)(T*) | NULL} - function that frees the elements
  */
-#define array_setDestructor(arr, des)	array_getHeader(arr)->elem_destructor = des
+#define array_setDestructor(arr, des)	if (arr){array_getHeader(arr)->elem_destructor = des}
+
+/**
+ * @brief Set a ptr to optional data to pass to function.
+ * 			By default, this ptr is NULL.
+ * 
+ * when set, this ptr will be given to the function given to the user as a 
+ * parameter. Example:
+ * 
+ * ```c
+ * array_find(arr, func_find)//func_find receives  
+ * ``` 
+ * 
+ * @param arr {arr<T>}
+ * @param data {*} - ptr do user data
+ */
+#define array_setOtherData(arr, des)	if (arr){array_getHeader(arr)->elem_destructor = des}
 
 /**
  * @brief Insert elem to the array. May bring to a realloc call.
