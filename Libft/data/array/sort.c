@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 15:13:55 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/23 16:33:35 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/24 10:00:44 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,12 +43,12 @@ void	array_sort(void *arr, void *func_cmp)
 		for (int j = 0; j != array_getHeader(arr)->len; j++)
 		{
 			elem2 = arr + (j * header->size);
-			if ((!func_cmp && memcmp(elem1, elem2, header->size) < 0) || \
-			(func_cmp && ((int (*)(void *, void *))func_cmp)(elem1, elem2) < 0))
+			if ((!func_cmp && ARR_MEMCMP(elem1, elem2, header->size) < 0) || \
+			(func_cmp && ((ARRAY_CAST2)func_cmp)(elem1, elem2, header->other_data) < 0))
 			{
-				memcpy(tmp, elem1, header->size);
-				memcpy(elem1, elem2, header->size);
-				memcpy(elem2, tmp, header->size);
+				ARR_MEMCPY(tmp, elem1, header->size);
+				ARR_MEMCPY(elem1, elem2, header->size);
+				ARR_MEMCPY(elem2, tmp, header->size);
 			}
 		}
 	}

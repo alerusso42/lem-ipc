@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:08:47 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/23 14:31:21 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/24 07:31:49 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ enum type
 	FLOAT,
 };
 
-typedef struct	s
+typedef struct	s_test
 {
 	int		type;
 	int		id;
@@ -32,21 +32,21 @@ typedef struct	s
 		int64_t	n_i;
 		double	n_d;
 	}		data;	
-}		roba;
+}		t_test;
 
-static void	populate(roba *node, const char *input);
-static void	print(roba *node);
+static void	populate(t_test *node, const char *input);
+static void	print(t_test *node);
 
 int	main(int ac, char **av)
 {
-	roba	*start;
+	t_test	*start;
 
 	array_init(start, ac - 1);
 	if (!start)
 		return (printf("allocation error\n"), 1);
 	for (int i = 1; i < ac; i++)
 	{
-		array_push(start, (roba){0});
+		array_push(start, (t_test){0});
 		start[i - 1].id = i - 1;
 		populate(&start[i - 1], av[i]);		
 	}
@@ -54,7 +54,7 @@ int	main(int ac, char **av)
 	array_free(start);
 }
 
-static void	populate(roba *node, const char *input)
+static void	populate(t_test *node, const char *input)
 {
 	int		len;
 
@@ -76,7 +76,7 @@ static void	populate(roba *node, const char *input)
 	}
 }
 
-static void	print(roba *node)
+static void	print(t_test *node)
 {
 	switch (node->type)
 	{

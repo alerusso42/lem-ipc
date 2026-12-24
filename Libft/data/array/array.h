@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 19:34:47 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/23 17:11:36 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/24 09:47:14 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,10 @@ void	array_exec(void *arr, void *func_exec, void *func_test);
 void	array_sort(void *arr, void *func_cmp);
 int64_t	array_find(void *arr, void *func_find);
 int64_t	array_rfind(void *arr, void *func_find);
+int64_t	arrayIter_find(void *arr, void *func_find);
 void	*array_findPtr(void *arr, void *func_find);
 void	*array_rfindPtr(void *arr, void *func_find);
+void	*arrayIter_findPtr(void *arr, void *func_find);
 int64_t	array_best(void *arr, void *func_best, int best_value);
 void	*array_bestPtr(void *arr, void *func_best, int best_value);
 

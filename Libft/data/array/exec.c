@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 13:11:21 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/20 15:47:05 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/24 07:47:33 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	array_exec(void *arr, void *func_exec, void *func_test)
 	for (int i = 0; i != header->len; i++)
 	{
 		offset = i * header->size;
-		if (!func_test || ((int (*)(void *))func_test)(arr + offset) != 0)
-			((void (*)(void *))func_exec)(arr + offset);
+		if (!func_test || ((ARRAY_CAST1)func_test)(arr + offset, header->other_data) != 0)
+			((ARRAY_CAST1)func_exec)(arr + offset, header->other_data);
 	}
 }

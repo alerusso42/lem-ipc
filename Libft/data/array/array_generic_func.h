@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 11:15:31 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/23 17:17:19 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/24 09:56:49 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@
 			header = malloc((nmemb * sizeof(*arr)) + sizeof(t_arr_head));\
 			if (header != NULL)\
 			{\
-				memset(header, '\0', sizeof(t_arr_head));\
+				*header = (t_arr_head){0};\
 				header->capacity = nmemb_start;\
 				header->size = sizeof(*arr);\
 				arr = (void *)(header + 1);\
@@ -106,13 +106,15 @@
  * parameter. Example:
  * 
  * ```c
- * array_find(arr, func_find)//func_find receives  
+ * array_find(arr, func_find)//func_find receives (T*)
+ * array_setOtherData(arr, ptrToUserData)
+ * array_find(arr, func_find)//func_find receives (T*, void*) 
  * ``` 
  * 
  * @param arr {arr<T>}
  * @param data {*} - ptr do user data
  */
-#define array_setOtherData(arr, des)	if (arr){array_getHeader(arr)->elem_destructor = des}
+#define array_setOtherData(arr, ___data)	array_getHeader(arr)->other_data = ___data
 
 /**
  * @brief Insert elem to the array. May bring to a realloc call.
@@ -140,10 +142,10 @@
 	while(0)\
 
 /**
- * @brief Pop out elem from the array.
+ * @brief Erase an element from the array.
  * 
  * @param arr {arr<T>} 
- * @param i {int64_t} - position of the element to pop out.
+ * @param i {int64_t} - position of the element to erase.
  */
 #define array_erase(arr, ___i)\
 	do\
@@ -168,27 +170,89 @@
 	}\
 	while(0)\
 
-#define array_swap(arr, i, j)	\
+/**
+ * @brief Swaps two elements from the array.
+ * 
+ * @param arr {arr<T>} 
+ * @param i {int64_t} - position of the elements to swap.
+ */
+#define array_swap(arr, ___i, ___j)	\
 	do\
 	{\
 		if (arr && array_getHeader(arr)->error_idx == 0 && \
-		i >= 0 && i < array_getHeader(arr)->len && \
-		j >= 0 && j < array_getHeader(arr)->len)\
+		___i >= 0 && ___i < array_getHeader(arr)->len && \
+		___j >= 0 && ___j < array_getHeader(arr)->len)\
 		{\
-			arr[array_getHeader(arr)->capacity] = arr[i];\
-			arr[i] = arr[j];\
-			arr[j] = arr[array_getHeader(arr)->capacity];\
+			arr[array_getHeader(arr)->capacity] = arr[___i];\
+			arr[___i] = arr[___j];\
+			arr[___j] = arr[array_getHeader(arr)->capacity];\
 		}\
 	}\
 	while(0)\
 
-#define array_push(arr, elem)	array_insert(arr, elem, array_getHeader(arr)->len)
-#define array_append(arr, elem)	array_insert(arr, elem, 0)
+/**
+ * @brief Insert an element to the end of the array.
+ * 
+ * ***Complexity O(1)***
+ * @param arr {arr<T>} 
+ * @param elem {T} - element to insert.
+ */
+#define array_push(arr, elem)		array_insert(arr, elem, array_getHeader(arr)->len)
 
-#define array_pop(arr)	array_erase(arr, array_getHeader(arr)->len - 1)
+/**
+ * @brief Insert an element to the start of the array.
+ * 
+ * ***Complexity O(n)***
+ * @param arr {arr<T>} 
+ * @param elem {T} - element to insert.
+ */
+#define array_append(arr, elem)		array_insert(arr, elem, 0)
 
+/**
+ * @brief Erase last element of the array.
+ * 
+ * ***Complexity O(1)***
+ * @param arr {arr<T>} 
+ */
+#define array_pop(arr)				array_erase(arr, array_getHeader(arr)->len - 1)
+
+/**
+ * @brief Insert an element to I position.
+ * 
+ * @param arr {arr<T>} 
+ * @param elem {T} - the element to insert. 
+ */
 #define arrayIter_insert(arr, elem)	array_insert(arr, elem, array_getHeader(arr)->i)
 
-#define arrayIter_erase(arr, elem)	array_erase(arr, array_getHeader(arr)->i)
+/**
+ * @brief Erase an element to I position.
+ * 
+ * @param arr {arr<T>} 
+ * @param elem {T} - the element to erase. 
+ */
+#define arrayIter_erase(arr)	array_erase(arr, array_getHeader(arr)->i)
+
+/**
+ * @brief Set the I position to 0.
+ * 
+ * @param arr {arr<T>} 
+ */
+#define arrayIter_reset(arr)		array_getHeader(arr)->i = 0
+
+/**
+ * @brief Return the position of I.
+ * 
+ * @param arr {arr<T>} 
+ * @return {int64_t} - the index used with arrayIter functions. 
+ */
+#define arrayIter_getIdx(arr)		array_getHeader(arr)->i
+
+/**
+ * @brief Sets the position of I.
+ * 
+ * @param arr {arr<T>} 
+ * @param i {int64_t} - the index used with arrayIter functions.
+ */
+#define arrayIter_setIdx(arr, ___i)		array_getHeader(arr)->i = ___i
 
 #endif

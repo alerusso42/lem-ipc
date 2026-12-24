@@ -6,13 +6,13 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 14:43:27 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/23 17:05:44 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/24 07:48:47 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "array_private.h"
 
-static inline int64_t	_result(void *val, void *func_best, int best_value);
+static inline int64_t	_result(void *val, void *f, int best_value, void *dt);
 
 /**
  * @brief returns the index of the element in the array that, given to
@@ -36,12 +36,12 @@ int64_t	array_best(void *arr, void *func_best, int best_value)
 	header = array_getHeader(arr);
 	if (!header || !func_best || header->len == 0)
 		return (-1);
-	best_val = _result(arr, func_best, best_value);
+	best_val = _result(arr, func_best, best_value, header->other_data);
 	best_idx = 0;
 	for (int64_t i = 1; i != header->len; i++)
 	{
 		offset = i * header->size;
-		curr_val = _result(arr + offset, func_best, best_value);
+		curr_val = _result(arr + offset, func_best, best_value, header->other_data);
 		if (curr_val < best_val)
 		{
 			best_val = curr_val;
@@ -72,10 +72,10 @@ void	*array_bestPtr(void *arr, void *func_best, int best_value)
 	return (arr + (idx * array_getHeader(arr)->size));
 }
 
-static inline int64_t	_result(void *val, void *func_best, int best_value)
+static inline int64_t	_result(void *val, void *f, int best_value, void *dt)
 {
 	int64_t	v;
 
-	v = (int64_t)best_value - ((int (*)(void *))func_best)(val);
+	v = (int64_t)best_value - ((ARRAY_CAST1)f)(val, dt);
 	return (v > 0 ? v : -v);
 }
