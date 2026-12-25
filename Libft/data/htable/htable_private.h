@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 21:55:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 03:14:31 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/25 04:27:59 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 
 # include "htable.h"
 
-# define MAP_NPOS (size_t)-1
-# if MAP_LOG_BOOL == true
-#  define MAP_SWITCH_LOG(s, ...) err_printf(s, ##__VA_ARGS__);break 
-#  define MAP_LOG(s, ...) err_printf(s, ##__VA_ARGS__)
+# define HTABLE_NPOS (size_t)-1
+# if HTABLE_LOG_BOOL == true
+#  define HTABLE_SWITCH_LOG(s, ...) err_printf(s, ##__VA_ARGS__);break 
+#  define HTABLE_LOG(s, ...) err_printf(s, ##__VA_ARGS__)
 # else
-#  define MAP_SWITCH_LOG(s, ...) (void)0;break 
-#  define MAP_LOG(s, ...) (void)0
+#  define HTABLE_SWITCH_LOG(s, ...) (void)0;break 
+#  define HTABLE_LOG(s, ...) (void)0
 # endif
 
 typedef struct s_htable		t_htable;

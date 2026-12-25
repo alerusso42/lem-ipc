@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 11:15:31 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/24 09:56:49 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/25 04:06:37 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@
 			for (int ___i = 0; ___i != array_getHeader(arr)->len; ___i++)\
 				array_getHeader(arr)->elem_destructor(&arr[___i]);\
 		}\
+		if (array_getHeader(arr)->ptr_self)\
+			*(array_getHeader(arr)->ptr_self) = NULL;\
 		free(array_getHeader(arr));\
 		arr = NULL;\
 	}\

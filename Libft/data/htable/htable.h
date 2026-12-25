@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 21:55:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 03:15:39 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/25 04:27:29 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,19 +16,19 @@
 # include "../../libft.h"
 # include <stdbool.h>
 
-# define MAP_LOG_BOOL true
+# define HTABLE_LOG_BOOL true
 # define DEFAULT_SEED 42UL
 
-typedef struct s_list		t_list;
+// typedef struct s_list		t_list;
 typedef struct s_htable		t_htable;
-typedef struct s_htable_val	t_htable_val;
+// typedef struct s_htable_val	t_htable_val;
 
 /**
  *## Hash table
  *### description
 - stored data like a hash table.
 - keys are unique. When adding a new key that already exists:
-	`htable_add`		returns error MAP_EXIST
+	`htable_add`		returns error HTABLE_EXIST
 	`htable_replace`	clears old val if exists, then save new val
 - hasher function can be set by changing the variable `hasher`
   default is murmurhash
@@ -98,23 +98,17 @@ typedef struct s_htable_val
 	void	*val;
 }		t_htable_val;
 
-//do not touch these data
-typedef struct s_htable_private
-{
-	size_t		it;
-}		t_htable_private;
-
 enum e_htable_ret_codes
 {
-	MAP_OK,
-	MAP_SECTION_ERROR,
-	MAP_EXIST,
-	MAP_NOTFOUND,
-	MAP_EINVAL,
-	MAP_BUG,
-	MAP_SECTION_CRITICAL,
-	MAP_INIT_EINVAL,
-	MAP_NOMEM,
+	HTABLE_OK,
+	HTABLE_SECTION_ERROR,
+	HTABLE_EXIST,
+	HTABLE_NOTFOUND,
+	HTABLE_EINVAL,
+	HTABLE_BUG,
+	HTABLE_SECTION_CRITICAL,
+	HTABLE_INIT_EINVAL,
+	HTABLE_NOMEM,
 };
 
 int 	htable_init(t_htable *ptr, size_t hash_size);

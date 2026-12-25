@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 08:39:03 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/20 16:30:56 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/25 04:04:11 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ int	array_reserve(void *ptr, int64_t size)
 		header->error_idx = E_ARR_FATAL;
 		return (E_ARR_FATAL);
 	}
+	if (header->ptr_self)
+		*header->ptr_self = header + 1;
 	*(void **)ptr = header + 1;
 	header->capacity = new_capacity;
 	return (0);	
