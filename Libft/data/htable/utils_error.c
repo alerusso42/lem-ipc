@@ -3,23 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   utils_error.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 23:43:06 by alerusso          #+#    #+#             */
-/*   Updated: 2026/02/09 14:58:49 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/25 03:14:37 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "htable_private.h"
 
-int	__map_error(t_map *ptr, int code, void *data, const char *caller)
+int	__htable_error(t_htable *ptr, int code, void *data, const char *caller)
 {
 	MAP_LOG("Map Error:");
 	if (code > MAP_SECTION_CRITICAL)
 	{
 		MAP_LOG("\033[31m Critical Error\033[0m");
 		ptr->fail = true;
-		map_clear(ptr);
+		htable_clear(ptr);
 	}
 	MAP_LOG(" in function *%s*\n", caller);
 	switch (code)

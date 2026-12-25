@@ -1,0 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   htable_private.h                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/07 21:55:16 by alerusso          #+#    #+#             */
+/*   Updated: 2026/12/25 03:14:31 by alerusso42       ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef HTABLE_INTERNAL_H
+# define HTABLE_INTERNAL_H
+
+# include "htable.h"
+
+# define MAP_NPOS (size_t)-1
+# if MAP_LOG_BOOL == true
+#  define MAP_SWITCH_LOG(s, ...) err_printf(s, ##__VA_ARGS__);break 
+#  define MAP_LOG(s, ...) err_printf(s, ##__VA_ARGS__)
+# else
+#  define MAP_SWITCH_LOG(s, ...) (void)0;break 
+#  define MAP_LOG(s, ...) (void)0
+# endif
+
+typedef struct s_htable		t_htable;
+typedef struct s_htable_values	t_htable_values;
+typedef struct s_htable_val	t_htable_val;
+
+typedef struct s_htable_find_data
+{
+    size_t	    i;
+    t_list      *node;
+    t_list      *head;
+	t_htable_val	pair;
+}	t_htable_find_val;
+
+# define _htable_error(code, data)	__htable_error(ptr, code, data, __FUNCTION__)
+
+int		_htable_default_alloc(t_htable_val *pair, char *key, void *val);
+void	_htable_default_del(t_htable_val *pair);
+size_t	_htable_default_hash(const char *key);
+int		__htable_error(t_htable *ptr, int code, void *data, const char *caller);
+int		_htable_insert(t_htable *ptr, t_htable_find_val *val);
+bool	_htable_find(t_htable *ptr, const char *key, void *new_val, t_htable_find_val *val);
+void	_htable_set_key_val(t_htable_find_val *val);
+int 	_htable_add(t_htable *ptr, t_htable_find_val *data);
+int 	_htable_replace(t_htable *ptr, t_htable_find_val *data);
+void 	*_htable_get(t_htable *ptr, t_htable_find_val *data);
+void 	_htable_del(t_htable *ptr, t_htable_find_val *data);
+
+#endif

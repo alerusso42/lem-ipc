@@ -6,15 +6,15 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 01:37:21 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/11 21:31:03 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/25 03:12:59 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "htable_private.h"
 
 // returns true if found
 // else false
-bool	_map_find(t_map *ptr, const char *key, void *new_val, t_map_find_val *val)
+bool	_htable_find(t_htable *ptr, const char *key, void *new_val, t_htable_find_val *val)
 {
 	val->i = ptr->hasher(key) % ptr->hash_size;
 	val->pair.key = (char *)(void *)key;
@@ -25,28 +25,28 @@ bool	_map_find(t_map *ptr, const char *key, void *new_val, t_map_find_val *val)
 	val->node = val->head;
 	while (val->node)
 	{
-		if (ft_strncmp(key, ((t_map_val *)val->node->content)->key, INT_MAX) == 0)
+		if (ft_strncmp(key, ((t_htable_val *)val->node->content)->key, INT_MAX) == 0)
 			break ;
 		val->node = val->node->next;
 	}
 	if (!val->node)
 		return (false);
-	val->pair.val = ((t_map_val *)val->node->content)->val;
+	val->pair.val = ((t_htable_val *)val->node->content)->val;
 	return (true);
 }
 
 /**
- * @brief check if a key exists or not in the map.
+ * @brief check if a key exists or not in the htable.
  * 
- * @param ptr {t_map*}	ptr to the map
+ * @param ptr {t_htable*}	ptr to the htable
  * @param key {char*}	the key to check
  * @return true if the key exists, 
  * @return false otherwise.
  */
-bool	map_find(t_map *ptr, const char *key)
+bool	htable_find(t_htable *ptr, const char *key)
 {
-	t_map_find_val	val;
+	t_htable_find_val	val;
 
-	val = (t_map_find_val){0};
-	return (_map_find(ptr, key, NULL, &val));
+	val = (t_htable_find_val){0};
+	return (_htable_find(ptr, key, NULL, &val));
 }

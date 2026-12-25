@@ -1,32 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   replace.c                                          :+:      :+:    :+:   */
+/*   add.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/02/08 01:22:21 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/11 21:28:30 by alerusso42       ###   ########.fr       */
+/*   Created: 2026/02/08 00:50:00 by alerusso          #+#    #+#             */
+/*   Updated: 2026/12/25 03:12:37 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "htable_private.h"
 
 /**
- * @brief add/replace an element to the map.
+ * @brief add an element to the htable.
+ * 			Note that adding an element that already exists results in a 
+ * 			MAP_ERROR error; use htable_replace instead.
+ * 			htable_add should be used when you want to be sure not to replace
+ * 			old member.
  * 
- * @param ptr {t_map*}		ptr to the map
+ * @param ptr {t_htable*}		ptr to the htable
  * @param key {char*}		the key associated with the value to add.
  * @param new_val {void*}	the data associated with the key.
  * @return int zero if succeed, else a value stated in the MAP_ERROR enum.
  */
-int map_replace(t_map *ptr, char *key, void *new_val)
+int 	htable_add(t_htable *ptr, char *key, void *new_val)
 {
-	t_map_find_val	val;
+	t_htable_find_val	val;
 
 	if (!ptr || !key || !new_val)
-		return (_map_error(MAP_EINVAL, NULL));
-	if (_map_find(ptr, key, new_val, &val) == true)
-		_map_del(ptr, &val);
-	return (_map_insert(ptr, &val));
+		return (_htable_error(MAP_EINVAL, NULL));
+	if (_htable_find(ptr, key, new_val, &val) == true)
+		return (_htable_error(MAP_EXIST, NULL));
+	return (_htable_insert(ptr, &val));
 }

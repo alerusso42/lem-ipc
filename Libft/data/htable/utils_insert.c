@@ -3,28 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   utils_insert.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: alerusso <alerusso@student.42.fr>          +#+  +:+       +#+        */
+/*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/09 10:02:36 by alerusso          #+#    #+#             */
-/*   Updated: 2026/02/09 13:56:22 by alerusso         ###   ########.fr       */
+/*   Updated: 2026/12/25 03:14:53 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "htable_private.h"
 
-int	_map_insert(t_map *ptr, t_map_find_val *val)
+int	_htable_insert(t_htable *ptr, t_htable_find_val *val)
 {
-	t_list		*node;
-	t_map_val	*pair;
+	t_list			*node;
+	t_htable_val	*pair;
 
-	pair = ft_calloc(1, sizeof(t_map_val));
+	pair = ft_calloc(1, sizeof(t_htable_val));
 	if (!pair)
-		return (_map_error(MAP_NOMEM, NULL));
+		return (_htable_error(MAP_NOMEM, NULL));
 	if (ptr->alloc(pair, val->pair.key, val->pair.val) != 0)
-		return (_map_error(MAP_NOMEM, NULL));
+		return (_htable_error(MAP_NOMEM, NULL));
 	node = lst_new(pair);
 	if (!node)
-		return (FREE(pair), _map_error(MAP_NOMEM, NULL));
+		return (FREE(pair), _htable_error(MAP_NOMEM, NULL));
 	lst_back(&ptr->values[val->i], node);
 	ptr->size++;
 	return (0);

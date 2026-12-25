@@ -12,8 +12,9 @@ PATH_BFS =			algorythm/bfs
 PATH_CHECKS =		checks
 PATH_DAFT_PREP =	daft/program/prep_src
 PATH_DAFT_PROG =	daft/program/daft_src
+PATH_DATA_ARR =		data/array
 PATH_DATA_MATR =	data/matrix
-PATH_DATA_MAP =		data/map
+PATH_DATA_MAP =		data/htable
 PATH_DATA_LIST =	data/list
 PATH_EVENTS_TIME =	events/time
 PATH_FILES =		files
@@ -29,6 +30,7 @@ SRC_CHECKS =	$(addprefix $(PATH_CHECKS)/, $(shell ls $(PATH_CHECKS) 2>/dev/null 
 SRC_DAFT =		$(addprefix $(PATH_DAFT_PREP)/, $(shell ls $(PATH_DAFT_PREP) 2>/dev/null | grep \\.c)) 	\
 				$(addprefix $(PATH_DAFT_PROG)/, $(shell ls $(PATH_DAFT_PROG) 2>/dev/null | grep \\.c))
 SRC_DATA =		$(addprefix $(PATH_DATA_MATR)/, $(shell ls $(PATH_DATA_MATR) 2>/dev/null | grep \\.c)) \
+				$(addprefix $(PATH_DATA_ARR)/, $(shell ls $(PATH_DATA_ARR) 2>/dev/null | grep \\.c)) \
 				$(addprefix $(PATH_DATA_LIST)/, $(shell ls $(PATH_DATA_LIST) 2>/dev/null | grep \\.c)) \
 				$(addprefix $(PATH_DATA_MAP)/, $(shell ls $(PATH_DATA_MAP) 2>/dev/null | grep \\.c))
 SRC_EVENTS =	$(addprefix $(PATH_EVENTS_TIME)/, $(shell ls $(PATH_EVENTS_TIME) 2>/dev/null | grep \\.c))

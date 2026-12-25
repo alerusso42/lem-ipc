@@ -6,18 +6,18 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 23:20:51 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/11 21:21:37 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/25 03:12:42 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "htable_private.h"
 
 /**
- * @brief deletes each member of the map. 
+ * @brief deletes each member of the htable. 
  * 
- * @param ptr {t_map*} ptr to the map
+ * @param ptr {t_htable*} ptr to the htable
  */
-void 	map_clear(t_map *ptr)
+void 	htable_clear(t_htable *ptr)
 {
 	for (size_t i = 0; i != ptr->hash_size; i++)
 	{

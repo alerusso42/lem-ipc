@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 08:50:14 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/24 10:01:59 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/25 03:17:34 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 
 # define ARRAY_CAST1	int	(*)(void*, void*)
 # define ARRAY_CAST2	int	(*)(void*, void*, void*)
-# define ARRAY_LIBFT	0
+# define ARRAY_LIBFT	1
 # if ARRAY_LIBFT == 1
 #  define ARR_MEMCMP ft_memcmp
 #  define ARR_MEMCPY ft_memcpy
