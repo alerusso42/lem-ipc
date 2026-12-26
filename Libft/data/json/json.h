@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 04:14:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/25 20:22:26 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/26 20:49:08 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,27 @@ enum e_json
 
 typedef struct s_json
 {
-	t_htable	*tb;
+	t_htable	*_tb;//string keys hash table
+	int32_t		_mask;//json options (edit with jsonOpt functions).
 }		t_json;
+
+typedef struct s_jsonItem
+{
+	union json_data	
+	{
+		int64_t		n_int;
+		double		n_double;
+		bool		n_bool;
+		t_str		*str;
+		t_json		*object;
+		t_jsonItem	*array_items;
+		int64_t		*array_int;
+		double		*array_double;
+		bool		*array_bool;
+		t_str		*array_str;
+		t_json		*array_object;
+	}				_data;//stored data, to get with the jsonGet function
+	int32_t			_mask;//item type and options (edit with jsonOpt functions).
+}		t_jsonItem;
 
 #endif
