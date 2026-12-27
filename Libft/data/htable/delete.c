@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 01:24:15 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 03:12:44 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/27 16:27:08 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ void 	htable_del(t_htable *ptr, char *key)
 	t_htable_find_val	val;
 
 	if (!ptr || !key)
-		return (_htable_error(MAP_EINVAL, NULL), (void)0);
+		return (_htable_error(HTABLE_EINVAL, NULL), (void)0);
 	if (_htable_find(ptr, key, NULL, &val) == false)
-		return (_htable_error(MAP_NOTFOUND, key), (void)0);
+		return (_htable_error(HTABLE_NOTFOUND, key), (void)0);
 	return (_htable_del(ptr, &val));
 }

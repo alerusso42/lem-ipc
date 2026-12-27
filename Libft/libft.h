@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 15:30:58 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 03:20:18 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/27 17:12:09 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@
 # endif
 # include <stdint.h>
 # include <stdarg.h>
+# include <stdbool.h>
 # include <stdlib.h>
 // # include "files/mfile.h"
 // # include "daft/daft.h"
@@ -34,6 +35,7 @@
 # include "printf/ft_printf.h"
 # include "string/string.h"
 # include "events/time/timer.h"
+# include "data/json/json.h"
 
 // used for malloc test
 # define TEST_DATA_DIR "../Libft/daft/DATA_DIR"
@@ -69,6 +71,7 @@ int			ft_isalpha(int c);
 int			ft_isascii(int c);
 int			ft_isdigit(int c);
 int			ft_isprint(int c);
+int			ft_isspace(int c);
 char		*ft_itoa(int num);
 int			ft_strcount(const char *s, char c);
 void		ft_itoa_stack(char *str, int64_t num);

@@ -16,6 +16,7 @@ PATH_DATA_ARR =		data/array
 PATH_DATA_MATR =	data/matrix
 PATH_DATA_MAP =		data/htable
 PATH_DATA_LIST =	data/list
+PATH_DATA2_JSON =	data/json
 PATH_EVENTS_TIME =	events/time
 PATH_FILES =		files
 PATH_MATH =			math
@@ -33,6 +34,7 @@ SRC_DATA =		$(addprefix $(PATH_DATA_MATR)/, $(shell ls $(PATH_DATA_MATR) 2>/dev/
 				$(addprefix $(PATH_DATA_ARR)/, $(shell ls $(PATH_DATA_ARR) 2>/dev/null | grep \\.c)) \
 				$(addprefix $(PATH_DATA_LIST)/, $(shell ls $(PATH_DATA_LIST) 2>/dev/null | grep \\.c)) \
 				$(addprefix $(PATH_DATA_MAP)/, $(shell ls $(PATH_DATA_MAP) 2>/dev/null | grep \\.c))
+SRC_DATA2 =		$(addprefix $(PATH_DATA2_JSON)/, $(shell ls $(PATH_DATA2_JSON) 2>/dev/null | grep \\.c))
 SRC_EVENTS =	$(addprefix $(PATH_EVENTS_TIME)/, $(shell ls $(PATH_EVENTS_TIME) 2>/dev/null | grep \\.c))
 SRC_FILES =		$(addprefix $(PATH_FILES)/, $(shell ls $(PATH_FILES) 2>/dev/null | grep \\.c))
 SRC_MATH =		$(addprefix $(PATH_MATH)/, $(shell ls $(PATH_MATH) 2>/dev/null | grep \\.c))
@@ -52,6 +54,7 @@ MODULE_MEM = 		$(SRC_MEM)
 MODULE_PRINTF = 	$(SRC_PRINTF) $(SRC_STRING) $(SRC_CHECKS) $(SRC_DATA) $(SRC_MEM) $(SRC_MATH)
 MODULE_STRING = 	$(SRC_PRINTF) $(SRC_STRING) $(SRC_CHECKS) $(SRC_DATA) $(SRC_MEM) $(SRC_MATH)
 MODULE_ESSENTIALS =	$(MODULE_STRING) $(SRC_EVENTS)
+MODULE_EXTENDED =	$(MODULE_ESSENTIALS) $(SRC_DATA2)
 
 #SECTION - object declaration
 
@@ -61,6 +64,7 @@ OBJ_CHECKS = $(addprefix $(OBJ_DIR)/, $(MODULE_CHECKS:.c=.o))
 OBJ_DAFT = $(addprefix $(OBJ_DIR)/, $(MODULE_DAFT:.c=.o))
 OBJ_DATA = $(addprefix $(OBJ_DIR)/, $(MODULE_DATA:.c=.o))
 OBJ_ESSENTIALS = $(addprefix $(OBJ_DIR)/, $(MODULE_ESSENTIALS:.c=.o))
+OBJ_EXTENDED = $(addprefix $(OBJ_DIR)/, $(MODULE_EXTENDED:.c=.o))
 OBJ_FILES = $(addprefix $(OBJ_DIR)/, $(MODULE_FILES:.c=.o))
 OBJ_MATH = $(addprefix $(OBJ_DIR)/, $(MODULE_MATH:.c=.o))
 OBJ_MEM = $(addprefix $(OBJ_DIR)/, $(MODULE_MEM:.c=.o))
@@ -91,6 +95,9 @@ data: $(OBJ_DATA)
 
 essentials: $(OBJ_ESSENTIALS)
 	ar rcs $(NAME) $(OBJ_ESSENTIALS)
+
+extended: $(OBJ_EXTENDED)
+	ar rcs $(NAME) $(OBJ_EXTENDED)
 
 files: $(OBJ_FILES)
 	ar rcs $(NAME) $(OBJ_FILES)

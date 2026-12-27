@@ -110,6 +110,7 @@ typedef struct s_jsonItem
 //1. jsonParse
 bool	___jsonParse_fd(t_json *json, int fd);
 bool	___jsonParse_file(t_json *json, const char *path);
+bool	___jsonParse_str(t_json *json, t_str *str);
 #define jsonParse(ptr, source)	generic((source), ...)
 //2. jsonStringify
 bool	___jsonStringify_fd(t_json *json, int fd);

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 00:50:00 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 03:12:37 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/27 16:26:48 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,8 @@ int 	htable_add(t_htable *ptr, char *key, void *new_val)
 	t_htable_find_val	val;
 
 	if (!ptr || !key || !new_val)
-		return (_htable_error(MAP_EINVAL, NULL));
+		return (_htable_error(HTABLE_EINVAL, NULL));
 	if (_htable_find(ptr, key, new_val, &val) == true)
-		return (_htable_error(MAP_EXIST, NULL));
+		return (_htable_error(HTABLE_EXIST, NULL));
 	return (_htable_insert(ptr, &val));
 }

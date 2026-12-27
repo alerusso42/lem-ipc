@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 23:20:43 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 03:12:51 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/27 16:27:26 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,16 @@
  * @param ptr ptr to the htable
  * @param hash_size {size_t} maximum value of the hasher function. 
  * Must be > 0 && < size_t max. n_elements * 1.3 is suggested. 
- * @return zero if succeed, else a value stated in the MAP_ERROR enum.
+ * @return zero if succeed, else a value stated in the HTABLE_ERROR enum.
  */
 int 	htable_init(t_htable *ptr, size_t hash_size)
 {
 	*ptr = (t_htable){0};
 	if (hash_size == 0 || hash_size + 1 == 0)
-		return (_htable_error(MAP_INIT_EINVAL, &hash_size));
+		return (_htable_error(HTABLE_INIT_EINVAL, &hash_size));
 	ptr->values = ft_calloc(hash_size + 1, sizeof(t_list));
 	if (!ptr->values)
-		return (_htable_error(MAP_NOMEM, NULL));
+		return (_htable_error(HTABLE_NOMEM, NULL));
 	ptr->alloc = _htable_default_alloc;
 	ptr->del = _htable_default_del;
 	ptr->hasher = _htable_default_hash;

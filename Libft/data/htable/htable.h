@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 21:55:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 04:27:29 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/27 16:26:19 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@
 # define HTABLE_LOG_BOOL true
 # define DEFAULT_SEED 42UL
 
-// typedef struct s_list		t_list;
+typedef struct s_list		t_list;
 typedef struct s_htable		t_htable;
-// typedef struct s_htable_val	t_htable_val;
+typedef struct s_htable_val	t_htable_val;
 
 /**
  *## Hash table

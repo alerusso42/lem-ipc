@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 23:20:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 03:12:49 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/27 16:27:16 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,8 @@ void 	*htable_get(t_htable *ptr, char *key)
 	t_htable_find_val	val;
 
 	if (!ptr || !key)
-		return (_htable_error(MAP_EINVAL, NULL), NULL);
+		return (_htable_error(HTABLE_EINVAL, NULL), NULL);
 	if (_htable_find(ptr, key, NULL, &val) == false)
-		return (_htable_error(MAP_NOTFOUND, key), NULL);
+		return (_htable_error(HTABLE_NOTFOUND, key), NULL);
 	return (val.pair.val);
 }

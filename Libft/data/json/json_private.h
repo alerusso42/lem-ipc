@@ -6,34 +6,95 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 20:21:50 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/26 20:38:22 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/27 16:29:13 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef JSON_PRIVATE
 # define JSON_PRIVATE
-#include "json.h"
+# include "json.h"
+# define JSON_BUFFERSIZE (1 << 9)
+# if JSON_BUFFERSIZE <= 0 || JSON_BUFFERSIZE > (1 << 16)
+#  error Json: Invalid buffersize
+# endif
 
 /*
-	Bit expaination for mask (Default value is zero for each bit).
-    ___________________________________________________________________________
+	Bit explaination for mask (Default value is zero for each bit).
+```md
+___________________________________________________________________________
 	|name       | bits   | description                                         |
 	|--------------------------------------------------------------------------|
 	|type       | {0-7}  | the item data type                                  |
 	|array_type | {8-14} | the array elements data type (if type != array, 0)  |
-	|ownership  | {15}   | if 0, jsonFree free data; else the user must do it. |                |
+	|ownership  | {15}   | if 0, jsonFree free data; else the user must do it. |
 	|own_set    | {16}   | if bit OWN has been set or not.                     |
 	|array_mode | {17}   | if 0, array fields are jsonItem; else are raw data  |
+	|unused bits| {18-27}| unused                                              |
+	|error_id   | {27-31}| last error id                                       |
+	|error_line | {32-63}| the line/node id where last error occured           |
 	|--------------------------------------------------------------------------|
+```
 */
 enum e_jsonPrivate
 {
 	JSON_MASK_OFFSET_OPT =	(JSON_NUM_TYPES * 2) + 1,
+	JSON_MASK_OFFSET_ERR =	27,
+	JSON_MASK_OFFSET_LINE =	32,
+	JSON_ERRMAX =			1 << (JSON_MASK_OFFSET_LINE - JSON_MASK_OFFSET_ERR),
 	JSON_MASK_TYPES = 		(1 << JSON_NUM_TYPES) - 1,
 	JSON_MASK_TYPES_ARR =	((JSON_MASK_TYPES + 1) << JSON_NUM_TYPES) - 1,
 	JSON_MASK_OWN =			(1 << (JSON_MASK_OFFSET_OPT)),//1 if owned by user
 	JSON_MASK_OWN_SET =		(1 << (JSON_MASK_OFFSET_OPT + 1)),//if OWN is set
 	JSON_MASK_ARRAY_MODE =	(1 << (JSON_MASK_OFFSET_OPT + 2)),//array mode
+	JSON_MASK_ERROR_ID =	(1 << JSON_MASK_OFFSET_ERR) | \
+							(1 << (JSON_MASK_OFFSET_ERR + 1)) | \
+							(1 << (JSON_MASK_OFFSET_ERR + 2)) | \
+							(1 << (JSON_MASK_OFFSET_ERR + 3)) | \
+							(1 << (JSON_MASK_OFFSET_ERR + 4)),
+	JSON_ERR_OK =			0,
+	JSON_ERR_VAR_FD,
+	JSON_ERR_VAR_PATH,
+	JSON_ERR_VAR_STR,
+	JSON_ERR_VAR_JSON,
+	JSON_ERR_VAR_JSONITEM,
+	JSON_ERR_PARSE_EMPTY,
+	JSON_ERR_PARSE_START,
+	JSON_ERR_PARSE_END,
+	JSON_ERR_PARSE_OVEREND,
+	JSON_ERR_PARSE_BLOCK,
+	JSON_ERR_PARSE_COMMA,
+	JSON_ERR_PARSE_KEY,
+	JSON_ERR_PARSE_DOTS,
+	JSON_ERR_PARSE_UNKNOWN,
+	JSON_ERR_PARSE_STR,
+	JSON_ERR_PARSE_INT_CHARS,
+	JSON_ERR_PARSE_INT_OVERFLOW,
+	JSON_ERR_PARSE_DOUBLE_CHARS,
+	JSON_ERR_PARSE_DOUBLE_OVERFLOW,
+	JSON_BUG_VAR,
+	JSON_ERRNUM
 };
+
+typedef struct _s_jsonParser
+{
+	int64_t	line;
+	int64_t	counter;
+	int64_t	depth;
+	t_list	*block_stack;
+	union _u_jsonSource
+	{
+		t_str	*str;
+		int		fd;
+	}	source;
+	uint8_t	err_id:5;
+	uint8_t	use_str:1;
+	uint8_t	close_fd:1;
+	uint8_t	is_ended:1;
+}		_t_jsonParser;
+
+bool	___jsonParse(t_json *json, _t_jsonParser *parser);
+bool	___jsonStringify(t_json *json, _t_jsonParser *parser);
+bool	___jsonSetError(t_json *json, _t_jsonParser *parser, int error_id);
+bool	___jsonGetError(t_json *json, _t_jsonParser *parser);
 
 #endif
