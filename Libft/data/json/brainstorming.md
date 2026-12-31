@@ -108,53 +108,53 @@ typedef struct s_jsonItem
 
 ```c
 //1. jsonParse
-bool	___jsonParse_fd(t_json *json, int fd);
-bool	___jsonParse_file(t_json *json, const char *path);
-bool	___jsonParse_str(t_json *json, t_str *str);
+bool	_jsonParse_fd(t_json *json, int fd);
+bool	_jsonParse_file(t_json *json, const char *path);
+bool	_jsonParse_str(t_json *json, t_str *str);
 #define jsonParse(ptr, source)	generic((source), ...)
 //2. jsonStringify
-bool	___jsonStringify_fd(t_json *json, int fd);
-bool	___jsonStringify_file(t_json *json, const char *path);
-bool	___jsonStringify_str(t_json *json, t_str *str);
+bool	_jsonStringify_fd(t_json *json, int fd);
+bool	_jsonStringify_file(t_json *json, const char *path);
+bool	_jsonStringify_str(t_json *json, t_str *str);
 #define jsonStringify(ptr, source)	generic((source), ...)
 //3. jsonGetData
 //	get from t_json with a key
-bool	___jsonGetDataObj_item(t_json *json, t_jsonItem *item, const char *k);
-bool	___jsonGetDataObj_int(t_json *json, int64_t *n_int, const char *k);
-bool	___jsonGetDataObj_double(t_json *json, double *n_double, const char *k);
-bool	___jsonGetDataObj_bool(t_json *json, bool *n_bool, const char *k);
-bool	___jsonGetDataObj_string(t_json *json, t_str *string, const char *k);
-bool	___jsonGetDataObj_object(t_json *json, t_json *object, const char *k);
-bool	___jsonGetDataObj_array_item(t_json *json, t_jsonItem **item, const char *k);
-bool	___jsonGetDataObj_array_int(t_json *json, int64_t **arr_int, const char *k);
-bool	___jsonGetDataObj_array_double(t_json *json, double **arr_double, const char *k);
-bool	___jsonGetDataObj_array_bool(t_json *json, bool **arr_bool, const char *k);
-bool	___jsonGetDataObj_array_string(t_json *json, t_str **arr_str, const char *k);
-bool	___jsonGetDataObj_array_object(t_json *json, t_json **arr_object, const char *k);
-bool	___jsonGetDataObj_raw(t_json *json, void *ptr, const char *k);
+bool	_jsonGetDataObj_item(t_json *json, t_jsonItem *item, const char *k);
+bool	_jsonGetDataObj_int(t_json *json, int64_t *n_int, const char *k);
+bool	_jsonGetDataObj_double(t_json *json, double *n_double, const char *k);
+bool	_jsonGetDataObj_bool(t_json *json, bool *n_bool, const char *k);
+bool	_jsonGetDataObj_string(t_json *json, t_str *string, const char *k);
+bool	_jsonGetDataObj_object(t_json *json, t_json *object, const char *k);
+bool	_jsonGetDataObj_array_item(t_json *json, t_jsonItem **item, const char *k);
+bool	_jsonGetDataObj_array_int(t_json *json, int64_t **arr_int, const char *k);
+bool	_jsonGetDataObj_array_double(t_json *json, double **arr_double, const char *k);
+bool	_jsonGetDataObj_array_bool(t_json *json, bool **arr_bool, const char *k);
+bool	_jsonGetDataObj_array_string(t_json *json, t_str **arr_str, const char *k);
+bool	_jsonGetDataObj_array_object(t_json *json, t_json **arr_object, const char *k);
+bool	_jsonGetDataObj_raw(t_json *json, void *ptr, const char *k);
 //	get from a t_jsonItem
-bool	___jsonGetDataItem_int(t_jsonItem *item, int64_t *n_int);
-bool	___jsonGetDataItem_double(t_jsonItem *item, double *n_double);
-bool	___jsonGetDataItem_bool(t_jsonItem *item, bool *n_bool);
-bool	___jsonGetDataItem_string(t_jsonItem *item, t_str *string);
-bool	___jsonGetDataItem_object(t_jsonItem *item, t_json *object);
-bool	___jsonGetDataItem_array_item(t_jsonItem *item, t_jsonItem **arr_item);
-bool	___jsonGetDataItem_array_int(t_jsonItem *item, int64_t **arr_int);
-bool	___jsonGetDataItem_array_double(t_jsonItem *item, double **arr_double);
-bool	___jsonGetDataItem_array_bool(t_jsonItem *item, bool **arr_bool);
-bool	___jsonGetDataItem_array_string(t_jsonItem *item, t_str **arr_str);
-bool	___jsonGetDataItem_array_object(t_jsonItem *item, t_json **arr_object);
-bool	___jsonGetDataItem_raw(t_json *json, void *ptr, const char *k);
-#define ___jsonGetDataOverloadType(Obj_, Item_, NAME, ...)	NAME
+bool	_jsonGetDataItem_int(t_jsonItem *item, int64_t *n_int);
+bool	_jsonGetDataItem_double(t_jsonItem *item, double *n_double);
+bool	_jsonGetDataItem_bool(t_jsonItem *item, bool *n_bool);
+bool	_jsonGetDataItem_string(t_jsonItem *item, t_str *string);
+bool	_jsonGetDataItem_object(t_jsonItem *item, t_json *object);
+bool	_jsonGetDataItem_array_item(t_jsonItem *item, t_jsonItem **arr_item);
+bool	_jsonGetDataItem_array_int(t_jsonItem *item, int64_t **arr_int);
+bool	_jsonGetDataItem_array_double(t_jsonItem *item, double **arr_double);
+bool	_jsonGetDataItem_array_bool(t_jsonItem *item, bool **arr_bool);
+bool	_jsonGetDataItem_array_string(t_jsonItem *item, t_str **arr_str);
+bool	_jsonGetDataItem_array_object(t_jsonItem *item, t_json **arr_object);
+bool	_jsonGetDataItem_raw(t_json *json, void *ptr, const char *k);
+#define _jsonGetDataOverloadType(Obj_, Item_, NAME, ...)	NAME
 #define jsonGetData(...)	\
-	___jsonGetDataOverloadType(__VA_ARGS__, ___jsonGetObj, ___jsonGetItem)(__VA_ARGS__)
-#define ___jsonGetObj(json, T, key)	generic((T), ...)
-#define ___jsonGetItem(json, T)		generic((T), ...)
+	_jsonGetDataOverloadType(__VA_ARGS__, _jsonGetObj, _jsonGetItem)(__VA_ARGS__)
+#define _jsonGetObj(json, T, key)	generic((T), ...)
+#define _jsonGetItem(json, T)		generic((T), ...)
 //4. jsonGet*
 int		jsonGetType(t_jsonItem *json);//from enum e_json
 //5. jsonOpt
-void	___jsonOptOwnershipItem(t_jsonItem *json, bool is_external);//by default is internal
-void	___jsonOptOwnershipObj(t_json *json, bool is_external);//valid for this obj and inner-obj
+void	_jsonOptOwnershipItem(t_jsonItem *json, bool is_external);//by default is internal
+void	_jsonOptOwnershipObj(t_json *json, bool is_external);//valid for this obj and inner-obj
 #define jsonOptOwnership(T, toggle)	generic((T), ...)
 //6. jsonFree
 void		jsonFree(t_json *json);

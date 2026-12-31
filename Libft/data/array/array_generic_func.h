@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 11:15:31 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/25 04:06:37 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/31 15:38:14 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@
  * @param arr {arr<T>}
  * @return {int64_t} - the length
  */
-#define array_getLen(arr)	arr == NULL ? 0 : array_getHeader(arr)->len
+#define array_getLen(arr)	((arr == NULL) ? 0 : array_getHeader(arr)->len)
 
 /**
  * @brief Get the capacity of the array.
@@ -89,7 +89,7 @@
  * @param arr {arr<T>}
  * @return {int64_t} - the capacity
  */
-#define array_getCapacity(arr)	arr == NULL ? 0 : array_getHeader(arr)->capacity
+#define array_getCapacity(arr)	((arr == NULL) ? 0 : array_getHeader(arr)->capacity)
 
 /**
  * @brief Set the destructor used when an element is removed from the array.

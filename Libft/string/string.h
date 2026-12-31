@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:24:29 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/20 09:02:16 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/29 21:25:17 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,7 @@ void			str_clear(t_str *this);
 void			str_terminate(void);
 t_str			*str_print(t_str *this);
 t_str_iterator	str_get_iterator(t_str *this);
+t_str			*str_deep_copy(t_str *str);
 
 /**### str_addl
  * @brief Appends a character to the start of the string.

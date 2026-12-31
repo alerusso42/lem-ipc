@@ -35,10 +35,7 @@ void	lst_delone(t_list **lst, void (*del)(void *))
 	next = (*lst)->next;
 	if (del)
 		del((*lst)->content);
-	if (next)
-		next->prev = prev;
-	if (prev)
-		prev->next = next;
+	lst_extract(*lst);
 	FREE((*lst));
 	if (next)
 		*lst = next;

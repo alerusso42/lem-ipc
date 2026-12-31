@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/19 15:30:58 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/27 17:12:09 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/29 15:23:08 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,6 +117,7 @@ void		lst_back(t_list **lst, t_list *new);
 void		lst_delone(t_list **lst, void (*del)(void *));
 void		lst_clear(t_list **lst, void (*del)(void *));
 void		lst_iter(t_list *lst, void (*f)(void *));
+t_list		*lst_extract(t_list *lst);
 
 t_list2		*lst2_new(void *content1, void *content2);
 void		lst2_front(t_list2 **lst, t_list2 *new);
@@ -127,6 +128,7 @@ t_list2		*lst2_push(t_list2 **lst, void *content1, void *content2);
 void		lst2_delone(t_list2 *lst, void (*del)(void *));
 void		lst2_clear(t_list2 **lst, void (*del)(void *));
 void		lst2_iter(t_list2 *lst, void (*f)(void *));
+t_list2		*lst2_extract(t_list2 *lst);
 
 //		MATRIX
 

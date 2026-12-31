@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 12:13:50 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/27 16:49:32 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/30 10:26:02 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,105 +24,111 @@ static void	_end_parsing(_t_jsonParser *parser);
 
 //SECTION - jsonParse
 
-bool	___jsonParse_fd(t_json *json, int fd)
+bool	_jsonParse_fd(t_json *json, int fd)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, fd) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonParse(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	if (_jsonParse(json, &parser) == false)
+		return (false);
 	_end_parsing(&parser);
 	return (true);
 }
 
-bool	___jsonParse_file(t_json *json, const char *path)
+bool	_jsonParse_file(t_json *json, const char *path)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, path) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonParse(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	if (_jsonParse(json, &parser) == false)
+		return (false);
 	_end_parsing(&parser);
 	return (true);
 }
 
-bool	___jsonParse_str(t_json *json, t_str *str)
+bool	_jsonParse_str(t_json *json, t_str *str)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, str) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonParse(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	if (_jsonParse(json, &parser) == false)
+		return (false);
 	_end_parsing(&parser);
 	return (true);
 }
 
 //SECTION - jsonStringify
 
-bool	___jsonStringify_fd(t_json *json, int fd)
+bool	_jsonStringify_fd(t_json *json, int fd)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, fd) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonStringify(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	if (_jsonStringify(json, &parser) == false)
+		return (false);
 	_end_parsing(&parser);
 	return (true);
 }
 
-bool	___jsonStringify_file(t_json *json, const char *path)
+bool	_jsonStringify_file(t_json *json, const char *path)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, path) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonStringify(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	if (_jsonStringify(json, &parser) == false)
+		return (false);
 	_end_parsing(&parser);
 	return (true);
 }
 
-bool	___jsonStringify_str(t_json *json, t_str *str)
+bool	_jsonStringify_str(t_json *json, t_str *str)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, str) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonStringify(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	if (_jsonStringify(json, &parser) == false)
+		return (false);
 	_end_parsing(&parser);
 	return (true);
 }
 
 //SECTION - jsonGetError
 
-bool	___jsonGetError_fd(t_json *json, int fd)
+bool	_jsonGetError_fd(t_json *json, int fd)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, fd) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonGetError(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	_jsonGetError(json, &parser);
 	_end_parsing(&parser);
 	return (true);
 }
 
-bool	___jsonGetError_file(t_json *json, const char *path)
+bool	_jsonGetError_file(t_json *json, const char *path)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, path) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonGetError(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	_jsonGetError(json, &parser);
 	_end_parsing(&parser);
 	return (true);
 }
 
-bool	___jsonGetError_str(t_json *json, t_str *str)
+bool	_jsonGetError_str(t_json *json, t_str *str)
 {
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, str) == false)
-		return (___jsonSetError(json, &parser, 0));
-	___jsonGetError(json, &parser);
+		return (_jsonSetError(json, &parser, 0));
+	_jsonGetError(json, &parser);
 	_end_parsing(&parser);
 	return (true);
 }
@@ -176,6 +182,10 @@ static void	_end_parsing(_t_jsonParser *parser)
 	if (parser->close_fd == true && parser->source.fd != -1)
 		close(parser->source.fd);
 	parser->source.fd = -1;
+	free(parser->key.buff);
+	parser->key.buff = NULL;
+	free(parser->val.buff);
+	parser->val.buff = NULL;
 }
 
 #undef _jsonInitParser

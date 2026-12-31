@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/07 21:55:16 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 04:27:59 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/31 15:33:46 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,22 +24,39 @@
 #  define HTABLE_LOG(s, ...) (void)0
 # endif
 
-typedef struct s_htable		t_htable;
-typedef struct s_htable_values	t_htable_values;
-typedef struct s_htable_val	t_htable_val;
+enum	e_htable_it
+{
+	HTABLE_IT_UNSORT,
+	HTABLE_IT_SORT,
+};
+
+typedef struct s_htable			t_htable;
+typedef struct s_htable_pair	t_htable_pair;
 
 typedef struct s_htable_find_data
 {
-    size_t	    i;
-    t_list      *node;
-    t_list      *head;
-	t_htable_val	pair;
+	t_htable_pair	pair;
+    size_t	    	i;
+    t_list      	*node;
+    t_list      	*head;
 }	t_htable_find_val;
+
+typedef struct s_htable_iterator
+{
+	union u_htable_it
+	{
+		t_list			*unsort_lst;
+		t_htable_pair	**sort_arr;
+	}		data;
+	size_t	idx;
+	int (*cmp)(t_htable_pair **, t_htable_pair **);
+	uint8_t	type:1;
+}		t_htable_it;
 
 # define _htable_error(code, data)	__htable_error(ptr, code, data, __FUNCTION__)
 
-int		_htable_default_alloc(t_htable_val *pair, char *key, void *val);
-void	_htable_default_del(t_htable_val *pair);
+int		_htable_default_alloc(t_htable_pair *pair, char *key, void *val);
+void	_htable_default_del(t_htable_pair *pair);
 size_t	_htable_default_hash(const char *key);
 int		__htable_error(t_htable *ptr, int code, void *data, const char *caller);
 int		_htable_insert(t_htable *ptr, t_htable_find_val *val);

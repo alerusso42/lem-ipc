@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 04:14:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/27 17:22:09 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/30 10:26:02 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ typedef struct s_htable		t_htable;
 
 enum e_json
 {
-	JSON_NUMBER = 1 << 0,
+	JSON_INT = 1 << 0,
 	JSON_DOUBLE = 1 << 1,
 	JSON_BOOL = 1 << 2,
 	JSON_STRING = 1 << 3,
@@ -68,10 +68,10 @@ struct s_jsonItem
  * 					(details with jsonGetError)
  */
 #define jsonParse(ptr, source)	_Generic((source), \
-		int:			___jsonParse_fd,\
-		const char*:	___jsonParse_file,\
-		char*:			___jsonParse_file,\
-		t_str*:			___jsonParse_str)(ptr, source)
+		int:			_jsonParse_fd,\
+		const char*:	_jsonParse_file,\
+		char*:			_jsonParse_file,\
+		t_str*:			_jsonParse_str)(ptr, source)
 
 /**
  * @brief export a json data struct.
@@ -82,10 +82,10 @@ struct s_jsonItem
  * 					(details with jsonGetError)
  */
 #define jsonStringify(ptr, source)	_Generic((source), \
-		int:			___jsonStringify_fd,\
-		const char*:	___jsonStringify_file,\
-		char*:			___jsonStringify_file,\
-		t_str*:			___jsonStringify_str)(ptr, source)
+		int:			_jsonStringify_fd,\
+		const char*:	_jsonStringify_file,\
+		char*:			_jsonStringify_file,\
+		t_str*:			_jsonStringify_str)(ptr, source)
 
 /**
  * @brief export json last error. Should be called when a json function
@@ -95,21 +95,21 @@ struct s_jsonItem
  * @param {int|const_char*|t_str*} - fd, path or string to the destination.
  */
 #define jsonGetError(ptr, source)	_Generic((source), \
-		int:			___jsonGetError_fd,\
-		const char*:	___jsonGetError_file,\
-		char*:			___jsonGetError_file,\
-		t_str*:			___jsonGetError_str)(ptr, source)
+		int:			_jsonGetError_fd,\
+		const char*:	_jsonGetError_file,\
+		char*:			_jsonGetError_file,\
+		t_str*:			_jsonGetError_str)(ptr, source)
 
 //SECTION - utils functions
 
-bool	___jsonParse_fd(t_json *json, int fd);
-bool	___jsonParse_file(t_json *json, const char *path);
-bool	___jsonParse_str(t_json *json, t_str *str);
-bool	___jsonStringify_fd(t_json *json, int fd);
-bool	___jsonStringify_file(t_json *json, const char *path);
-bool	___jsonStringify_str(t_json *json, t_str *str);
-bool	___jsonGetError_fd(t_json *json, int fd);
-bool	___jsonGetError_file(t_json *json, const char *path);
-bool	___jsonGetError_str(t_json *json, t_str *str);
+bool	_jsonParse_fd(t_json *json, int fd);
+bool	_jsonParse_file(t_json *json, const char *path);
+bool	_jsonParse_str(t_json *json, t_str *str);
+bool	_jsonStringify_fd(t_json *json, int fd);
+bool	_jsonStringify_file(t_json *json, const char *path);
+bool	_jsonStringify_str(t_json *json, t_str *str);
+bool	_jsonGetError_fd(t_json *json, int fd);
+bool	_jsonGetError_file(t_json *json, const char *path);
+bool	_jsonGetError_str(t_json *json, t_str *str);
 
 #endif

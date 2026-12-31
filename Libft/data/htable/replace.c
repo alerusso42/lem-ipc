@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 01:22:21 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/27 16:27:32 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/29 21:06:25 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,12 @@
  * @param ptr {t_htable*}		ptr to the htable
  * @param key {char*}		the key associated with the value to add.
  * @param new_val {void*}	the data associated with the key.
- * @return int zero if succeed, else a value stated in the HTABLE_ERROR enum.
+ * @return int zero if succeed, else one of the following error values:
+ * ```			
+ * 		``HTABLE_EINVAL``:	one of the parameter is not valid
+ * ```
  */
-int htable_replace(t_htable *ptr, char *key, void *new_val)
+int htable_replace(t_htable *ptr, const char *key, void *new_val)
 {
 	t_htable_find_val	val;
 

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/12 20:55:45 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/19 14:11:48 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/29 21:30:16 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -154,4 +154,28 @@ t_str	*str_delete(t_str *this)
 t_str	*str_print(t_str *this)
 {
 	return (ft_printf("%s\n", this->buff), this);
+}
+
+/**
+ * @brief returns a deep copy of a initialized ``t_str``.
+ * 
+ * @param str {t_str*} - an initialized instance of ``t_str``.
+ * @return {t_str* | NULL} - the copy if succeed, else NULL. 
+ */
+t_str	*str_deep_copy(t_str *str)
+{
+	t_str	*copy;
+
+	if (!str)
+		return (NULL);
+	copy = MALLOC(sizeof(t_str));
+	if (!copy)
+		return (NULL);
+	*copy = *str;
+	if (!str->buff)
+		return (copy);
+	copy->buff = ft_deep_copy(str->buff, str->capacity, sizeof(char));
+	if (!copy->buff)
+		FREE(copy);
+	return (copy);
 }

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/08 01:37:21 by alerusso          #+#    #+#             */
-/*   Updated: 2026/12/25 03:12:59 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/29 19:50:22 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,13 @@ bool	_htable_find(t_htable *ptr, const char *key, void *new_val, t_htable_find_v
 	val->node = val->head;
 	while (val->node)
 	{
-		if (ft_strncmp(key, ((t_htable_val *)val->node->content)->key, INT_MAX) == 0)
+		if (ft_strncmp(key, ((t_htable_pair *)val->node->content)->key, INT_MAX) == 0)
 			break ;
 		val->node = val->node->next;
 	}
 	if (!val->node)
 		return (false);
-	val->pair.val = ((t_htable_val *)val->node->content)->val;
+	val->pair.val = ((t_htable_pair *)val->node->content)->val;
 	return (true);
 }
 

@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 20:21:50 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/27 16:29:13 by alerusso42       ###   ########.fr       */
+/*   Updated: 2026/12/30 10:26:02 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define JSON_PRIVATE
 # include "json.h"
 # define JSON_BUFFERSIZE (1 << 9)
+# define JSON_START_SIZE 16
 # if JSON_BUFFERSIZE <= 0 || JSON_BUFFERSIZE > (1 << 16)
 #  error Json: Invalid buffersize
 # endif
@@ -64,6 +65,7 @@ enum e_jsonPrivate
 	JSON_ERR_PARSE_BLOCK,
 	JSON_ERR_PARSE_COMMA,
 	JSON_ERR_PARSE_KEY,
+	JSON_ERR_PARSE_OVERKEY,
 	JSON_ERR_PARSE_DOTS,
 	JSON_ERR_PARSE_UNKNOWN,
 	JSON_ERR_PARSE_STR,
@@ -71,30 +73,50 @@ enum e_jsonPrivate
 	JSON_ERR_PARSE_INT_OVERFLOW,
 	JSON_ERR_PARSE_DOUBLE_CHARS,
 	JSON_ERR_PARSE_DOUBLE_OVERFLOW,
+	JSON_ERR_OTHER_NOMEM,//out of memory
 	JSON_BUG_VAR,
-	JSON_ERRNUM
+	JSON_ERRNUM,
+	JSON_PARSE_START = 0,
+	JSON_PARSE_END,
+	JSON_PARSE_KEY,
+	JSON_PARSE_DOTS,
+	JSON_PARSE_COMMA,
+	JSON_PARSE_VALUE,
+	JSON_PARSE_INT,
+	JSON_PARSE_DOUBLE,
+	JSON_PARSE_STRING,
+	JSON_PARSE_OBJECT,
+	JSON_PARSE_ARRAY,
+	JSON_PARSE_SPECIAL,
 };
 
 typedef struct _s_jsonParser
 {
-	int64_t	line;
-	int64_t	counter;
-	int64_t	depth;
-	t_list	*block_stack;
+	t_str		key;
+	t_str		val;
+	int64_t		line;
+	int64_t		counter;
+	int64_t		depth;
+	int64_t		i;
+	t_jsonItem	*item_stack;
+	char		*buff;
 	union _u_jsonSource
 	{
 		t_str	*str;
 		int		fd;
 	}	source;
+	uint8_t	state;
+	uint8_t	type_curr;//type of the last parsed element
 	uint8_t	err_id:5;
 	uint8_t	use_str:1;
 	uint8_t	close_fd:1;
 	uint8_t	is_ended:1;
 }		_t_jsonParser;
 
-bool	___jsonParse(t_json *json, _t_jsonParser *parser);
-bool	___jsonStringify(t_json *json, _t_jsonParser *parser);
-bool	___jsonSetError(t_json *json, _t_jsonParser *parser, int error_id);
-bool	___jsonGetError(t_json *json, _t_jsonParser *parser);
+bool	_jsonParse(t_json *json, _t_jsonParser *parser);
+bool	_jsonStringify(t_json *json, _t_jsonParser *parser);
+bool	_jsonSetError(t_json *json, _t_jsonParser *parser, int error_id);
+bool	_jsonGetError(t_json *json, _t_jsonParser *parser);
+bool	_jsonInitObject(t_json *json);
 
 #endif
