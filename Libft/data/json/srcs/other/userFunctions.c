@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 12:13:50 by alerusso42        #+#    #+#             */
-/*   Updated: 2027/01/01 19:25:10 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/01 19:26:53 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ bool	_jsonStringify_fd(t_json *json, int fd)
 	if (_jsonInitParser(&parser, fd) == false)
 		return (_jsonSetError(json, &parser, 0));
 	if (_jsonStringify(json, &parser) == false)
-		return (false);
+		return (_end_parsing(&parser), false);
 	_end_parsing(&parser);
 	return (true);
 }
@@ -81,7 +81,7 @@ bool	_jsonStringify_file(t_json *json, const char *path)
 	if (_jsonInitParser(&parser, path) == false)
 		return (_jsonSetError(json, &parser, 0));
 	if (_jsonStringify(json, &parser) == false)
-		return (false);
+		return (_end_parsing(&parser), false);
 	_end_parsing(&parser);
 	return (true);
 }
@@ -93,7 +93,7 @@ bool	_jsonStringify_str(t_json *json, t_str *str)
 	if (_jsonInitParser(&parser, str) == false)
 		return (_jsonSetError(json, &parser, 0));
 	if (_jsonStringify(json, &parser) == false)
-		return (false);
+		return (_end_parsing(&parser), false);
 	_end_parsing(&parser);
 	return (true);
 }

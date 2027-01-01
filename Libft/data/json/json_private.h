@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 20:21:50 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/30 10:26:02 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/01 19:35:32 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,5 +118,13 @@ bool	_jsonStringify(t_json *json, _t_jsonParser *parser);
 bool	_jsonSetError(t_json *json, _t_jsonParser *parser, int error_id);
 bool	_jsonGetError(t_json *json, _t_jsonParser *parser);
 bool	_jsonInitObject(t_json *json);
+
+//SECTION - jsonParse
+
+bool	_setVal(t_json *json, _t_jsonParser *parser, void *val);
+bool	_parseStr(t_json *json, _t_jsonParser *parser);
+bool	_setStr(t_json *json, _t_jsonParser *parser);
+bool	_getChunk(_t_jsonParser *parser);
+bool	_getChar(_t_jsonParser *parser, char *c);
 
 #endif
