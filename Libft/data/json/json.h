@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 04:14:10 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/30 10:26:02 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/01 18:45:14 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,8 @@ struct s_jsonItem
 		const char*:	_jsonGetError_file,\
 		char*:			_jsonGetError_file,\
 		t_str*:			_jsonGetError_str)(ptr, source)
+
+void	*jsonFree(t_json *json);
 
 //SECTION - utils functions
 

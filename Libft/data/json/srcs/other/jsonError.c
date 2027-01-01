@@ -6,11 +6,11 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 12:55:55 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/30 10:26:02 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/01 19:14:21 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "json_private.h"
+#include "../../json_private.h"
 
 static int	_getError(_t_jsonParser *parser);
 
@@ -26,7 +26,6 @@ bool	_jsonSetError(t_json *json, _t_jsonParser *parser, int error_id)
 	if (parser->close_fd == true)
 		close(parser->source.fd);
 	parser->source.fd = -1;
-	htable_free(json->_tb);
 	return (false);
 }
 

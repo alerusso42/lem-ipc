@@ -8,21 +8,23 @@ CC = gcc
 
 #SECTION - paths
 
-PATH_BFS =			algorythm/bfs
-PATH_CHECKS =		checks
-PATH_DAFT_PREP =	daft/program/prep_src
-PATH_DAFT_PROG =	daft/program/daft_src
-PATH_DATA_ARR =		data/array
-PATH_DATA_MATR =	data/matrix
-PATH_DATA_MAP =		data/htable
-PATH_DATA_LIST =	data/list
-PATH_DATA2_JSON =	data/json
-PATH_EVENTS_TIME =	events/time
-PATH_FILES =		files
-PATH_MATH =			math
-PATH_MEM =			mem
-PATH_PRINTF =		printf
-PATH_STRING =		string
+PATH_BFS =					algorythm/bfs
+PATH_CHECKS =				checks
+PATH_DAFT_PREP =			daft/program/prep_src
+PATH_DAFT_PROG =			daft/program/daft_src
+PATH_DATA_ARR =				data/array
+PATH_DATA_MATR =			data/matrix
+PATH_DATA_MAP =				data/htable
+PATH_DATA_LIST =			data/list
+PATH_DATA2_JSON_PARSE =		data/json/srcs/parse
+PATH_DATA2_JSON_STRINGIFY =	data/json/srcs/stringify
+PATH_DATA2_JSON_OTHER =		data/json/srcs/other
+PATH_EVENTS_TIME =			events/time
+PATH_FILES =				files
+PATH_MATH =					math
+PATH_MEM =					mem
+PATH_PRINTF =				printf
+PATH_STRING =				string
 
 #SECTION - filepaths
 
@@ -34,7 +36,9 @@ SRC_DATA =		$(addprefix $(PATH_DATA_MATR)/, $(shell ls $(PATH_DATA_MATR) 2>/dev/
 				$(addprefix $(PATH_DATA_ARR)/, $(shell ls $(PATH_DATA_ARR) 2>/dev/null | grep \\.c)) \
 				$(addprefix $(PATH_DATA_LIST)/, $(shell ls $(PATH_DATA_LIST) 2>/dev/null | grep \\.c)) \
 				$(addprefix $(PATH_DATA_MAP)/, $(shell ls $(PATH_DATA_MAP) 2>/dev/null | grep \\.c))
-SRC_DATA2 =		$(addprefix $(PATH_DATA2_JSON)/, $(shell ls $(PATH_DATA2_JSON) 2>/dev/null | grep \\.c))
+SRC_DATA2 =		$(addprefix $(PATH_DATA2_JSON_PARSE)/, $(shell ls $(PATH_DATA2_JSON_PARSE) 2>/dev/null | grep \\.c)) \
+				$(addprefix $(PATH_DATA2_JSON_STRINGIFY)/, $(shell ls $(PATH_DATA2_JSON_STRINGIFY) 2>/dev/null | grep \\.c)) \
+				$(addprefix $(PATH_DATA2_JSON_OTHER)/, $(shell ls $(PATH_DATA2_JSON_OTHER) 2>/dev/null | grep \\.c))
 SRC_EVENTS =	$(addprefix $(PATH_EVENTS_TIME)/, $(shell ls $(PATH_EVENTS_TIME) 2>/dev/null | grep \\.c))
 SRC_FILES =		$(addprefix $(PATH_FILES)/, $(shell ls $(PATH_FILES) 2>/dev/null | grep \\.c))
 SRC_MATH =		$(addprefix $(PATH_MATH)/, $(shell ls $(PATH_MATH) 2>/dev/null | grep \\.c))
@@ -122,6 +126,7 @@ help:
 			"daft\n"\
 			"data\n"\
 			"essentials\n"\
+			"extended\n"\
 			"files\n"\
 			"math\n"\
 			"mem\n"\

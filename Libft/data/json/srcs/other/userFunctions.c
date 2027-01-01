@@ -6,11 +6,11 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 12:13:50 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/30 10:26:02 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/01 19:25:10 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "json_private.h"
+#include "../../json_private.h"
 
 static bool	_get_data_path(_t_jsonParser *parser, const char *path);
 static bool	_get_data_fd(_t_jsonParser *parser, int fd);
@@ -29,9 +29,9 @@ bool	_jsonParse_fd(t_json *json, int fd)
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, fd) == false)
-		return (_jsonSetError(json, &parser, 0));
+		return (_jsonSetError(json, &parser, 0), jsonFree(json), false);
 	if (_jsonParse(json, &parser) == false)
-		return (false);
+		return (_end_parsing(&parser), jsonFree(json), false);
 	_end_parsing(&parser);
 	return (true);
 }
@@ -41,9 +41,9 @@ bool	_jsonParse_file(t_json *json, const char *path)
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, path) == false)
-		return (_jsonSetError(json, &parser, 0));
+		return (_jsonSetError(json, &parser, 0), jsonFree(json), false);
 	if (_jsonParse(json, &parser) == false)
-		return (false);
+		return (_end_parsing(&parser), jsonFree(json), false);
 	_end_parsing(&parser);
 	return (true);
 }
@@ -53,9 +53,9 @@ bool	_jsonParse_str(t_json *json, t_str *str)
 	_t_jsonParser	parser;
 
 	if (_jsonInitParser(&parser, str) == false)
-		return (_jsonSetError(json, &parser, 0));
+		return (_jsonSetError(json, &parser, 0), jsonFree(json), false);
 	if (_jsonParse(json, &parser) == false)
-		return (false);
+		return (_end_parsing(&parser), jsonFree(json), false);
 	_end_parsing(&parser);
 	return (true);
 }

@@ -6,11 +6,11 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 12:11:47 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/31 13:02:50 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/01 18:35:34 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "json_private.h"
+#include "../../json_private.h"
 
 static bool	_getChunk(_t_jsonParser *parser);
 static bool	_getChar(_t_jsonParser *parser, char *c);

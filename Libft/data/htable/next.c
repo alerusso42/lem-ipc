@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 19:38:49 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/31 15:44:58 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/01 19:18:23 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,7 @@ static t_htable_pair	*_htable_next_from_arr(t_htable *ptr)
 
 	if (!ptr->it->data.sort_arr)
 		_htable_sort(ptr);
-	if (!ptr->it->data.sort_arr || !ptr->it->data.sort_arr[0])
+	if (!ptr->it->data.sort_arr)
 		return (NULL);
 	if (ptr->it->idx >= (size_t)array_getLen(ptr->it->data.sort_arr))
 	{

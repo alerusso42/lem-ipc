@@ -6,11 +6,11 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 15:02:45 by alerusso42        #+#    #+#             */
-/*   Updated: 2026/12/31 16:09:29 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/01 18:35:42 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "json_private.h"
+#include "../../json_private.h"
 
 static void	_writeChunk(const char *buffer, _t_jsonParser *parser);
 static int	_keySort(t_htable_pair **p1, t_htable_pair **p2);
