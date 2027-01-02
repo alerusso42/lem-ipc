@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 12:11:47 by alerusso42        #+#    #+#             */
-/*   Updated: 2027/01/01 19:35:12 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/02 16:09:28 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,13 @@ bool	_jsonParse(t_json *json, _t_jsonParser *parser)
 				if (_parseStr(json, parser) == false)
 					return (_jsonSetError(json, parser, 0));
 				break ;
+			case '0':case '1':case '2':case '3':case '4':case '-':
+			case '5':case '6':case '7':case '8':case '9':case '+':
+				if (_parseNumber(json, parser) == false)
+					return (_jsonSetError(json, parser, 0));
+				break ;
+			default:
+				return (_jsonSetError(json, parser, JSON_ERR_PARSE_UNKNOWN));
 		}
 		if (parser->depth <= 0)
 		{
@@ -73,8 +80,13 @@ bool	_jsonParse(t_json *json, _t_jsonParser *parser)
 				parser->is_ended = true;
 			}
 		}
-		parser->counter += 1;
-		parser->i++;
+		if (parser->stop_read == false)
+		{
+			parser->counter += 1;
+			parser->i++;
+		}
+		else
+			parser->stop_read = false;
 	}
 	if (parser->is_ended == false)
 		return (_jsonSetError(json, parser, JSON_ERR_PARSE_END));
@@ -93,6 +105,9 @@ bool	_setVal(t_json *json, _t_jsonParser *parser, void *val)
 	{
 		case (JSON_STRING):
 			item->_data.str = val;
+			break ;
+		case (JSON_INT):
+			item->_data.n_int = *(int *)val;
 			break ;
 		default :
 			err_printf("add the typessssssssssssssssssssss");

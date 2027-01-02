@@ -6,13 +6,12 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/21 12:25:46 by alerusso          #+#    #+#             */
-/*   Updated: 2026/10/01 17:21:21 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/02 13:26:52 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "string.h"
 #include "string_private.h"
-#include <string.h>
 
 static long long int	atoi_parse_result(long long int res, char sign);
 

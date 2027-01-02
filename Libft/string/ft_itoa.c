@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/23 12:46:20 by alerusso          #+#    #+#             */
-/*   Updated: 2026/10/01 17:21:21 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/02 16:06:09 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,9 @@ t_str	*str_itoa(t_str *this, int32_t value)
 	other = ft_itoa((int)value);
 	if (!other)
 		return (_str_set_error(this, E_ALLOC, "itoa"), this);
-	return (str_push(this, other));
+	str_push(this, other);
+	FREE(other);
+	return (this);
 }
 
 void	ft_itoa_stack(char *str, int64_t num)

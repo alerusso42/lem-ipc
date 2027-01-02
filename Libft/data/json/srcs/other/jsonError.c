@@ -6,7 +6,7 @@
 /*   By: alerusso42 <alerusso42@student.42.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/27 12:55:55 by alerusso42        #+#    #+#             */
-/*   Updated: 2027/01/01 19:14:21 by alerusso42       ###   ########.fr       */
+/*   Updated: 2027/01/02 15:49:33 by alerusso42       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,17 @@ static int	_getError(_t_jsonParser *parser);
 
 bool	_jsonSetError(t_json *json, _t_jsonParser *parser, int error_id)
 {
-	json->_mask &= ~((int64_t)-1 & (((int64_t)1 << JSON_MASK_OFFSET_LINE) - 1));
+	json->_mask &= ((int64_t)-1 & (((int64_t)1 << JSON_MASK_OFFSET_LINE) - 1));
 	json->_mask |= (parser->line << JSON_MASK_OFFSET_LINE);
 	if (error_id == 0)
 		error_id = _getError(parser);
 	error_id &= JSON_ERRMAX - 1;
-	json->_mask &= ~(JSON_MASK_ERROR_ID);
+	json->_mask &= ~JSON_MASK_ERROR_ID;
 	json->_mask |= (error_id << JSON_MASK_OFFSET_ERR);
 	if (parser->close_fd == true)
 		close(parser->source.fd);
 	parser->source.fd = -1;
+	_jsonGetError(json, parser);
 	return (false);
 }
 
@@ -34,10 +35,10 @@ bool	_jsonGetError(t_json *json, _t_jsonParser *parser)
 	int32_t	line;
 	int32_t	id;
 
-	id = json->_mask & JSON_MASK_ERROR_ID;
+	id = (json->_mask & JSON_MASK_ERROR_ID) >> JSON_MASK_OFFSET_ERR;
 	line = json->_mask >> JSON_MASK_OFFSET_LINE;
 	(void)parser;
-	ft_printf("jsonError: id %d, line %d\n", id, line);
+	err_printf("jsonError: id %d, line %d\n", id, line);
 	return (true);
 }
 
